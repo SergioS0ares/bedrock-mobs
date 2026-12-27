@@ -1,0 +1,226 @@
+"""O que tem de valer para todo mob: o corpo, a folha, os movimentos e o addon de teste."""
+import itertools
+import json
+import os
+import re
+import sys
+
+import numpy as np
+import pytest
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [RAIZ, os.path.join(RAIZ, "ferramentas")]
+import previa  # noqa: E402
+from molang import avaliar  # noqa: E402
+from mobs import MOBS, pacote  # noqa: E402
+from mobs.base import DONO, LADOS  # noqa: E402
+from mobs.pose import espelha, osso  # noqa: E402
+
+todos = pytest.mark.parametrize("mob", MOBS, ids=lambda m: m.nome)
+CHAO = {"golem_de_sucata", "golem_de_sino", "caranguejo_bau"}  # os que pisam
+
+
+def _faces(mob):
+    """Cada face no mundo: (quem é, centro, para onde olha, os dois meios lados, se tem pintura)."""
+    sai = []
+    for b, onde, folha in previa.partes(mob):
+        for n, c in enumerate(b.get("cubes", [])):
+            t = onde @ osso(espelha(c.get("pivot", (0, 0, 0))), c.get("rotation", (0, 0, 0)))
+            r, d = np.array(t.r), np.array(t.t)
+            for lado, (p, a, v, normal) in previa.faces(c).items():
+                (u, w), (uw, uh) = c["uv"][lado]["uv"], c["uv"][lado]["uv_size"]
+                a, v = np.array(a) / 2, np.array(v) / 2
+                sai.append(((b["name"], n, lado), r @ (np.array(p) + a + v) + d, r @ np.array(normal), r @ a, r @ v, (folha[w:w + uh, u:u + uw, 3] > 0).any()))
+    return sai
+
+
+@todos
+def test_nenhuma_face_pisca_em_cima_de_outra(mob):
+    """Duas faces no mesmo plano, olhando para o mesmo lado e uma por cima da outra, brigam na tela."""
+    faces = [f for f in _faces(mob) if f[5]]
+    centro, normal = np.array([f[1] for f in faces]), np.array([f[2] for f in faces])
+    mesmo = normal @ normal.T > .9995
+    longe = np.abs(np.einsum("ijk,ik->ij", centro[None] - centro[:, None], normal))
+    piscam = set()
+    for i, j in zip(*np.nonzero(np.triu(mesmo & (longe < .02), 1))):
+        (a, c0, _, a0, b0, _), (b, c1, _, a1, b1, _) = faces[i], faces[j]
+        if a[:2] == b[:2]:
+            continue
+        for s, q in itertools.product((-.85, -.4, 0, .4, .85), repeat=2):
+            for (o, u, v), (alvo, m, n) in (((c0, a0, b0), (c1, a1, b1)), ((c1, a1, b1), (c0, a0, b0))):
+                d = o + s * u + q * v - alvo
+                if abs(d @ m) < (m @ m) * .97 and abs(d @ n) < (n @ n) * .97:
+                    piscam.add((a, b))
+    assert not piscam, sorted(piscam)
+
+
+@todos
+def test_cada_face_tem_o_seu_pedaco_da_folha(mob):
+    for estado in mob.estados:
+        ossos, folha = mob.montado(estado)
+        usada = np.zeros((folha.height, folha.width), bool)
+        for b in ossos:
+            for c in b.get("cubes", []):
+                assert set(c["uv"]) == set(LADOS)
+                for f in c["uv"].values():
+                    (x, y), (w, h) = f["uv"], f["uv_size"]
+                    assert x + w <= folha.width and y + h <= folha.height and not usada[y:y + h, x:x + w].any()
+                    usada[y:y + h, x:x + w] = True
+        assert folha.width <= 512 and folha.height <= 512
+        assert len(folha.getcolors(1 << 16)) <= 90, "poucas cores, de borda dura"
+
+
+@todos
+def test_os_estados_usam_o_mesmo_corpo(mob):
+    corpos = [json.dumps(mob.montado(e)[0], sort_keys=True) for e in mob.estados]
+    assert len(set(corpos)) == 1, "a pintura muda, o modelo não"
+
+
+@todos
+def test_ossos_e_movimentos_combinam(mob):
+    ossos = mob.montado()[0]
+    nomes = [b["name"] for b in ossos]
+    assert len(set(nomes)) == len(nomes)
+    for i, b in enumerate(ossos):
+        assert b.get("parent") in {None, *nomes[:i]}, "o pai vem antes do filho"
+    anims = mob.movimentos()
+    assert set(mob.acoes) | set(mob.base) | set(mob.repouso.values()) == set(anims)
+    for nome, a in anims.items():
+        assert set(a["bones"]) <= set(nomes), (nome, set(a["bones"]) - set(nomes))
+        assert not re.search(r"\bthis\b", json.dumps(a)), "`this` não vale o que parece no jogo"
+
+
+@todos
+def test_toda_conta_das_animacoes_da_um_numero_que_presta(mob):
+    for nome, a in mob.movimentos().items():
+        dura = a.get("animation_length", 6)
+        for t in np.linspace(0, dura, 25):
+            mexe = previa.pose(mob, {nome: float(t)}, anda=float(t) * 2, modified_move_speed=1, target_x_rotation=20, target_y_rotation=-30)
+            for o, canais in mexe.items():
+                for canal, v in canais.items():
+                    assert np.isfinite(v).all() and (canal != "scale" or min(v) > 0), (nome, o, canal, t)
+
+
+@todos
+def test_as_acoes_comecam_e_terminam_paradas(mob):
+    for nome, (dura, _) in mob.acoes.items():
+        a = mob.movimentos()[nome]
+        assert a["animation_length"] == dura and a.get("loop") in (None, "hold_on_last_frame")
+        for o, canais in a["bones"].items():
+            for canal, chaves in canais.items():
+                horas = sorted(chaves, key=float)
+                assert float(horas[0]) == 0 and float(horas[-1]) == dura, (nome, o)
+                if "loop" not in a and (nome, o) not in {("emergir", "root")}:
+                    ultimo = [avaliar(v) for v in (chaves[horas[-1]]["post"] if isinstance(chaves[horas[-1]], dict) else chaves[horas[-1]])]
+                    # a hélice pode parar em qualquer volta: ela está recolhida
+                    assert o == "propeller" or ultimo == ([1, 1, 1] if canal == "scale" else [0, 0, 0]), (nome, o, canal)
+
+
+@todos
+def test_quem_pisa_pisa_no_chao(mob):
+    if mob.nome not in CHAO:
+        pytest.skip("voa ou sai do chão")
+    parado = previa.cantos(previa.partes(mob))[:, 1].min()
+    assert abs(parado) < .6, parado
+    for anda in np.linspace(0, 9, 19):
+        baixo = previa.cantos(previa.partes(mob, previa.pose(mob, {mob.base[0]: 0, mob.base[1]: 0}, anda=float(anda), modified_move_speed=1)))[:, 1].min()
+        assert -2.2 < baixo < 1.6, (anda, baixo)
+
+
+@todos
+def test_o_corpo_cabe_no_que_o_jogo_desenha(mob):
+    """Fora dos limites do modelo, o bicho some da tela quando a câmera chega perto da beira."""
+    largo, alto, meio = (v * 16 for v in mob.limites)
+    p = previa.cantos(previa.partes(mob))
+    assert abs(p[:, 0]).max() <= largo / 2 and p[:, 1].max() <= meio + alto / 2
+    assert p[:, 1].min() >= meio - alto / 2 or mob.fixo
+
+
+@todos
+def test_o_addon_so_cita_o_que_existe(mob):
+    a, texturas = pacote.arquivos(), pacote.texturas()
+    d = a[f"RP/entity/{mob.nome}.entity.json"]["minecraft:client_entity"]["description"]
+    anims = a[f"RP/animations/{mob.nome}.animation.json"]["animations"]
+    maquinas = a[f"RP/animation_controllers/{mob.nome}.animation_controllers.json"]["animation_controllers"]
+    assert set(d["animations"].values()) <= set(anims) | set(maquinas)
+    assert {k for t in d["scripts"]["animate"] for k in (t if isinstance(t, dict) else [t])} <= set(d["animations"])
+    assert all(f"RP/{t}.png" in texturas for t in d["textures"].values())
+    c = a[f"RP/render_controllers/{mob.nome}.render_controllers.json"]["render_controllers"][d["render_controllers"][0]]
+    assert set(re.findall(r"Texture\.(\w+)", json.dumps(c))) == set(d["textures"])
+    e = a[f"BP/entities/{mob.nome}.json"]["minecraft:entity"]
+    assert e["description"]["identifier"] == d["identifier"] == mob.id
+    grupos, eventos = e["component_groups"], e["events"]
+    assert not {k for g in grupos.values() for k in g} & set(e["components"]), "o que os eventos trocam não fica também na base"
+    texto = json.dumps(eventos)
+    citados = {g for lista in re.findall(r'"component_groups": \[([^\]]*)\]', texto) for g in re.findall(r'"([^"]+)"', lista)}
+    assert citados == set(grupos)
+    pedidos = {i["on_interact"]["event"] for i in e["components"]["minecraft:interact"]["interactions"]} | {g["minecraft:timer"]["time_down_event"]["event"] for g in grupos.values() if "minecraft:timer" in g}
+    assert pedidos <= set(eventos)
+    itens = [i for _, i in mob.acoes.values()]
+    assert len(set(itens)) == len(itens), "cada ação com o seu item"
+    for lingua in ("pt_BR", "en_US"):
+        for texto in (a[f"RP/texts/{lingua}.lang"],):
+            assert f"entity.{mob.id}.name=" in texto and all(f"action.{DONO}.{acao}=" in texto for acao in mob.acoes)
+
+
+def test_as_medidas_da_folha_do_golem_de_sucata():
+    """Tronco de 20 por 12, vigas de 22x2x14, e os nomes da hierarquia da folha."""
+    ossos = {b["name"]: b for b in MOBS[0].montado()[0]}
+    assert {"root", "body", "head", "chimney", "backpack", "arm_right", "arm_left", "leg_right", "leg_left"} <= set(ossos)
+    tamanhos = [c["size"] for c in ossos["torso"]["cubes"]]
+    assert tamanhos.count([22, 2, 14]) == 2 and any(w == 20 and d == 12 for w, _, d in tamanhos)
+
+
+def test_o_gelo_so_aparece_na_fornalha_apagada():
+    a = pacote.arquivos()["RP/render_controllers/golem_de_fornalha.render_controllers.json"]["render_controllers"]["controller.render.golem_de_fornalha"]
+    (osso_, conta), = a["part_visibility"][0].items()
+    assert osso_ == "ice" and avaliar(conta.replace(f"q.property('{DONO}:estado')", "q.estado"), {"q.estado": 0}) == 0 and avaliar(conta.replace(f"q.property('{DONO}:estado')", "q.estado"), {"q.estado": 1}) == 1
+    aceso, apagado = (np.asarray(MOBS[1].montado(e)[1])[..., 3] for e in ("aceso", "apagado"))
+    assert (aceso == 18).any() and not (apagado == 18).any(), "apagado não tem luz própria"
+
+
+def _roda(entidade, evento, tem, props):
+    """O que um evento faz com os grupos e as propriedades, na ordem do arquivo."""
+    for passo in entidade["events"][evento].get("sequence", [entidade["events"][evento]]):
+        f = passo.get("filters", {})
+        passa = {"==": lambda a, b: a == b, "!=": lambda a, b: a != b}
+        contas = [passa[x["operator"]](props[x["domain"]], x["value"]) for x in f.get("any_of", f.get("all_of", []))]
+        if not f or (any(contas) if "any_of" in f else all(contas)):
+            tem -= set(passo.get("remove", {}).get("component_groups", []))
+            entra = passo.get("add", {}).get("component_groups", [])
+            for g in entra:
+                assert not {k for outro in tem for k in entidade["component_groups"][outro]} & set(entidade["component_groups"][g]), "dois grupos no mesmo componente"
+                tem.add(g)
+            props |= passo.get("set_property", {})
+
+
+@todos
+def test_cada_acao_toca_e_ele_volta_ao_normal(mob):
+    e = pacote.entidade(mob)["minecraft:entity"]
+    tem, props = set(), {k: v["default"] for k, v in e["description"]["properties"].items()}
+    _roda(e, "minecraft:entity_spawned", tem, props)
+    assert tem == {f"{DONO}:solto"}
+    for i, nome in enumerate(mob.acoes, 1):
+        parado = mob.no_estado.get(nome) in mob.repouso
+        _roda(e, f"{DONO}:faz_{nome}", tem, props)
+        assert tem == {f"{DONO}:caido" if parado else f"{DONO}:preso", f"{DONO}:faz_{nome}"} and props[f"{DONO}:acao"] == i
+        _roda(e, f"{DONO}:para", tem, props)
+        assert tem == {f"{DONO}:caido" if parado else f"{DONO}:solto"} and props[f"{DONO}:acao"] == 0
+        if mob.voa:
+            (g,) = tem
+            assert e["component_groups"][g]["minecraft:physics"]["has_gravity"] is parado, "apagado, ele cai"
+
+
+def test_o_martelo_encosta_no_sino():
+    sino = next(m for m in MOBS if m.nome == "golem_de_sino")
+    t = previa.partes(sino, previa.pose(sino, {"parado": .55, "tocar": .55}))
+    martelo, cabeca = (previa.cantos([p for p in t if p[0]["name"] == n]) for n in ("hammer", "head"))
+    folga = np.maximum(martelo.min(0) - cabeca.max(0), cabeca.min(0) - martelo.max(0)).max()
+    assert folga < .5, folga
+
+
+def test_o_caranguejo_escondido_e_so_um_bau():
+    mob = next(m for m in MOBS if m.nome == "caranguejo_bau")
+    for b, onde, folha in previa.partes(mob, previa.pose(mob, {"parado": 1.0, "esconder": 1.0})):
+        if b.get("cubes") and b["name"] not in ("chest", "lid"):
+            assert previa.cantos([(b, onde, folha)])[:, 1].max() < .3, b["name"]

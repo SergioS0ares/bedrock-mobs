@@ -1,0 +1,6 @@
+# O que o build gera
+dist/
+*.mcaddon
+previa/
+__pycache__/
+.pytest_cache/
