@@ -1,6 +1,6 @@
 # Mobs 3D para Minecraft Bedrock
 
-Vinte e oito mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
+Trinta e três mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
 
 Para girar os modelos no navegador, abra `visualizador/index.html`.
 
@@ -36,6 +36,11 @@ Para girar os modelos no navegador, abra `visualizador/index.html`.
 | **Piglin Parrudo** | O valentão dos piglins. Bate nos próprios companheiros e finca o marco no chão que diz que é dele. | cascudo (barra de ouro), barrigada (couro), fincar o marco do território (fungo carmesim), tacada com o tronco (machado de ouro) |
 | **Coágulo** | Uma bola de carne que flutua na altura da cabeça, pingando sangue. Não chega perto: cospe um coágulo escuro de longe. | pulsar (bife cru), pingar (pó de redstone), cuspir de longe (carne podre), morte (rosa do wither) |
 | **Vulto da Sombra** | Um vulto transparente que fica parado na sombra, encarando você. Quando ele sorri e aponta, a lua de sangue vai começar. | encarar (olho de Ender), espiar de lado (luneta), apontar para você (flecha), sorrir (abóbora entalhada), sumir na sombra (bolsa de tinta) |
+| **Rainha Esmeril** | A rainha do Rei Bigorna. A saia é uma pedra de amolar que não para de girar. Na luta, ela arranca os encantamentos da sua arma e usa contra você. | amolar as lâminas (rebolo), arrancar o encantamento (livro encantado), lançar o feitiço roubado (lápis-lazúli), rodopio (tesoura), morte (rosa do wither) |
+| **Marionetista** | Chefe que flutua no alto e move duas armaduras vazias por fios. Corte os fios para derrubar cada uma, e depois ele. | golpe (espada de ferro), cortar os fios de uma armadura (tesoura), cortar os últimos fios (sílex), erguer as armaduras de novo (linha), morte (rosa do wither) |
+| **Wendigo** | O chefe da Lua de Sangue: alguma coisa magra e enorme vestida de alce. Anda em pé, e de quatro passa por um alce doente até chegar perto. | ficar de pé (osso), investida de quatro (couro), bramido (chifre de cabra), garrada (sílex), morte (rosa do wither) |
+| **Olho Guloso** | Uma bola de couro em chamas com um olho só, que voa atrás de você. A pupila é uma boca: ele chupa o seu XP, e o papo das costas estufa e acende de verde quando enche. | sugar o XP (frasco de experiência), engolir (pó de pedra luminosa), fechar a pálpebra (couro), morte (rosa do wither) |
+| **Zumbi Primordial** | O primeiro zumbi, um antigo da cidade antiga tomado pelo sculk. Sai do chão, escuta, morde, e abre as costelas para soltar o grito das almas. | sair do chão (sculk), morder (carne podre), escutar (sensor de vibrações), grito das almas (fragmento de eco), morte (rosa do wither) |
 
 ![Golem de Sucata](docs/imagens/golem_de_sucata.png)
 ![Golem de Fornalha](docs/imagens/golem_de_fornalha.png)
@@ -65,6 +70,11 @@ Para girar os modelos no navegador, abra `visualizador/index.html`.
 ![Piglin Parrudo](docs/imagens/piglin_parrudo.png)
 ![Coágulo](docs/imagens/coagulo.png)
 ![Vulto da Sombra](docs/imagens/vulto_da_sombra.png)
+![Rainha Esmeril](docs/imagens/rainha_esmeril.png)
+![Marionetista](docs/imagens/marionetista.png)
+![Wendigo](docs/imagens/wendigo.png)
+![Olho Guloso](docs/imagens/olho_guloso.png)
+![Zumbi Primordial](docs/imagens/zumbi_primordial.png)
 
 ## Ver no jogo
 
@@ -140,6 +150,11 @@ O corpo de cada mob já sai enxuto:
 | Piglin Parrudo | 330 | 304 | 263 |
 | Coágulo | 288 | 249 | 188 |
 | Vulto da Sombra | 168 | 103 | 91 |
+| Rainha Esmeril | 600 | 456 | 344 |
+| Marionetista | 636 | 563 | 354 |
+| Wendigo | 546 | 460 | 318 |
+| Olho Guloso | 372 | 227 | 213 |
+| Zumbi Primordial | 438 | 334 | 282 |
 
 Ao pôr no seu mod:
 

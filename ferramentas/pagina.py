@@ -22,7 +22,11 @@ ITENS = {"iron_shovel": "pá de ferro", "poppy": "papoula", "iron_ingot": "barra
          "goat_horn": "chifre de cabra", "saddle": "sela",
          "leather": "couro", "crimson_fungus": "fungo carmesim", "golden_axe": "machado de ouro",
          "beef": "bife cru", "redstone": "pó de redstone", "rotten_flesh": "carne podre",
-         "ender_eye": "olho de Ender", "spyglass": "luneta", "arrow": "flecha", "carved_pumpkin": "abóbora entalhada", "ink_sac": "bolsa de tinta"}
+         "ender_eye": "olho de Ender", "spyglass": "luneta", "arrow": "flecha", "carved_pumpkin": "abóbora entalhada", "ink_sac": "bolsa de tinta",
+         "grindstone": "rebolo", "enchanted_book": "livro encantado", "lapis_lazuli": "lápis-lazúli", "shears": "tesoura",
+         "flint": "sílex", "string": "linha",
+         "experience_bottle": "frasco de experiência",
+         "sculk": "sculk"}
 
 
 def conta(v):

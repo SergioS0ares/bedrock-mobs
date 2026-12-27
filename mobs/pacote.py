@@ -151,10 +151,13 @@ def desenho(mob):
     if len(mob.estados) > 1:
         listas["textures"] = {"Array.estados": [f"Texture.{e}" for e in mob.estados]}
         c["textures"] = [f"Array.estados[{_q(ESTADO)}]"]
-    # o que some leva junto o osso dos cubos com furo dele
-    some = [{o: f"{_q(ESTADO)} != {mob.estados.index(e)}"} for e, ossos in mob.esconde.items() for o in mob.com_furado(ossos)]
+    # o que some leva junto o osso dos cubos com furo dele. Um osso que some em mais de um estado leva uma conta só: no jogo, de duas entradas do mesmo osso vale a última
+    some = {}
+    for e, ossos in mob.esconde.items():
+        for o in mob.com_furado(ossos):
+            some.setdefault(o, []).append(f"{_q(ESTADO)} != {mob.estados.index(e)}")
     if some:
-        c["part_visibility"] = some
+        c["part_visibility"] = [{o: " && ".join(contas)} for o, contas in some.items()]
     return {"format_version": "1.8.0", "render_controllers": {f"controller.render.{mob.nome}": c}}
 
 
@@ -226,12 +229,21 @@ NOMES_DAS_ACOES = {
     "cantar": ("Cantar", "Sing"), "chover": ("Chover na plantação", "Rain on the crops"), "jorrar": ("Soltar um arco-íris", "Blow a rainbow"), "pousar": ("Descer para você subir", "Come down to board"),
     "cascudo": ("Cascudo", "Knuckle rap"), "barrigada": ("Barrigada", "Belly bump"), "fincar_marco": ("Fincar o marco do território", "Plant the territory post"), "tacada": ("Tacada com o tronco", "Log swing"),
     "pulsar": ("Pulsar", "Throb"), "pingar": ("Pingar", "Drip"), "cuspir_longe": ("Cuspir de longe", "Spit from afar"),
-    "encarar": ("Encarar", "Stare"), "espiar": ("Espiar de lado", "Peek"), "apontar": ("Apontar para você", "Point at you"), "sorrir": ("Sorrir", "Grin"), "sumir": ("Sumir na sombra", "Sink into the shadow")}
+    "encarar": ("Encarar", "Stare"), "espiar": ("Espiar de lado", "Peek"), "apontar": ("Apontar para você", "Point at you"), "sorrir": ("Sorrir", "Grin"), "sumir": ("Sumir na sombra", "Sink into the shadow"),
+    "amolar": ("Amolar as lâminas", "Sharpen the blades"), "arrancar": ("Arrancar o encantamento", "Rip the enchantment off"), "feitico": ("Lançar o feitiço roubado", "Cast the stolen spell"),
+    "cortar": ("Cortar os fios de uma armadura", "Cut one armour's strings"), "cair": ("Cortar os últimos fios", "Cut the last strings"), "erguer": ("Erguer as armaduras de novo", "Raise the armours again"),
+    "levantar": ("Ficar de pé", "Rise on two legs"), "investida": ("Investida de quatro", "Charge on all fours"), "bramido": ("Bramido", "Bellow"), "garrada": ("Garrada", "Claw sweep"),
+    "sugar": ("Sugar o XP", "Suck the XP"), "fechar": ("Fechar a pálpebra", "Shut the eyelid"),
+    "nascer": ("Sair do chão", "Claw out of the ground"), "morder": ("Morder", "Bite"), "grito": ("Grito das almas", "Soul shriek")}
 # o nome de cada pintura, para o visualizador
 NOMES_DOS_ESTADOS = {"apagado": "Apagado", "alerta": "Em alerta", "dia": "De dia, na estaca", "com_minerio": "Com o minério", "visao": "Poção de visão", "salto": "Poção de salto", "furia": "Em fúria", "montado": "Montado", "vazio": "Sem os itens",
                      "ouro": "Nota do ouro", "diamante": "Nota do diamante", "esmeralda": "Nota da esmeralda", "frio": "Com a casca fria", "encharcado": "Encharcado", "acelerado": "Tempo acelerado", "oxidado": "Oxidado", "aberto": "Portal aberto",
                      "chuva": "Chovendo",
                      "visto": "Visto, sorrindo",
+                     "encantada": "Com o encantamento roubado", "tombada": "Tombada",
+                     "um": "Só uma armadura", "nenhum": "Sem armaduras, caído",
+                     "de_quatro": "De quatro, como um alce",
+                     "cheio": "Cheio de XP",
                      "mordomo": "Pose: mordomo", "heroi": "Pose: herói", "campeao": "Pose: campeão", "reverencia": "Pose: reverência", "apontar": "Pose: apontar", "pensador": "Pose: pensador", "bailarina": "Pose: bailarina", "continencia": "Pose: continência"}
 
 

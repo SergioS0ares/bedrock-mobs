@@ -19,7 +19,7 @@ from mobs.pose import espelha, osso  # noqa: E402
 
 todos = pytest.mark.parametrize("mob", MOBS, ids=lambda m: m.nome)
 CHAO = {"golem_de_sucata", "golem_de_sino", "caranguejo_bau", "tatu_bigorna", "toupeira_mineira", "cavaleiro_vazio", "sentinela_real", "rei_bigorna", "golenzinho_corrompido",
-        "trio_parafuso", "golem_de_lapide", "golem_de_mausoleu", "golem_de_ametista", "golem_de_magma", "golem_de_esponja", "golem_relojoeiro", "golem_de_magnetita", "golem_de_obsidiana", "piglin_parrudo", "vulto_da_sombra"}  # os que pisam
+        "trio_parafuso", "golem_de_lapide", "golem_de_mausoleu", "golem_de_ametista", "golem_de_magma", "golem_de_esponja", "golem_relojoeiro", "golem_de_magnetita", "golem_de_obsidiana", "piglin_parrudo", "vulto_da_sombra", "rainha_esmeril", "marionetista", "wendigo", "zumbi_primordial"}  # os que pisam
 
 
 def _faces(mob):
@@ -383,3 +383,49 @@ def test_a_cusparada_do_coagulo_so_sai_quando_ele_cospe():
             if acao != solta:
                 p = np.linalg.solve(r, (previa.cantos([onde[nome]]) - t).T).T      # no espaço da carne, que incha, murcha e gira
                 assert (p > (-(x + w), y, z)).all() and (p < (-x, y + h, z + d)).all(), (nome, acao)
+
+
+def test_a_rainha_amola_na_beira_do_rebolo_e_guarda_as_faiscas_dentro_dele():
+    """Amolando, as lâminas encostam na beira do rebolo do meio sem entrar na pedra. Fora das ações, as faíscas e os glifos ficam no miolo do rebolo de baixo."""
+    mob = next(m for m in MOBS if m.nome == "rainha_esmeril")
+
+    def fundo(mexe, roda, quem):
+        """Quanto cada canto está dentro do rebolo (negativo: a folga)."""
+        caixas = {b["name"]: previa.cantos([(b, onde, folha)]) for b, onde, folha in previa.partes(mob, mexe) if b.get("cubes")}
+        pedra, p = caixas[roda], np.concatenate([k for n, k in caixas.items() if n.startswith(quem)])
+        raio = np.hypot(pedra[:, 0], pedra[:, 2]).max() * np.cos(np.pi / 8)
+        return np.minimum.reduce([raio - np.hypot(p[:, 0], p[:, 2]), p[:, 1] - pedra[:, 1].min(), pedra[:, 1].max() - p[:, 1]])
+    for t in np.linspace(.9, 2.05, 12):
+        assert -4 < fundo(previa.pose(mob, {"parado": t, "amolar": t}), "wheel_mid", "blade_").max() < 0, t
+    for t in (0, 1.3, 2.9):
+        assert fundo(previa.pose(mob, {"parado": t}), "wheel_low", ("spark_", "glyph_")).min() > .5, t
+
+
+def test_a_armadura_derrubada_do_marionetista_fica_dentro_do_peito():
+    """A armadura que caiu não some: fica encolhida dentro do peito dele, que é um cubo fechado. Nenhum canto dela, nem dos fios, pode sair dali: parado, andando, caído ou morto,
+    nem enquanto ele despenca, se levanta ou tomba, com o peito dobrando em volta do que guarda."""
+    mob, tempos = next(m for m in MOBS if m.nome == "marionetista"), np.linspace(0, 9, 10)
+    casos = [("um", "b", {"parado_um": t}) for t in tempos] + [("um", "b", {"parado_um": t, "andar_um": t}) for t in tempos] + [("nenhum", "ab", {"caido": t}) for t in tempos]
+    casos += [("um", "b", {"parado_um": t, "cortar": t}) for t in (2.6, 2.9, 3.2)] + [("nenhum", "b", {"caido": t, "cair": t}) for t in np.linspace(0, 3.6, 19)] + [("nenhum", "a", {"caido": t, "cair": t}) for t in np.linspace(2, 3.6, 9)]
+    casos += [("dois", "ab", {"parado": t, "erguer": t}) for t in np.linspace(0, 2.15, 12)] + [("nenhum", "ab", {"caido": t, "morte": t}) for t in np.linspace(0, 4.2, 22)]
+    for estado, guardadas, toca in casos:
+        todas = previa.partes(mob, previa.pose(mob, toca, anda=toca.get("andar_um", 0), modified_move_speed=1), estado)
+        peito, onde = next((b["cubes"][0], onde) for b, onde, _ in todas if b["name"] == "torso")
+        (x, y, z), (w, h, d) = peito["origin"], peito["size"]
+        for k in guardadas:
+            dela = [p for p in todas if p[0]["name"].endswith(f"_{k}") and not p[0]["name"].startswith(("cross", "wood"))]
+            assert len(dela) == 14, "quatro fios, quatro pêndulos, quatro peças e duas pernas"
+            dentro = (previa.cantos(dela) - onde.t) @ np.linalg.inv(onde.r).T       # no espaço do peito, para valer com ele dobrado
+            assert ((dentro > (-x - w, y, z)) & (dentro < (-x, y + h, z + d))).all(), (estado, k, toca)
+
+
+def test_o_anel_e_a_mancha_do_zumbi_ficam_dentro_da_bacia():
+    """O anel do grito e a mancha de sculk só aparecem na hora deles: parado, andando, mordendo e escutando, a bacia cobre os dois."""
+    mob = next(m for m in MOBS if m.nome == "zumbi_primordial")
+    soltas = [("morder", t) for t in np.linspace(0, 1.6, 17)] + [("escutar", t) for t in np.linspace(0, 3, 16)]
+    for mexe in ({}, *(previa.pose(mob, {"parado": t, "andar": t}, anda=t * 2) for t in np.linspace(0, 6, 25)), *(previa.pose(mob, {"parado": t, acao: t}) for acao, t in soltas)):
+        caixas = {b["name"]: previa.cantos([(b, onde, folha)]) for b, onde, folha in previa.partes(mob, mexe) if b.get("cubes")}
+        bacia = caixas["body"]
+        for nome in ("wave", "patch"):
+            p = caixas[nome]
+            assert (p.max(0) < bacia.max(0)).all() and (p.min(0) > bacia.min(0)).all(), nome
