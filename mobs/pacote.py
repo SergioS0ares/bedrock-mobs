@@ -10,6 +10,7 @@ from .base import DONO
 from .tinta import Tela  # noqa: F401  (quem só quer pintar importa daqui)
 
 ACAO, ESTADO = f"{DONO}:acao", f"{DONO}:estado"
+TROCA_POSE = f"{DONO}:troca_pose"
 FUMACA = f"{DONO}:fumaca"
 PASTA = f"textures/{DONO}"
 
@@ -18,6 +19,24 @@ def _numeros(mob): return {nome: i for i, nome in enumerate(mob.acoes, 1)}
 
 
 # ---------- o comportamento ----------
+
+JOGADOR = {"test": "is_family", "subject": "other", "value": "player"}
+
+
+def _agachado(sim): return {"test": "is_sneak_held", "subject": "other", "value": sim}
+def _mao(quem): return {"test": "all_slots_empty", "subject": quem, "operator": "not", "value": "hand"}
+
+
+def toques(mob):
+    """O que acontece quando o jogador toca nele: cada ação tem o seu item, quem tem poses troca com o jogador agachado, e quem segura item recebe e devolve como o Allay."""
+    sai = [{"on_interact": {"filters": {"all_of": [JOGADOR, _agachado(True)]}, "event": TROCA_POSE, "target": "self"}, "use_item": False, "interact_text": f"action.{TROCA_POSE.replace(':', '.')}"}] if mob.poses else []
+    sai += [{"on_interact": {"filters": {"all_of": [JOGADOR, {"test": "has_equipment", "subject": "other", "domain": "hand", "value": item.split(":")[1]}]}, "event": f"{DONO}:faz_{nome}", "target": "self"},
+             "use_item": False, "interact_text": f"action.{DONO}.{nome}"} for nome, (_, item) in mob.acoes.items() if item]
+    if mob.recebe:
+        sai.append({"on_interact": {"filters": {"all_of": [JOGADOR, _agachado(False), {"any_of": [_mao("other"), _mao("self")]}]}, "event": f"{DONO}:faz_{mob.recebe}", "target": "self"},
+                    "give_item": True, "take_item": True, "interact_text": f"action.{DONO}.{mob.recebe}"})
+    return sai
+
 
 def entidade(mob):
     solto, preso, caido, para = f"{DONO}:solto", f"{DONO}:preso", f"{DONO}:caido", f"{DONO}:para"
@@ -37,10 +56,7 @@ def entidade(mob):
         "minecraft:knockback_resistance": {"value": 1}, "minecraft:pushable": {"is_pushable": False, "is_pushable_by_piston": False},
         "minecraft:conditional_bandwidth_optimization": {"default_values": {"max_optimized_distance": 48, "max_dropped_ticks": 7, "use_motion_prediction_hints": True}},   # longe do jogador, menos avisos de posição
         "minecraft:damage_sensor": {"triggers": [{"cause": "fall", "deals_damage": "no"}, {"cause": "suffocation", "deals_damage": "no"}]},
-        "minecraft:interact": {"interactions": [{
-            "on_interact": {"filters": {"all_of": [{"test": "is_family", "subject": "other", "value": "player"}, {"test": "has_equipment", "subject": "other", "domain": "hand", "value": item.split(":")[1]}]},
-                            "event": tempos[nome], "target": "self"},
-            "use_item": False, "interact_text": f"action.{DONO}.{nome}"} for nome, (_, item) in mob.acoes.items()]}}
+        "minecraft:interact": {"interactions": toques(mob)}, **({"minecraft:inventory": {"inventory_size": 1}} if mob.recebe else {})}
     if mob.voa:
         base |= {"minecraft:can_fly": {}, "minecraft:movement.hover": {}, "minecraft:navigation.hover": {"can_path_over_water": True, "can_path_from_air": True, "avoid_damage_blocks": True}}
     else:
@@ -56,7 +72,8 @@ def entidade(mob):
     # quem voa leva a gravidade nos grupos, porque ela muda: o Golem de Fornalha apagado cai no chão e fica lá
     no_ar = {"minecraft:flying_speed": {"value": 0}, "minecraft:physics": {"has_gravity": False}} if mob.voa else {}
     grupos = {solto: {**andar, **({"minecraft:physics": {"has_gravity": False}} if mob.voa else {})}, preso: {"minecraft:movement": {"value": 0}, **no_ar}}
-    if mob.repouso:
+    travados = [e for e in mob.estados if mob.travado_em(e)]
+    if travados:
         grupos[caido] = {"minecraft:movement": {"value": 0}, **no_ar, **({"minecraft:physics": {"has_gravity": True}} if mob.voa else {})}
     corpos = list(grupos)
     grupos |= {tempos[nome]: {"minecraft:timer": {"looping": False, "time": dura, "time_down_event": {"event": para, "target": "self"}}} for nome, (dura, _) in mob.acoes.items()}
@@ -67,17 +84,18 @@ def entidade(mob):
 
     def faz(nome, numero):
         estado = mob.no_estado.get(nome, mob.estados[0])     # a ação diz em que estado ele fica: apagar apaga, abastecer acende
-        return troca({ACAO: numero, **({ESTADO: mob.estados.index(estado)} if len(mob.estados) > 1 else {})}, [caido if estado in mob.repouso else preso, tempos[nome]])
+        return troca({ACAO: numero, **({ESTADO: mob.estados.index(estado)} if len(mob.estados) > 1 and not mob.poses else {})}, [caido if estado in travados else preso, tempos[nome]])
 
     def no_repouso(sim):
-        return {"filters": {"any_of" if sim else "all_of": [{"test": "int_property", "domain": ESTADO, "operator": "==" if sim else "!=", "value": mob.estados.index(e)} for e in mob.repouso]}}
+        return {"filters": {"any_of" if sim else "all_of": [{"test": "int_property", "domain": ESTADO, "operator": "==" if sim else "!=", "value": mob.estados.index(e)} for e in travados]}}
     volta = troca({ACAO: 0}, [solto])
-    if mob.repouso:                                          # parado num estado de repouso, ele não volta a andar
+    if travados:                                             # num estado em que ele fica travado, ele não volta a andar
         volta = {"sequence": [*troca({ACAO: 0}, [caido], **no_repouso(True))["sequence"], *troca({ACAO: 0}, [solto], **no_repouso(False))["sequence"]]}
     return {"format_version": "1.21.0", "minecraft:entity": {
         "description": {"identifier": mob.id, "is_spawnable": True, "is_summonable": True, "properties": propriedades},
         "components": base, "component_groups": grupos,
-        "events": {"minecraft:entity_spawned": {"add": {"component_groups": [solto]}}, **{tempos[nome]: faz(nome, i) for nome, i in _numeros(mob).items()}, para: volta}}}
+        "events": {"minecraft:entity_spawned": {"add": {"component_groups": [solto]}}, **{tempos[nome]: faz(nome, i) for nome, i in _numeros(mob).items()}, para: volta,
+                   **({TROCA_POSE: {"set_property": {ESTADO: f"math.mod(query.property('{ESTADO}') + 1, {len(mob.estados)})"}}} if mob.poses else {})}}}
 
 
 # ---------- o que aparece ----------
@@ -97,15 +115,19 @@ LONGE = "q.distance_from_camera"
 def visual(mob):
     nomes, estados = mob.movimentos(), mob.estados
     animacoes = {n: mob.animacao(n) for n in nomes}
-    anda = f"{_q(ACAO)} == 0 ? math.min(1, q.modified_move_speed * 2) : 0"
+    anda, em = f"{_q(ACAO)} == 0 ? math.min(1, q.modified_move_speed * 2) : 0", {e: f"{_q(ESTADO)} == {i}" for i, e in enumerate(estados)}
     # a respiração de quem está parado some de longe; a batida de asa de quem voa, não
     perto = "" if mob.voa else f"{LONGE} < {2 * mob.longe}"
     toca = [{mob.base[0]: perto} if perto else mob.base[0]]
-    if mob.repouso:
-        toca = [{mob.base[0]: " || ".join(f"{_q(ESTADO)} == {i}" for i, e in enumerate(estados) if e not in mob.repouso)},
-                *({a: f"{_q(ESTADO)} == {estados.index(e)}"} for e, a in mob.repouso.items())]
-        anda = f"{_q(ESTADO)} == 0 && {anda}"
-    toca += [{mob.base[1]: anda}] + (["acoes"] if mob.acoes else [])
+    if mob.poses:
+        toca, animacoes["poses"] = ["poses"], f"controller.animation.{mob.nome}.poses"
+    elif mob.repouso:
+        toca = [{mob.base[0]: " || ".join(em[e] for e in estados if e not in mob.repouso)}, *({a: em[e]} for e, a in mob.repouso.items())]
+    # cada jeito de andar vale nos estados dele, e em nenhum quando ele fica travado
+    for a in dict.fromkeys(mob.anda_em(e) for e in estados):
+        vale = [e for e in estados if mob.anda_em(e) == a and not mob.travado_em(e)]
+        toca.append({a: anda if len(vale) == len(estados) else f"({' || '.join(em[e] for e in vale)}) && {anda}"})
+    toca += ["acoes"] if mob.acoes else []
     if mob.acoes:
         animacoes["acoes"] = f"controller.animation.{mob.nome}.acoes"
     descricao = {
@@ -113,6 +135,8 @@ def visual(mob):
         "textures": {"default" if len(estados) == 1 else e: f"{PASTA}/{mob.textura_de(e)}" for e in estados},
         "geometry": {"default": mob.modelo, "longe": f"{mob.modelo}.longe"}, "animations": animacoes, "scripts": {"animate": toca}, "render_controllers": [f"controller.render.{mob.nome}"],
         "spawn_egg": {"base_color": mob.ovo[0], "overlay_color": mob.ovo[1]}}
+    if mob.recebe:
+        descricao["enable_attachables"] = True               # sem isto, o arco e o escudo não aparecem na mão dele
     if mob.solta_fumaca():
         animacoes["fumaca"] = f"controller.animation.{mob.nome}.fumaca"
         toca.append("fumaca")
@@ -140,7 +164,10 @@ def controles(mob):
     if mob.acoes:
         todos = {"solto": 0, **_numeros(mob)}
         sai[f"controller.animation.{mob.nome}.acoes"] = {"initial_state": "solto", "states": {
-            nome: {**({"animations": [nome]} if n else {}), "blend_transition": .1, "transitions": [{outro: f"{_q(ACAO)} == {i}"} for outro, i in todos.items() if outro != nome]} for nome, n in todos.items()}}
+            nome: {**({"animations": [nome]} if n else {}), "blend_transition": 0 if mob.comeca_fora() else .1, "transitions": [{outro: f"{_q(ACAO)} == {i}"} for outro, i in todos.items() if outro != nome]} for nome, n in todos.items()}}
+    if mob.poses:
+        sai[f"controller.animation.{mob.nome}.poses"] = {"initial_state": mob.estados[0], "states": {
+            e: {"animations": [mob.parado_em(e)], "blend_transition": .4, "transitions": [{outro: f"{_q(ESTADO)} == {i}"} for i, outro in enumerate(mob.estados) if outro != e]} for e in mob.estados}}
     if mob.solta_fumaca():
         ligado = f" && {_q(ESTADO)} == 0" if len(mob.estados) > 1 else ""
         sai[f"controller.animation.{mob.nome}.fumaca"] = {"initial_state": "espera", "states": {
@@ -187,9 +214,19 @@ NOMES_DAS_ACOES = {
     "farejar": ("Farejar", "Sniff"), "acordar": ("Acordar", "Wake up"), "fincar": ("Fincar no chão", "Stand on the stake"), "ceifar": ("Ceifar", "Reap"), "espantar": ("Espantar", "Scare away"),
     "cavar": ("Cavar", "Burrow"), "entregar": ("Trazer o minério", "Bring the ore"), "engolir": ("Engolir", "Swallow"), "misturar": ("Misturar", "Brew"), "golpe": ("Golpe", "Slash"),
     "guarda": ("Entrar em guarda", "Guard"), "desmontar": ("Desmontar", "Fall apart"), "gritar": ("Gritar", "Shriek"), "escutar": ("Escutar", "Listen"), "tapa": ("Dar um tapa", "Slap"),
-    "martelada": ("Martelada", "Hammer blow"), "atrair": ("Ligar o ímã", "Turn on the magnet"), "crescer": ("Crescer", "Grow")}
+    "martelada": ("Martelada", "Hammer blow"), "atrair": ("Ligar o ímã", "Turn on the magnet"), "crescer": ("Crescer", "Grow"),
+    "juntar": ("Montar o golem grande", "Assemble"), "rodopio": ("Rodopio", "Whirlwind"), "separar": ("Separar", "Split up"), "rolar": ("Rolar em volta", "Roll around"),
+    "devolver": ("Devolver os itens", "Give the items back"), "proteger": ("Proteger os itens", "Protect the items"), "descansar": ("Descansar em paz", "Rest in peace"),
+    "cantar_ouro": ("Cantar a nota do ouro", "Sing the gold note"), "cantar_diamante": ("Cantar a nota do diamante", "Sing the diamond note"), "cantar_esmeralda": ("Cantar a nota da esmeralda", "Sing the emerald note"), "afinar": ("Afinar", "Tune up"),
+    "trilha": ("Fazer o caminho de pedra", "Lay the stone path"), "erupcao": ("Erupção", "Eruption"), "esfriar": ("Esfriar", "Cool down"), "esquentar": ("Quebrar a casca", "Break the shell"),
+    "beber": ("Beber a água", "Drink the water"), "esguichar": ("Esguichar", "Squirt"), "espremer": ("Espremer", "Wring out"),
+    "acelerar": ("Acelerar o tempo", "Speed up time"), "dar_corda": ("Dar corda", "Wind up"), "oxidar": ("Oxidar", "Oxidize"), "encerar": ("Encerar", "Wax"),
+    "receber": ("Entregar ou pegar o item", "Give or take the item"), "carregar": ("Carregar a chunk", "Load the chunk"),
+    "arremessar": ("Arremessar um bloco", "Throw a block"), "esmagar": ("Esmagar", "Smash"), "invocar": ("Abrir o portal", "Open the portal")}
 # o nome de cada pintura, para o visualizador
-NOMES_DOS_ESTADOS = {"apagado": "Apagado", "alerta": "Em alerta", "dia": "De dia, na estaca", "com_minerio": "Com o minério", "visao": "Poção de visão", "salto": "Poção de salto", "furia": "Em fúria"}
+NOMES_DOS_ESTADOS = {"apagado": "Apagado", "alerta": "Em alerta", "dia": "De dia, na estaca", "com_minerio": "Com o minério", "visao": "Poção de visão", "salto": "Poção de salto", "furia": "Em fúria", "montado": "Montado", "vazio": "Sem os itens",
+                     "ouro": "Nota do ouro", "diamante": "Nota do diamante", "esmeralda": "Nota da esmeralda", "frio": "Com a casca fria", "encharcado": "Encharcado", "acelerado": "Tempo acelerado", "oxidado": "Oxidado", "aberto": "Portal aberto",
+                     "mordomo": "Pose: mordomo", "heroi": "Pose: herói", "campeao": "Pose: campeão", "reverencia": "Pose: reverência", "apontar": "Pose: apontar", "pensador": "Pose: pensador", "bailarina": "Pose: bailarina", "continencia": "Pose: continência"}
 
 
 def textos(lingua):
@@ -199,6 +236,8 @@ def textos(lingua):
         linhas += [f"entity.{m.id}.name={nome}", f"item.spawn_egg.entity.{m.id}.name={f'Ovo de {nome}' if lingua == 'pt_BR' else f'{nome} Spawn Egg'}"]
     usadas = {a for m in MOBS for a in m.acoes}
     linhas += [f"action.{DONO}.{a}={NOMES_DAS_ACOES[a][lingua != 'pt_BR']}" for a in sorted(usadas)]
+    if any(m.poses for m in MOBS):
+        linhas.append(f"action.{TROCA_POSE.replace(':', '.')}={'Trocar de pose' if lingua == 'pt_BR' else 'Change pose'}")
     return "\n".join(linhas) + "\n"
 
 

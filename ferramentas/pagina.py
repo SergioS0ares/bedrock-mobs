@@ -16,7 +16,9 @@ ITENS = {"iron_shovel": "pá de ferro", "poppy": "papoula", "iron_ingot": "barra
          "wither_rose": "rosa do wither", "gold_ingot": "barra de ouro", "chest": "baú", "bell": "sino", "sand": "areia", "sandstone": "arenito", "glowstone_dust": "pó de pedra luminosa", "shield": "escudo",
          "raw_iron": "ferro bruto", "raw_gold": "ouro bruto", "torch": "tocha", "wheat": "trigo", "iron_hoe": "enxada de ferro", "iron_pickaxe": "picareta de ferro", "nether_wart": "fungo do Nether",
          "glass_bottle": "frasco de vidro", "iron_sword": "espada de ferro", "echo_shard": "fragmento de eco", "sculk_sensor": "sensor de vibrações", "cobblestone": "pedregulho", "anvil": "bigorna",
-         "lodestone": "magnetita", "iron_block": "bloco de ferro"}
+         "lodestone": "magnetita", "iron_block": "bloco de ferro", "iron_nugget": "pepita de ferro", "gold_nugget": "pepita de ouro", "iron_axe": "machado de ferro", "slime_ball": "bola de slime", "diamond": "diamante", "emerald": "esmeralda",
+         "amethyst_shard": "fragmento de ametista", "magma_cream": "creme de magma", "water_bucket": "balde de água", "lava_bucket": "balde de lava", "bucket": "balde", "prismarine_shard": "fragmento de prismarinho", "clock": "relógio",
+         "copper_ingot": "barra de cobre", "honeycomb": "favo de mel", "obsidian": "obsidiana", "crying_obsidian": "obsidiana chorona", "flint_and_steel": "isqueiro", "soul_sand": "areia das almas", "compass": "bússola"}
 
 
 def conta(v):
@@ -64,9 +66,9 @@ def escrever():
         nomes = list(texturas)
         dados = {
             "id": m.nome.replace("_", "-"), "nome": m.titulo["pt_BR"], "faz": m.faz, "vida": m.vida, "ossos": ossos(m), "folha": folha.size, "pinturas": [pintura(i) for i in texturas.values()], "pinta": [nomes.index(m.textura_de(e)) for e in m.estados],
-            "estados": m.estados, "nomes": [NOMES_DOS_ESTADOS.get(e, e) for e in m.estados], "esconde": {e: m.com_furado(o) for e, o in m.esconde.items()}, "repouso": m.repouso, "noEstado": m.no_estado, "base": m.base, "voa": m.voa, "fixo": m.fixo,
+            "estados": m.estados, "nomes": [NOMES_DOS_ESTADOS.get(e, e) for e in m.estados], "esconde": {e: m.com_furado(o) for e, o in m.esconde.items()}, "repouso": m.repouso, "passeio": m.passeio, "noEstado": m.no_estado, "base": m.base, "voa": m.voa, "poses": m.poses, "fixo": m.fixo,
             "longe": m.longe, "peso": [m.peso()["perto"]["faces"], m.peso()["longe"]["faces"]],
-            "acoes": [[a, NOMES_DAS_ACOES[a][0], ITENS[item.split(":")[1]]] for a, (_, item) in m.acoes.items()]}
+            "acoes": [[a, NOMES_DAS_ACOES[a][0], ITENS[item.split(":")[1]] if item else "qualquer item", int(a in m.comeca_fora())] for a, (_, item) in m.acoes.items()]}
         sai.append(json.dumps(dados, ensure_ascii=False, separators=(",", ":"))[:-1] + ",movimentos:{" + ",".join(f"{n}:{movimento(a)}" for n, a in m.movimentos().items()) + "}},")
     with open(os.path.join(RAIZ, "visualizador", "mobs.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(sai) + "\n];\n")

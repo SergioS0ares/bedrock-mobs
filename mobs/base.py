@@ -47,6 +47,24 @@ def dois(*args, **faces):
     return [par(s, *args, **faces) for s in (1, -1)]
 
 
+def prisma(pinta, centro, raio, grosso, eixo="y", lados=6, tampa=None, **faces):
+    """Uma porca (`lados`=6) ou um disco de 8 lados, feito de caixas giradas no `eixo` (y: deitado; z: em pé, de frente). `raio` é do centro até o meio de um lado.
+    `tampa` pinta as duas pontas; as `faces` são só da primeira caixa, que é a mais grossa: a frente e a tampa inteira de cima são dela."""
+    n, sai, largo = lados // 2, [], 2 * raio * math.tan(math.pi / lados)
+    pontas = ("up", "down") if eixo == "y" else ("north", "south")
+    for k in range(n):
+        g = grosso - .12 * k                                 # cada caixa um fio mais fina, para as pontas não brigarem na tela
+        tam = [largo, g, 2 * raio] if eixo == "y" else [largo, 2 * raio, g]
+        sai.append(cubo(pinta, [m - t / 2 for m, t in zip(centro, tam)], tam, [180 / n * k if e == eixo else 0 for e in "xyz"] if k else None, centro, **{**({p: tampa for p in pontas} if tampa else {}), **(faces if not k else {})}))
+    return sai
+
+
+def anel(pinta, centro, fora, dentro, grosso, lados=8, **faces):
+    """Um anel em pé, de frente, com o furo de verdade no meio."""
+    largo = 2 * fora * math.tan(math.pi / lados)
+    return [cubo(pinta, [centro[0] - largo / 2, centro[1] + dentro, centro[2] - (grosso - .12 * (k % 2)) / 2], [largo, fora - dentro, grosso - .12 * (k % 2)], [0, 0, 360 / lados * k] if k else None, centro, **faces) for k in range(lados)]
+
+
 def osso(nome, pai, pivo, cubos=(), gira=None, **pontos):
     """Um osso. `pontos`: lugares com nome (locators), de onde sai fumaça ou onde alguém senta."""
     return {"name": nome, **({"parent": pai} if pai else {}), "pivot": list(pivo), **({"rotation": list(gira)} if gira else {}), "cubes": list(cubos),
@@ -92,11 +110,12 @@ class Mob:
     titulo: dict                                # {"pt_BR": ..., "en_US": ...}
     corpo: object                               # corpo(estado) -> ossos
     movimentos: object                          # movimentos() -> {nome: animação}
-    densidade: int = 2                          # pontos de pintura por medida: 2 = textura 32x32, 1 = 16x16
+    densidade: float = 2                        # pontos de pintura por medida: 2 = textura 32x32, 1 = 16x16
     estados: tuple = ("normal",)                # pinturas diferentes no mesmo corpo
     acoes: dict = field(default_factory=dict)   # {nome: (segundos, item que mostra ela no addon de teste)}
     base: tuple = ("parado", "andar")           # o que toca sempre, e o que toca quando se mexe
     repouso: dict = field(default_factory=dict) # {estado: a animação que toma o lugar do parado nele}
+    passeio: dict = field(default_factory=dict) # {estado: a animação que toma o lugar do andar nele}. Num estado de repouso sem passeio, ele não sai do lugar
     no_estado: dict = field(default_factory=dict)  # {ação: o estado em que ela acontece}
     ovo: tuple = ("#808080", "#A0623C")
     faz: str = ""                               # uma linha, para o catálogo
@@ -106,6 +125,9 @@ class Mob:
     componentes: dict = field(default_factory=dict)
     melhor: dict = field(default_factory=dict)  # {ação: que parte dela (0 a 1) vai na folha de prévia}
     esconde: dict = field(default_factory=dict) # {estado: ossos que não aparecem nele}
+    poses: bool = False                         # os estados são poses de estande de armadura: agachar e tocar passa para a próxima, devagar, e as ações não mexem nela
+    recebe: str = ""                            # a ação que toca quando alguém dá um item para ele segurar (o osso `rightItem` é a mão)
+    exemplo: tuple = ()                         # ossos que só existem na prévia e no visualizador: o item na mão
     voa: bool = False
     fixo: bool = False                          # não sai do lugar
     longe: int = 24                             # a partir de quantos blocos entra o corpo simples
@@ -117,6 +139,17 @@ class Mob:
     def modelo(self): return f"geometry.{self.nome}"
 
     def parado_em(self, estado): return self.repouso.get(estado, self.base[0])
+
+    def travado_em(self, estado): return estado in self.repouso and estado not in self.passeio and not self.fixo
+
+    def anda_em(self, estado): return self.passeio.get(estado, self.base[1])
+
+    @lru_cache(maxsize=None)
+    def comeca_fora(self):
+        """As ações que começam na pose de outro estado ou fora do lugar (montar, sair da terra). Nessas, misturar o começo com a pose de antes daria um pulo."""
+        def primeira(canais): return [v["post"] if isinstance(v, dict) else v for v in (min(k.items(), key=lambda i: float(i[0]))[1] for k in canais.values())]
+        neutro = ([0, 0, 0], [1, 1, 1])
+        return tuple(a for a in self.acoes if any(v not in neutro for canais in self.movimentos()[a]["bones"].values() for v in primeira(canais)))
 
     def solta_fumaca(self): return any("fumaca" in b.get("locators", {}) for b in self.montado()[0])
 
@@ -211,6 +244,7 @@ class Mob:
 
     def geometria(self, longe=False):
         ossos, folha = self.montado(longe=longe)
+        ossos = [b for b in ossos if b["name"] not in self.exemplo]
         largo, alto, meio = self.limites
         return {"format_version": "1.12.0", "minecraft:geometry": [{
             "description": {"identifier": self.modelo + ".longe" * longe, "texture_width": folha.width, "texture_height": folha.height,
@@ -246,7 +280,7 @@ def retas(*passos):
 
 
 def sempre(ossos, **mais):
-    return {"loop": True, "bones": ossos, **mais}
+    return {"loop": True, "bones": {o: {canal: list(v) if isinstance(v, tuple) else v for canal, v in canais.items()} for o, canais in ossos.items()}, **mais}
 
 
 def gesto(dura, ossos, **mais):

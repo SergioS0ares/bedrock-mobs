@@ -14,5 +14,14 @@ from .cavaleiro_vazio import MOB as CAVALEIRO
 from .sentinela_real import MOB as SENTINELA
 from .rei_bigorna import MOB as REI
 from .golenzinho_corrompido import MOB as GOLENZINHO
+from .trio_parafuso import MOB as TRIO
+from .golem_de_mausoleu import MOB as MAUSOLEU
+from .golem_de_lapide import MOB as LAPIDE
+from .golem_de_ametista import MOB as AMETISTA
+from .golem_de_magma import MOB as MAGMA
+from .golem_de_esponja import MOB as ESPONJA
+from .golem_relojoeiro import MOB as RELOJOEIRO
+from .golem_de_magnetita import MOB as MAGNETITA
+from .golem_de_obsidiana import MOB as OBSIDIANA
 
-MOBS = (SUCATA, FORNALHA, PHANTOM, CARANGUEJO, SINO, VERME, MARIPOSA, TATU, ESPANTALHO, TOUPEIRA, SAPO, CAVALEIRO, SENTINELA, REI, GOLENZINHO)
+MOBS = (SUCATA, FORNALHA, PHANTOM, CARANGUEJO, SINO, VERME, MARIPOSA, TATU, ESPANTALHO, TOUPEIRA, SAPO, CAVALEIRO, SENTINELA, REI, GOLENZINHO, TRIO, LAPIDE, MAUSOLEU, AMETISTA, MAGMA, ESPONJA, RELOJOEIRO, MAGNETITA, OBSIDIANA)

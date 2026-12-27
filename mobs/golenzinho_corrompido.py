@@ -5,7 +5,7 @@ A pedra, as rachaduras e as manchas são desenhadas pelo lugar no corpo, e não 
 import numpy as np
 
 from .base import OLHAR, Mob, chaves, cubo as c, dois, gesto, onda, osso, par, passo, retas, sempre, silhueta
-from .tinta import onde
+from .tinta import campo, onde
 
 PEDRA = [(52, 54, 57), (82, 83, 83), (113, 113, 111), (128, 128, 125), (141, 141, 137), (156, 156, 151), (174, 173, 166)]
 SCULK = [(4, 17, 25), (6, 31, 43), (9, 47, 60), (15, 68, 82), (24, 98, 112), (36, 142, 154)]
@@ -14,23 +14,8 @@ CHIFRE = [(88, 80, 62), (140, 130, 104), (180, 170, 140), (208, 199, 170), (228,
 NEGRO = (3, 8, 13)
 MEIO = (0, -.75)                                             # o centro do buraco da cabeça, em x e z
 
-_NUVEM = np.random.default_rng(11).random((24, 24, 24))
 _sorte = np.random.default_rng(5)
 _CELULAS = np.array([(x, y, z) for x in np.arange(-8, 9, 2.7) for y in np.arange(-1, 18, 2.7) for z in np.arange(-6, 7, 2.7)]) + _sorte.uniform(-1.1, 1.1, (7 * 8 * 5, 3))[: len(np.arange(-8, 9, 2.7)) * len(np.arange(-1, 18, 2.7)) * len(np.arange(-6, 7, 2.7))]
-
-
-def campo(x, y, z, celula, desvio=0):
-    """Manchas macias de 0 a 1 no espaço do corpo, que não quebram na quina."""
-    p = [v / celula + 40 + desvio for v in (x, y, z)]
-    i = [np.floor(v).astype(int) for v in p]
-    f = [(v - k) ** 2 * (3 - 2 * (v - k)) for v, k in zip(p, i)]
-    sai = 0
-    for a in (0, 1):
-        for b in (0, 1):
-            for d in (0, 1):
-                peso = (f[0] if a else 1 - f[0]) * (f[1] if b else 1 - f[1]) * (f[2] if d else 1 - f[2])
-                sai = sai + peso * _NUVEM[(i[0] + a) % 24, (i[1] + b) % 24, (i[2] + d) % 24]
-    return sai
 
 
 def rachado(x, y, z):

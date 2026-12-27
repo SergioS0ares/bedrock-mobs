@@ -70,7 +70,10 @@ def beiras(c, limite):
 def de_longe(corpo, cubos, distancia, acesos):
     """Os cubos do corpo de longe: sai a peça pequena demais para fazer falta. Os olhos e o fogo ficam, porque aparecem no escuro."""
     limite = (MIUDO * distancia) ** 2
-    return {(o, i) for o, i in cubos if (o, i) in acesos or corpo[o]["cubes"][i].get("silhueta") or not corpo[o]["cubes"][i].get("detalhe") and np.prod(sorted(corpo[o]["cubes"][i]["size"])[1:]) >= limite}
+    def fica(q):
+        c = corpo[q[0]]["cubes"][q[1]]
+        return not c.get("detalhe") and (q in acesos or c.get("silhueta") or np.prod(sorted(c["size"])[1:]) >= limite)
+    return {q for q in cubos if fica(q)}
 
 
 def faces_de_longe(c, uvs, enterrada):

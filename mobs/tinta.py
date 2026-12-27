@@ -123,6 +123,43 @@ def onde(t, lado, cubo):
     return -x, y, z
 
 
+_NUVEM = np.random.default_rng(11).random((24, 24, 24))
+
+
+def campo(x, y, z, celula, desvio=0):
+    """Manchas macias de 0 a 1 no espaço do corpo, que não quebram na quina."""
+    p = [v / celula + 40 + desvio for v in (x, y, z)]
+    i = [np.floor(v).astype(int) for v in p]
+    f = [(v - k) ** 2 * (3 - 2 * (v - k)) for v, k in zip(p, i)]
+    sai = 0
+    for a in (0, 1):
+        for b in (0, 1):
+            for d in (0, 1):
+                peso = (f[0] if a else 1 - f[0]) * (f[1] if b else 1 - f[1]) * (f[2] if d else 1 - f[2])
+                sai = sai + peso * _NUVEM[(i[0] + a) % 24, (i[1] + b) % 24, (i[2] + d) % 24]
+    return sai
+
+
+_CACOS = np.random.default_rng(23).random((16, 16, 16, 4))
+
+
+def cacos(x, y, z, tamanho, desvio=0):
+    """O corpo quebrado em cacos: (a distância até a divisa mais perto, um sorteio de 0 a 1 para o caco inteiro). As divisas continuam de uma peça para a outra."""
+    p = np.stack([x, y, z], -1) / tamanho + 64 + desvio
+    canto, perto, qual = np.floor(p).astype(int), [], []
+    for a in (-1, 0, 1):
+        for b in (-1, 0, 1):
+            for d in (-1, 0, 1):
+                c = canto + (a, b, d)
+                s = _CACOS[c[..., 0] % 16, c[..., 1] % 16, c[..., 2] % 16]
+                perto.append(np.sqrt(((c + .15 + .7 * s[..., :3] - p) ** 2).sum(-1)))
+                qual.append(s[..., 3])
+    perto, qual = np.stack(perto, -1), np.stack(qual, -1)
+    ordem = np.argsort(perto, -1)
+    primeiro, segundo = (np.take_along_axis(perto, ordem[..., k:k + 1], -1)[..., 0] for k in (0, 1))
+    return (segundo - primeiro) * tamanho / 2, np.take_along_axis(qual, ordem[..., :1], -1)[..., 0]
+
+
 def pelo(tabela, tom=2, mecha=1.4, longo=4, ponta=True):
     """Pelo curto em mechas, mais claro em cima e escuro embaixo."""
     def pinta(t, lado, c):

@@ -18,7 +18,8 @@ from mobs.leve import plano  # noqa: E402
 from mobs.pose import espelha, osso  # noqa: E402
 
 todos = pytest.mark.parametrize("mob", MOBS, ids=lambda m: m.nome)
-CHAO = {"golem_de_sucata", "golem_de_sino", "caranguejo_bau", "tatu_bigorna", "toupeira_mineira", "cavaleiro_vazio", "sentinela_real", "rei_bigorna", "golenzinho_corrompido"}  # os que pisam
+CHAO = {"golem_de_sucata", "golem_de_sino", "caranguejo_bau", "tatu_bigorna", "toupeira_mineira", "cavaleiro_vazio", "sentinela_real", "rei_bigorna", "golenzinho_corrompido",
+        "trio_parafuso", "golem_de_lapide", "golem_de_mausoleu", "golem_de_ametista", "golem_de_magma", "golem_de_esponja", "golem_relojoeiro", "golem_de_magnetita", "golem_de_obsidiana"}  # os que pisam
 
 
 def _faces(mob):
@@ -79,6 +80,9 @@ def _poses(mob):
     yield {}
     for k in range(3):
         yield previa.pose(mob, {fica: 1.3 * k, mob.base[1]: 1.3 * k}, anda=2.1 * k, modified_move_speed=1, target_x_rotation=25 - 25 * k, target_y_rotation=60 * k - 60)
+    for estado, a in mob.repouso.items():
+        for k in range(2):
+            yield previa.pose(mob, {a: 1.3 * k, **({mob.passeio[estado]: 1.3 * k} if estado in mob.passeio else {})}, anda=2.1 * k, modified_move_speed=1)
     for nome, (dura, _) in mob.acoes.items():
         for k in (.3, .6):
             yield previa.pose(mob, {mob.parado_em(mob.no_estado.get(nome)): dura * k, nome: dura * k})
@@ -112,6 +116,7 @@ def test_o_mob_e_leve(mob):
     peso, chefe = mob.peso(), mob.longe > 24
     assert peso["perto"]["faces"] <= (850 if chefe else 420) and peso["longe"]["faces"] <= (360 if chefe else 310) and peso["longe"]["faces"] < peso["perto"]["faces"], peso
     assert peso["folha"][0] * peso["folha"][1] <= 256 * 256, peso
+    assert len(mob.montado()[0]) <= 52, "o visualizador leva até 52 ossos"
     # o material opaco serve para tudo que não está na lista dos furados
     furados = set(mob.furados())
     for longe in (False, True):
@@ -152,7 +157,7 @@ def test_ossos_e_movimentos_combinam(mob):
     for i, b in enumerate(ossos):
         assert b.get("parent") in {None, *nomes[:i]}, "o pai vem antes do filho"
     anims = mob.movimentos()
-    assert set(mob.acoes) | set(mob.base) | set(mob.repouso.values()) == set(anims)
+    assert set(mob.acoes) | set(mob.base) | set(mob.repouso.values()) | set(mob.passeio.values()) == set(anims)
     for nome, a in anims.items():
         assert set(a["bones"]) <= set(nomes), (nome, set(a["bones"]) - set(nomes))
         assert not re.search(r"\bthis\b", json.dumps(a)), "`this` não vale o que parece no jogo"
@@ -190,9 +195,11 @@ def test_quem_pisa_pisa_no_chao(mob):
         pytest.skip("voa ou sai do chão")
     parado = previa.cantos(previa.partes(mob))[:, 1].min()
     assert abs(parado) < .6, parado
-    for anda in np.linspace(0, 9, 19):
-        baixo = previa.cantos(previa.partes(mob, previa.pose(mob, {mob.base[0]: 0, mob.base[1]: 0}, anda=float(anda), modified_move_speed=1)))[:, 1].min()
-        assert -2.2 < baixo < 1.6, (anda, baixo)
+    for estado in mob.estados:
+        for anda in np.linspace(0, 9, 19):
+            andando = {} if mob.travado_em(estado) else {mob.anda_em(estado): 0}
+            baixo = previa.cantos(previa.partes(mob, previa.pose(mob, {mob.parado_em(estado): 0, **andando}, anda=float(anda), modified_move_speed=1), esconde=mob.esconde.get(estado, ())))[:, 1].min()
+            assert -2.2 < baixo < 1.6, (estado, anda, baixo)
 
 
 @todos
@@ -274,7 +281,7 @@ def test_cada_acao_toca_e_ele_volta_ao_normal(mob):
     _roda(e, "minecraft:entity_spawned", tem, props)
     assert tem == {f"{DONO}:solto"}
     for i, nome in enumerate(mob.acoes, 1):
-        parado = mob.no_estado.get(nome) in mob.repouso
+        parado = mob.travado_em(mob.no_estado.get(nome))
         _roda(e, f"{DONO}:faz_{nome}", tem, props)
         assert tem == {f"{DONO}:caido" if parado else f"{DONO}:preso", f"{DONO}:faz_{nome}"} and props[f"{DONO}:acao"] == i
         _roda(e, f"{DONO}:para", tem, props)
@@ -321,3 +328,26 @@ def test_o_caranguejo_escondido_e_so_um_bau():
     for b, onde, folha in previa.partes(mob, previa.pose(mob, {"parado": 1.0, "esconder": 1.0})):
         if b.get("cubes") and b["name"] not in ("chest", "lid"):
             assert previa.cantos([(b, onde, folha)])[:, 1].max() < .3, b["name"]
+
+
+def test_a_magnetita_troca_de_pose_segura_o_item_e_carrega_a_chunk():
+    mob = next(m for m in MOBS if m.nome == "golem_de_magnetita")
+    e = pacote.entidade(mob)["minecraft:entity"]
+    conta = e["events"][pacote.TROCA_POSE]["set_property"][pacote.ESTADO].replace(f"query.property('{pacote.ESTADO}')", "q.pose")
+    n = len(mob.estados)
+    assert [avaliar(conta, {"q.pose": i}) for i in range(n)] == [(i + 1) % n for i in range(n)]
+    toques = e["components"]["minecraft:interact"]["interactions"]
+    assert toques[0]["on_interact"]["event"] == pacote.TROCA_POSE and [t for t in toques if t.get("give_item") and t.get("take_item")]
+    assert e["components"]["minecraft:inventory"]["inventory_size"] == 1 and "minecraft:tick_world" in e["components"]
+    assert not {"example"} & {b["name"] for b in mob.geometria()["minecraft:geometry"][0]["bones"]}, "a espada da prévia não vai para o jogo"
+
+
+def test_o_que_a_lapide_guarda_fica_enterrado():
+    """O baú e os itens só aparecem quando ele cava. Na pazada, o monte amassa um pouco e continua cobrindo."""
+    mob = next(m for m in MOBS if m.nome == "golem_de_lapide")
+    for mexe in ({}, *(previa.pose(mob, {"proteger": t}) for t in np.linspace(.3, 1.8, 16)), *(previa.pose(mob, {"descansar": t}) for t in (1, 2, 3))):
+        caixas = {b["name"]: previa.cantos([(b, onde, folha)]) for b, onde, folha in previa.partes(mob, mexe) if b.get("cubes")}
+        monte = caixas["mound"][:16]                         # os dois degraus de terra, sem as flores
+        for nome in ("chest", "lid", "item_sword", "item_apple", "clod"):
+            p = caixas[nome]
+            assert (p[:, [0, 2]].max(0) < monte[:, [0, 2]].max(0)).all() and (p[:, [0, 2]].min(0) > monte[:, [0, 2]].min(0)).all() and p[:, 1].max() < monte[:, 1].max(), nome

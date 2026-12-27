@@ -1,6 +1,6 @@
 # Mobs 3D para Minecraft Bedrock
 
-Quinze mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos.
+Vinte e quatro mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
 
 Para girar os modelos no navegador, abra `visualizador/index.html`.
 
@@ -23,6 +23,15 @@ Para girar os modelos no navegador, abra `visualizador/index.html`.
 | **Sentinela Real** | Guarda o lugar que você marcar. Fica imóvel como armadura de enfeite, até um inimigo chegar perto. | golpe (espada de ferro), guarda (escudo), desmontar (osso) |
 | **Rei Bigorna** | O chefe dos golens de sucata. Junta o ferro do chão e cresce durante a luta. O ímã puxa quem usa armadura de ferro. | martelada (bigorna), ligar o ímã (magnetita), crescer (bloco de ferro), morte (rosa do wither) |
 | **Golenzinho Corrompido** | Vaga no escuro da cidade antiga. Quando escuta alguém, o emissor de sculk da cabeça grita e chama o Guarda (Warden). | gritar (fragmento de eco), escutar (sensor de vibrações), dar um tapa (pedregulho) |
+| **Trio Parafuso** | Porca, Parafuso e Arruela, os ajudantes do Rei Bigorna. Sozinhos fogem de você; juntos, se encaixam e viram um golem grande. | montar (pepita de ferro), rodopio (machado de ferro), separar (pepita de ouro), rolar (bola de slime) |
+| **Golem de Lápide** | Pequeno e fixo no lugar: nasce onde você morreu, com seus itens enterrados na frente. Desenterra para o dono, e dá pazada em quem mexer. | emergir (osso), devolver (baú), proteger (escudo), descansar (areia das almas) |
+| **Golem de Mausoléu** | Um cofre que anda: tranca seus itens na cela do peito, vai atrás de você e só abre para o dono. | emergir (osso), devolver (baú), proteger (escudo), descansar (areia das almas) |
+| **Golem de Ametista** | Canta uma nota diferente para cada minério escondido por perto, e os cristais ficam da cor dele. Os das costas dá para colher. | nota do ouro (barra de ouro), do diamante (diamante), da esmeralda (esmeralda), afinar (fragmento de ametista) |
+| **Golem de Magma** | Anda por cima da lava e deixa um caminho de pedra atrás. Na água vira obsidiana e trava, até alguém quebrar a casca. | trilha (pedregulho), erupção (creme de magma), esfriar (balde de água), esquentar (balde de lava) |
+| **Golem de Esponja** | Bebe a água da caverna alagada, fica enorme e pesado, e depois se torce e espreme tudo onde você mandar. | beber (balde de água), esguichar (fragmento de prismarinho), espremer (balde) |
+| **Golem Relojoeiro** | Perto dele a plantação e a fornalha andam mais rápido. Com o tempo o cobre verdeja e ele trava, até alguém passar cera. | acelerar (relógio), dar corda (barra de cobre), oxidar (balde de água), encerar (favo de mel) |
+| **Golem de Magnetita** | Estátua pomposa que mantém a chunk carregada, segura o item que você der e troca de pose. | entregar ou pegar o item (qualquer item), carregar a chunk (bússola), trocar de pose (agachado) |
+| **Golem de Obsidiana** | Chefe que carrega um portal do Nether nas costas. Joga blocos, faz espinhos saírem do chão, e quando ajoelha saem monstros do portal. | arremessar (obsidiana), esmagar (obsidiana chorona), abrir o portal (isqueiro), morte (rosa do wither) |
 
 ![Golem de Sucata](docs/imagens/golem_de_sucata.png)
 ![Golem de Fornalha](docs/imagens/golem_de_fornalha.png)
@@ -39,12 +48,29 @@ Para girar os modelos no navegador, abra `visualizador/index.html`.
 ![Sentinela Real](docs/imagens/sentinela_real.png)
 ![Rei Bigorna](docs/imagens/rei_bigorna.png)
 ![Golenzinho Corrompido](docs/imagens/golenzinho_corrompido.png)
+![Trio Parafuso](docs/imagens/trio_parafuso.png)
+![Golem de Lápide](docs/imagens/golem_de_lapide.png)
+![Golem de Mausoléu](docs/imagens/golem_de_mausoleu.png)
+![Golem de Ametista](docs/imagens/golem_de_ametista.png)
+![Golem de Magma](docs/imagens/golem_de_magma.png)
+![Golem de Esponja](docs/imagens/golem_de_esponja.png)
+![Golem Relojoeiro](docs/imagens/golem_relojoeiro.png)
+![Golem de Magnetita](docs/imagens/golem_de_magnetita.png)
+![Golem de Obsidiana](docs/imagens/golem_de_obsidiana.png)
 
 ## Ver no jogo
 
 1. Dê dois cliques em `Mobs.mcaddon` e ative os dois packs em um mundo criativo.
 2. Procure os ovos pelo nome do mob.
 3. Segure o item da ação e toque no mob. Sem item, ele anda, voa e olha para você.
+
+### O Golem de Magnetita já funciona
+
+Ele faz o que promete só com o `BP/entities/golem_de_magnetita.json`, sem script. Falta testar no jogo.
+
+- **Item:** toque com o item na mão para ele segurar, e de mão vazia para pegar de volta (`minecraft:interact` com `give_item` e `take_item`, e um inventário de um espaço, como o Allay).
+- **Pose:** agache e toque para passar para a próxima. São oito.
+- **Chunk:** `minecraft:tick_world`, com `radius` 2, mantém carregadas as chunks em volta. Cada um deles pesa no mundo o tempo todo: no seu mod, faça a receita ser cara ou limite quantos cada jogador pode ter.
 
 ## Levar um mob para o seu mod
 
@@ -73,7 +99,7 @@ O corpo de cada mob já sai enxuto:
 - **Face que ninguém vê não existe.** O que fica enterrado dentro de outra peça é cortado, e um teste desenha o corpo com o corte em magenta para garantir que nada aparece.
 - **Corpo simples de longe.** A mais de 24 blocos (16 no Golenzinho, 40 nos chefes) o jogo troca por um modelo com menos peças e o mesmo contorno.
 - **Material opaco e de um lado só.** O transparente, que é mais caro, ficou só na pele das asas do Phantom Boss e no gelo da fornalha.
-- **Pinturas pequenas**, de 128x128 a 256x256, e uma só quando dois estados são iguais.
+- **Pinturas pequenas**, de 128x128 a 256x256 (a do Golem de Obsidiana é 128x512, com a mesma área), e uma só quando dois estados são iguais.
 - **De longe, menos movimento:** quem está parado deixa de respirar, e a fumaça some. Quem voa procura caminho de vez em quando, e não o tempo todo.
 
 | Mob | Faces, seis por cubo | De perto | De longe |
@@ -93,6 +119,15 @@ O corpo de cada mob já sai enxuto:
 | Sentinela Real | 450 | 417 | 307 |
 | Rei Bigorna | 402 | 360 | 335 |
 | Golenzinho Corrompido | 282 | 257 | 170 |
+| Trio Parafuso | 336 | 298 | 256 |
+| Golem de Lápide | 252 | 230 | 121 |
+| Golem de Mausoléu | 330 | 298 | 204 |
+| Golem de Ametista | 384 | 346 | 284 |
+| Golem de Magma | 246 | 222 | 180 |
+| Golem de Esponja | 264 | 246 | 168 |
+| Golem Relojoeiro | 366 | 345 | 283 |
+| Golem de Magnetita | 378 | 345 | 230 |
+| Golem de Obsidiana | 396 | 369 | 288 |
 
 Ao pôr no seu mod:
 
@@ -120,14 +155,10 @@ Para um mob novo, copie o arquivo do mais parecido e acrescente em `mobs/__init_
 
 ## Ideias de golens
 
-- **Trio Parafuso:** três golenzinhos do Rei Bigorna. Sozinhos fogem; juntos, sobem um no ombro do outro e viram um golem grande.
-- **Golem de Lápide:** nasce onde você morreu, guarda seus itens no peito e fica parado esperando. Só abre para o dono.
-- **Golem de Ametista:** crescem cristais nas costas, que você colhe. Ele canta uma nota diferente para cada minério que está por perto.
-- **Golem de Magma:** anda por cima da lava e deixa um caminho de pedra atrás. Na água, vira obsidiana e trava até alguém quebrar a casca.
-- **Golem de Redstone:** você mostra uma alavanca ou uma porta e ele aprende a ordem. Depois faz a ronda acionando tudo sozinho.
-- **Golem de Esponja:** entra na caverna alagada e bebe a água toda. Fica enorme e pesado, e espreme tudo onde você mandar.
-- **Golem Relojoeiro:** feito de cobre e com um relógio no peito. Perto dele a plantação e a fornalha andam mais rápido, até ele oxidar e pedir cera.
-- **Golem de Obsidiana:** chefe que carrega um portal do Nether nas costas. Joga blocos, e quando ajoelha saem monstros do portal.
+- **Golem de Colmeia:** as abelhas moram dentro dele. Poliniza a horta, dá mel para quem chega com calma, e solta o enxame em quem bate.
+- **Golem de Estante:** o corpo é cheio de livros. Guarda seus encantamentos e troca um livro por outro na hora que você precisar.
+- **Golem de Trilhos:** assenta trilho enquanto anda e puxa os carrinhos de mina atrás dele, como uma locomotiva.
+- **Golem de Abóbora:** só acorda à noite. Troca de cara conforme o humor, e os monstros têm medo da cara errada.
 
 ## Outras ideias
 
