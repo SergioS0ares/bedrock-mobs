@@ -72,9 +72,17 @@ def telhas(t, lado, cubo):
 
 def cipo(t, lado, cubo):
     """Folhas penduradas, como as do Golem de Ferro."""
-    fundo = np.array([t.sorte.uniform(.35, 1) * t.h for _ in range(t.w)])[None, :]
     a = t.ruido(1.8)
-    t.tons(ALGA, 1 + (a > .4) + (a > .65), (t.y < fundo) & (a > .26))
+    t.tons(ALGA, (a > .26).astype(int) + (a > .4) + (a > .65) - (t.y == t.h - 1))
+
+
+def cipos(x, topo, z, *tiras):
+    """Tiras lado a lado, cada uma de um comprimento: (largura, comprimento)."""
+    sai = []
+    for w, longo in tiras:
+        sai.append(c(cipo, [x, topo - longo, z], [w, longo, .25]))
+        x += w
+    return sai
 
 
 ferro = chapa(.1, "linha", FERRO, tom=1)
@@ -89,14 +97,14 @@ def corpo(estado=None):
         osso("frame", "body", (0, 10, 0), [
             *dois(tronco, [6.75, 10, -1.75], [3, 19, 3.5]), c(tronco, [-12, 28.5, -2], [24, 3.5, 4]), *dois(tronco, [3.4, 24.6, -1], [6, 2, 2], [0, 0, 44]),                 # os postes, a viga e as mãos-francesas
             *[par(s, telhas, [-.5, 33.8, -5.5 - .05 * s], [14, 1.5, 11 + .1 * s], [0, 0, 24], [0, 35, 0]) for s in (1, -1)], c(tronco, [-1, 34.3, -6], [2, 2, 12]), c(tronco, [-1.25, 31, -1.25], [2.5, 4, 2.5]),
-            c(cipo, [6.5, 14, -2.1], [3.5, 9, .25]), c(cipo, [-10, 19, 1.85], [3.5, 10, .25]), c(cipo, [-10.6, 24.5, -2.35], [6, 6, .25])]),
+            *cipos(6.5, 23, -2.1, (1.25, 6), (1, 9), (1.25, 4.5)), *cipos(-10, 29, 1.85, (1, 5), (1.25, 10), (1.25, 7)), *cipos(-10.6, 30.5, -2.35, (1.5, 6), (1.5, 3.5), (1.5, 5), (1.5, 2.5))]),
         osso("head", "frame", (0, 28.5, 0), [
             c(ferro, [-1.5, 26.5, -1.5], [3, 2.5, 3]), c(sino, [-3.5, 23.5, -3.5], [7, 3.25, 7]), c(sino, [-4.75, 16.25, -4.75], [9.5, 7.5, 9.5], north=rosto),
             c(sino, [-6, 13.25, -6], [12, 3.25, 12], down=boca_do_sino), c(sino, [-1, 15.25, -6.5], [2, 5, 2])], sound=(0, 14, 0)),
         osso("clapper", "head", (0, 17, 0), [c(ferro, [-.75, 11.5, -.75], [1.5, 5.5, 1.5]), c(ferro, [-1.5, 10.25, -1.5], [3, 2.5, 3])]),
         osso("arm_right", "frame", (-12.75, 27, 0), [par(-1, liso(FERRO, 1), [9.5, 25.5, -1.25], [2, 2.5, 2.5]), par(-1, tronco, [10.75, 15.5, -2.25], [4.5, 13.5, 4.5]), par(-1, ferro, [10.4, 16, -2.6], [5.2, 1.75, 5.2])]),
         osso("hammer", "arm_right", (-13, 16, 0), [par(-1, tronco, [11.75, 8.5, -1.25], [2.5, 7.5, 2.5]), par(-1, pedra, [9.75, 5.5, -5.5], [6.5, 6, 11]), *[par(-1, ferro, [9.4, 5.15, z], [7.2, 6.7, 1.75]) for z in (-4.5, 2.75)]], (-8, 0, 0)),
-        osso("arm_left", "frame", (12.75, 27, 0), [par(1, liso(FERRO, 1), [9.5, 25.5, -1.25], [2, 2.5, 2.5]), par(1, tronco, [10.75, 15.5, -2.25], [4.5, 13.5, 4.5]), par(1, ferro, [10.4, 16, -2.6], [5.2, 1.75, 5.2]), par(1, cipo, [15.3, 17, -2], [.25, 8, 4])]),
+        osso("arm_left", "frame", (12.75, 27, 0), [par(1, liso(FERRO, 1), [9.5, 25.5, -1.25], [2, 2.5, 2.5]), par(1, tronco, [10.75, 15.5, -2.25], [4.5, 13.5, 4.5]), par(1, ferro, [10.4, 16, -2.6], [5.2, 1.75, 5.2]), *[par(1, cipo, [15.3, 25 - a, z], [.25, a, w]) for z, w, a in ((-2, 1.5, 5), (-.5, 1.25, 8), (.75, 1.25, 6))]]),
         osso("hand_left", "arm_left", (13, 16, 0), [par(1, pedra, [10.25, 11, -2.75], [5.5, 5, 5.5]), *[par(1, pedra, [x, 8.25, -2.6], [w, 3, 2.25]) for x, w in dedo], par(1, pedra, [9.4, 9, .5], [1.75, 3.5, 2])], (-8, 0, 0))]
 
 

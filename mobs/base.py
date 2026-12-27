@@ -7,12 +7,15 @@ import random
 from dataclasses import dataclass, field
 from functools import lru_cache
 
+import numpy as np
 from PIL import Image
 
+from . import leve
 from .tinta import Tela
 
 DONO = "mobs"                # o começo dos ids: mobs:golem_de_sucata. Troque pelo do seu addon
 LADOS = ("north", "south", "east", "west", "up", "down")
+FURADO = "_furado"            # o osso que leva os cubos de pintura furada de outro osso
 
 
 def cubo(pinta, de, tam, gira=None, pivo=None, **faces):
@@ -21,6 +24,16 @@ def cubo(pinta, de, tam, gira=None, pivo=None, **faces):
     if gira:
         c |= {"rotation": list(gira), "pivot": list(pivo or [a + b / 2 for a, b in zip(de, tam)])}
     return c
+
+
+def detalhe(c):
+    """Um enfeite: some no corpo de longe, por maior que seja."""
+    return {**c, "detalhe": True}
+
+
+def silhueta(c):
+    """Uma peça pequena que faz o contorno dele: fica no corpo de longe."""
+    return {**c, "silhueta": True}
 
 
 def par(s, pinta, de, tam, gira=None, pivo=None, **faces):
@@ -57,28 +70,19 @@ def _encaixa(faces, largura):
     return onde, y + linha
 
 
-def montar(corpo, densidade):
-    """(os ossos com o lugar de cada face na folha, a folha pintada). A folha é a menor potência de dois em que tudo cabe."""
-    faces = [((o, i, lado), *medida(c, lado, densidade)) for o, b in enumerate(corpo) for i, c in enumerate(b["cubes"]) for lado in LADOS]
-    maior = max(w for _, w, _ in faces)
-    opcoes = []
+def _folha(faces):
+    """(largura, altura, lugar de cada face): a menor potência de dois em que tudo cabe."""
+    maior, opcoes = max(w for _, w, _ in faces), []
     for largura in (64, 128, 256, 512, 1024):
         if largura >= maior:
             onde, alto = _encaixa(faces, largura)
-            opcoes.append((largura * 2 ** math.ceil(math.log2(alto)), abs(math.log2(largura / alto)), largura, 2 ** math.ceil(math.log2(alto)), onde))
-    *_, largura, alto, onde = min(opcoes, key=lambda o: o[:2])
-    folha = Image.new("RGBA", (largura, alto))
-    for (o, i, lado), (x, y, w, h) in onde.items():
-        c = corpo[o]["cubes"][i]
-        tela = Tela(w, h, random.Random(f"{corpo[o]['name']} {i} {lado}"))
-        c["faces"].get(lado, c["pinta"])(tela, lado, c)
-        folha.paste(tela.imagem(), (x, y))
-    ossos = []
-    for o, b in enumerate(corpo):
-        cubos = [{**{k: [round(v, 3) for v in c[k]] for k in ("origin", "size", "pivot", "rotation") if k in c},
-                  "uv": {lado: {"uv": list(onde[o, i, lado][:2]), "uv_size": list(onde[o, i, lado][2:])} for lado in LADOS}} for i, c in enumerate(b["cubes"])]
-        ossos.append({**b, "cubes": cubos} if cubos else {k: v for k, v in b.items() if k != "cubes"})
-    return ossos, folha
+            alto = 2 ** math.ceil(math.log2(alto))
+            opcoes.append((largura * alto, abs(math.log2(largura / alto)), largura, alto, onde))
+    return min(opcoes, key=lambda o: o[:2])[2:]
+
+
+def _so_o_cubo(c, **mais):
+    return {**{k: [round(v, 3) for v in c[k]] for k in ("origin", "size", "pivot", "rotation") if k in c}, **mais}
 
 
 @dataclass
@@ -104,6 +108,7 @@ class Mob:
     esconde: dict = field(default_factory=dict) # {estado: ossos que não aparecem nele}
     voa: bool = False
     fixo: bool = False                          # não sai do lugar
+    longe: int = 24                             # a partir de quantos blocos entra o corpo simples
 
     @property
     def id(self): return f"{DONO}:{self.nome}"
@@ -117,18 +122,98 @@ class Mob:
 
     def animacao(self, nome): return f"animation.{self.nome}.{nome}"
 
+    # ---------- o corpo leve (leve.py): só o que aparece vira face ----------
+
     @lru_cache(maxsize=None)
-    def montado(self, estado=None):
-        return montar(self.corpo(estado or self.estados[0]), self.densidade)
+    def _pintado(self, estado):
+        """{(osso, cubo, lado): os pontos da face}, de todas as faces, até as que não vão para o jogo."""
+        sai = {}
+        for o, b in enumerate(self.corpo(estado)):
+            for i, c in enumerate(b["cubes"]):
+                for lado in LADOS:
+                    tela = Tela(*medida(c, lado, self.densidade), random.Random(f"{b['name']} {i} {lado}"))
+                    c["faces"].get(lado, c["pinta"])(tela, lado, c)
+                    sai[o, i, lado] = tela
+        return sai
+
+    @lru_cache(maxsize=None)
+    def planta(self):
+        """O que é igual em todos os estados: as faces que existem, os cubos com furo, os do corpo de longe, e o lugar de tudo na folha."""
+        corpo = self.corpo(self.estados[0])
+        alfas = {quem: [self._pintado(e)[quem].px[..., 3] for e in self.estados] for quem in self._pintado(self.estados[0])}
+        cheias = {q for q, a in alfas.items() if all(x.all() for x in a)}
+        acesos = {q[:2] for q, a in alfas.items() if any(((x > 0) & (x < 255)).any() for x in a)}
+        existem = {q for q, a in alfas.items() if any(x.any() for x in a)}
+        mexem = {o for a in self.movimentos().values() for o in a["bones"]} | {o for ossos in self.esconde.values() for o in ossos}
+        cobre = leve.Cobertura(corpo, mexem, {q[:2] for q in cheias if all((*q[:2], lado) in cheias for lado in LADOS)})
+        fora = {(o, i, lado) for o, b in enumerate(corpo) for i, c in enumerate(b["cubes"]) for lado in leve.beiras(c, .3)}
+        aparecem = {q for q in existem - fora if not cobre.enterrada(q)}
+        cubos = {q[:2] for q in aparecem}
+        furados = {q[:2] for q in aparecem if q not in cheias}
+        ficam = leve.de_longe(corpo, cubos, self.longe, acesos)
+        tapadas = {(*q, lado) for q in ficam for lado in LADOS if (*q, lado) not in existem or cobre.enterrada((*q, lado), ficam)}
+        self.cortadas = existem - fora - aparecem            # para os testes: nenhuma destas pode aparecer
+        return aparecem, cubos, furados, ficam, tapadas, _folha([(q, *medida(corpo[q[0]]["cubes"][q[1]], q[2], self.densidade)) for q in aparecem])
+
+    @lru_cache(maxsize=None)
+    def montado(self, estado=None, longe=False):
+        """(os ossos com o lugar de cada face na folha, a folha pintada). Os cubos com furo ficam em ossos só deles: só esses pagam pelo material transparente."""
+        estado = estado or self.estados[0]
+        aparecem, cubos, furados, ficam, tapadas, (largura, alto, onde) = self.planta()
+        folha = Image.new("RGBA", (largura, alto))
+        for quem, (x, y, _, _) in onde.items():
+            folha.paste(self._pintado(estado)[quem].imagem(), (x, y))
+        ossos, fica = [], ficam if longe else cubos
+        for o, b in enumerate(self.corpo(estado)):
+            meus = {}
+            for i, c in enumerate(b["cubes"]):
+                if (o, i) in fica:
+                    uvs = {lado: {"uv": list(onde[o, i, lado][:2]), "uv_size": list(onde[o, i, lado][2:])} for lado in LADOS if (o, i, lado) in aparecem}
+                    meus[i] = _so_o_cubo(c, uv=leve.faces_de_longe(c, uvs, lambda lado: (o, i, lado) in tapadas) if longe else uvs)
+            com, sem = [c for i, c in meus.items() if (o, i) in furados], [c for i, c in meus.items() if (o, i) not in furados]
+            resto = {k: v for k, v in b.items() if k != "cubes"}
+            separa = b["name"] + FURADO in self.furados()    # o corpo de perto e o de longe têm os mesmos ossos
+            ossos.append(resto | ({"cubes": sem if separa else com + sem} if (sem if separa else meus) else {}))
+            if separa:
+                ossos.append({"name": b["name"] + FURADO, "parent": b["name"], "pivot": b["pivot"], **({"cubes": com} if com else {})})
+        return ossos, folha
+
+    @lru_cache(maxsize=None)
+    def furados(self):
+        """Os ossos que precisam do material com furo. Num osso misturado, os cubos com furo vão para um osso filho, só deles."""
+        _, cubos, furados, *_ = self.planta()
+        com, sem = {o for o, _ in furados}, {o for o, _ in cubos - furados}
+        return [b["name"] + FURADO * (o in sem) for o, b in enumerate(self.corpo(self.estados[0])) if o in com]
+
+    def com_furado(self, ossos):
+        """Os ossos, e junto de cada um o que leva os cubos com furo dele."""
+        return [o for n in ossos for o in (n, n + FURADO) if o == n or o in self.furados()]
+
+    def tem_luz(self):
+        return any(((a := np.asarray(img)[..., 3]) > 0).any() and ((a > 0) & (a < 255)).any() for img in self.texturas().values())
+
+    def peso(self):
+        """O que o jogo tem de desenhar: de perto, de longe, e como era se cada cubo levasse as seis faces."""
+        def conta(longe):
+            cs = [c for b in self.montado(longe=longe)[0] for c in b.get("cubes", [])]
+            return {"cubos": len(cs), "faces": sum(len(c["uv"]) for c in cs)}
+        folha = self.montado()[1]
+        return {"perto": conta(False), "longe": conta(True), "cheio": 6 * sum(len(b["cubes"]) for b in self.corpo(self.estados[0])), "folha": folha.size}
+
+    def textura_de(self, estado):
+        """O nome da pintura de um estado. Se for igual à de um estado anterior (só mudam os ossos que aparecem), é a mesma."""
+        img = self.montado(estado)[1].tobytes()
+        dono = next(e for e in self.estados if self.montado(e)[1].tobytes() == img)
+        return self.nome if dono in ("normal", self.estados[0]) else f"{self.nome}_{dono}"
 
     def texturas(self):
-        return {self.nome if e == "normal" else f"{self.nome}_{e}": self.montado(e)[1] for e in self.estados}
+        return {self.textura_de(e): self.montado(e)[1] for e in reversed(self.estados)}
 
-    def geometria(self):
-        ossos, folha = self.montado()
+    def geometria(self, longe=False):
+        ossos, folha = self.montado(longe=longe)
         largo, alto, meio = self.limites
         return {"format_version": "1.12.0", "minecraft:geometry": [{
-            "description": {"identifier": self.modelo, "texture_width": folha.width, "texture_height": folha.height,
+            "description": {"identifier": self.modelo + ".longe" * longe, "texture_width": folha.width, "texture_height": folha.height,
                             "visible_bounds_width": largo, "visible_bounds_height": alto, "visible_bounds_offset": [0, meio, 0]},
             "bones": ossos}]}
 

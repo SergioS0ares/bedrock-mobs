@@ -45,10 +45,10 @@ def olho(estado):
 
 def chama(estado):
     """Línguas de fogo atrás da grade: brancas embaixo e vermelhas na ponta. Apagado, some."""
-    if estado == "apagado":
-        return nada
-
     def pinta(t, lado, cubo):
+        t.cor((26, 14, 12), t.beira() >= 0)
+        if estado == "apagado":
+            return
         alto = t.ruido(3.2, 99)[0] * .6 + .42 + .12 * np.sin(np.arange(t.w) * 1.4)
         v = (t.h - 1 - t.y) / (t.h * alto[None, :])          # 0 no chão do fogo, 1 na ponta da língua
         onde = v < 1
@@ -230,7 +230,7 @@ def movimentos():
 MOB = Mob(
     nome="golem_de_fornalha", titulo={"pt_BR": "Golem de Fornalha", "en_US": "Furnace Golem"}, corpo=corpo, movimentos=movimentos, estados=("aceso", "apagado"),
     faz="Montaria voadora a carvão, mais rápida que o Ghast. Bola de neve apaga; carvão acende de novo.",
-    esconde={"aceso": ("ice",)}, repouso={"apagado": "pousado"}, no_estado={"apagar": "apagado"}, acoes={"abastecer": (ABASTECER, "minecraft:coal"), "apagar": (APAGAR, "minecraft:snowball"), "bufar": (BUFAR, "minecraft:stick")},
+    esconde={"aceso": ("ice",), "apagado": ("fire",)}, repouso={"apagado": "pousado"}, no_estado={"apagar": "apagado"}, acoes={"abastecer": (ABASTECER, "minecraft:coal"), "apagar": (APAGAR, "minecraft:snowball"), "bufar": (BUFAR, "minecraft:stick")},
     melhor={"abastecer": .3, "apagar": .22, "bufar": .32}, ovo=("#6D6F6C", "#F7A028"), caixa=(1.45, 1.9), limites=(3, 3.4, 1.2), vida=40, voa=True,
     # senta em cima da almofada, para conferir o lugar (o ponto `seat` do modelo). O voo é com o seu mod
     componentes={"minecraft:rideable": {"seat_count": 1, "family_types": ["player"], "interact_text": "action.interact.ride.horse", "seats": [{"position": [0, 1.72, 0]}]}})

@@ -2,10 +2,8 @@
 
 Conserta golens, planta flores e cavuca a terra. As medidas são as da folha "Geometria & Box Model": tronco 20x10x12, vigas 22x2x14, e os ossos têm os
 nomes da hierarquia dela. Só entrou um osso a mais, `torso`, para ele dobrar a cintura sem tirar os pés do chão."""
-import numpy as np
-
 from .base import OLHAR, Mob, chaves, cubo as c, dois, gesto, onda, osso, par, passo, sempre
-from .tinta import CARVAO, ESCURO, FERRO, FERRUGEM, MADEIRA, chapa, escuro, furo, liso, nada, viga
+from .tinta import CARVAO, ESCURO, FERRO, FERRUGEM, MADEIRA, chapa, escuro, furo, liso, viga
 
 cobre = chapa(.62, "cantos")                 # ombros, antebraços e joelhos: mais ferrugem que ferro
 cinza = chapa(.14, "cantos")
@@ -132,17 +130,6 @@ def pa(t, lado, cubo):
     t.cor(FERRO[6], (t.y == t.h - 2) & (t.beira() > 0))
 
 
-def lado_da_pa(t, lado, cubo):
-    """Os lados da pá afinam para baixo, como na vista lateral: os cantos de baixo são furos."""
-    pa(t, lado, cubo)
-    if lado in ("east", "west"):
-        corte = np.minimum(t.x, t.w - 1 - t.x) + (t.h - 1 - t.y)
-        t.px[corte < 3] = 0
-        t.cor(FERRO[0], corte == 3)
-    elif lado in ("north", "south"):
-        t.px[t.h - 3:] = 0
-
-
 def cabos(t, lado, cubo):
     """Os fios entre o braço e o antebraço."""
     t.tons(FERRO, 1 + 3 * (t.x % 3 == 1) - (t.y % 4 == 3))
@@ -177,7 +164,7 @@ def _braco_da_pa():
             par(s, cabos, [12.75, 11.5, -1.5], [1, 2.25, 3]), par(s, cabos, [14.75, 11.5, -1.5], [1, 2.25, 3]), par(s, cobre, [11.75, 6.5, -2.75], [5, 5.5, 5.5])], (-6, 0, -3)),
         osso("hand_right", "forearm_right", (-14.25, 6.5, 0), [
             par(s, cinza, [13.25, 4.5, -1.75], [2, 2.5, 2]),
-            par(s, pa, [10.9, 4.75, -2.5], [6.7, 1.25, 4.5]), *[par(s, lado_da_pa, [x, .25, -2.75], [1, 5.25, 5.5], down=nada) for x in (10.65, 16.85)],
+            par(s, pa, [10.9, 4.75, -2.5], [6.7, 1.25, 4.5]), *[par(s, pa, [x, *de], [1, *tam]) for x in (10.65, 16.85) for de, tam in (((1.5, -2.75), (4, 5.5)), ((.25, -1.75), (1.25, 3.5)))],        # os lados afinam para baixo
             par(s, pa, [11.25, .75, 1.5], [6, 4.5, 1])])]
 
 
@@ -249,7 +236,7 @@ def movimentos():
         "body": {"position": [0, f"math.abs({passo(1)}) * 0.9", 0], "rotation": [0, 0, passo(2.4)]},
         "torso": {"rotation": [3, passo(5), 0]}, "head": {"rotation": [-2, passo(-4), passo(-1.5)]},
         **{f"leg_{n}": {"rotation": [passo(28 * k), 0, passo(-2.4)]} for n, k in s.items()},
-        **{f"foot_{n}": {"rotation": [f"math.max(0, {passo(16 * k, 90)})", 0, 0]} for n, k in s.items()},
+        **{f"foot_{n}": {"rotation": [f"math.max(0, {passo(16 * k, -90)})", 0, 0]} for n, k in s.items()},
         **{f"arm_{n}": {"rotation": [passo(-20 * k), 0, 0]} for n, k in s.items()},
         **{f"forearm_{n}": {"rotation": [f"math.min(0, {passo(-14 * k)}) - 6", 0, 0]} for n, k in s.items()}}
     cavucar = {                                                                                  # ergue a pá, enfia na terra, arranca e joga para trás

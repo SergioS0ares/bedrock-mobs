@@ -15,6 +15,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [RAIZ, os.path.dirname(os.path.abspath(__file__))]
 from molang import avaliar  # noqa: E402
 from mobs import MOBS  # noqa: E402
+from mobs.leve import plano as faces  # noqa: E402
 from mobs.pose import Transf, espelha, osso, rotacao  # noqa: E402
 
 FUNDO = (206, 220, 232)
@@ -56,9 +57,9 @@ def pose(mob, tocando, anda=0, **consultas):
     return sai
 
 
-def partes(mob, mexe=None, estado=None, lugar=Transf(), esconde=()):
+def partes(mob, mexe=None, estado=None, lugar=Transf(), esconde=(), longe=False):
     """[(osso, onde ele ficou, folha)]"""
-    ossos, folha = mob.montado(estado)
+    ossos, folha = mob.montado(estado, longe)
     lugares, folha, sai, fora = {}, np.asarray(folha), [], set()
     for b in ossos:
         m = (mexe or {}).get(b["name"], {})
@@ -73,16 +74,6 @@ def partes(mob, mexe=None, estado=None, lugar=Transf(), esconde=()):
 
 
 # ---------- o desenho ----------
-
-def faces(c):
-    """{lado: (canto de cima à esquerda, passo para a direita, passo para baixo, para onde olha)}, no espaço de verdade, como o jogo mapeia a folha."""
-    (ox, y, z), (w, h, d) = c["origin"], c["size"]
-    x = -(ox + w)
-    X, Y, Z = x + w, y + h, z + d
-    return {"north": ((X, Y, z), (-w, 0, 0), (0, -h, 0), (0, 0, -1)), "south": ((x, Y, Z), (w, 0, 0), (0, -h, 0), (0, 0, 1)),
-            "east": ((X, Y, Z), (0, 0, -d), (0, -h, 0), (1, 0, 0)), "west": ((x, Y, z), (0, 0, d), (0, -h, 0), (-1, 0, 0)),
-            "up": ((X, Y, Z), (-w, 0, 0), (0, 0, -d), (0, 1, 0)), "down": ((X, y, z), (-w, 0, 0), (0, 0, d), (0, -1, 0))}
-
 
 def _luz(n):
     """A luz do jogo nas entidades, pelo lado para onde a face olha."""
@@ -106,6 +97,8 @@ def desenhar(todas, giro=30, inclina=10, escala=8, tam=(460, 480), centro=(0, 16
             t = cam @ onde @ osso(espelha(c.get("pivot", (0, 0, 0))), c.get("rotation", (0, 0, 0)))
             tm = onde @ osso(espelha(c.get("pivot", (0, 0, 0))), c.get("rotation", (0, 0, 0)))
             for lado, (p, a, v, n) in faces(c).items():
+                if lado not in c["uv"] or sum(t.r[2][j] * n[j] for j in range(3)) >= 0:      # de costas para a câmera: o material do jogo não desenha
+                    continue
                 o, pa, pv = na_tela(t(p)), na_tela(t([i + j for i, j in zip(p, a)])), na_tela(t([i + j for i, j in zip(p, v)]))
                 A, V = pa - o, pv - o
                 det = A[0] * V[1] - A[1] * V[0]
@@ -172,16 +165,16 @@ def folha(mob, tam=None):
     """A folha de um mob: as vistas da referência e as poses que ele tem."""
     tam = tam or ((640, 420) if mob.limites[0] > 10 else (470, 500))
     escala, centro = enquadra(mob, tam)
-    quadros = [("frente", 0, 4, {}, None), ("lado", 90, 4, {}, None), ("costas", 180, 4, {}, None), ("de cima", 0, 89, {}, None), ("3D", 35, 24, {}, None), ("3D por trás", 215, 24, {}, None)]
+    quadros = [("frente", 0, 4, {}, None), ("lado", 90, 4, {}, None), ("costas", 180, 4, {}, None), ("de cima", 0, 89, {}, None), ("3D", 35, 24, {}, None), ("3D por trás", 215, 24, {}, None), (f"de longe ({mob.longe} blocos)", 35, 24, {}, None)]
     for e in mob.estados[1:]:
-        quadros += [(e, 35, 24, {mob.base[0]: 0}, e)] + [(mob.repouso[e], 35, 24, {}, e)] * (e in mob.repouso)
+        quadros += [(e, 35, 24, {mob.base[0]: 0}, e)] + ([(mob.repouso[e], 35, 24, {}, e)] if e in mob.repouso else [])
     for nome, (dura, _) in mob.acoes.items():
         quadros.append((nome.replace("_", " "), 35, 14, {nome: dura * mob.melhor.get(nome, .5)}, mob.no_estado.get(nome)))
     colunas = 4
     img = Image.new("RGB", (colunas * tam[0], -(-len(quadros) // colunas) * tam[1]), FUNDO)
     for i, (nome, giro, inclina, toca, estado) in enumerate(quadros):
         mexe = pose(mob, toca if mob.base[0] in toca else {mob.parado_em(estado): 0, **toca})
-        todas = partes(mob, mexe, estado, esconde=mob.esconde.get(estado or mob.estados[0], ()))
+        todas = partes(mob, mexe, estado, esconde=mob.esconde.get(estado or mob.estados[0], ()), longe=nome.startswith("de longe"))
         if nome == "3D":                                     # com o jogador ao lado, para medir
             todas = todas + jogador(cantos(todas)[:, 0].min() - 11)
         q = desenhar(todas, giro, inclina, escala, tam, centro, cabe=1.2 if inclina != 4 else None)

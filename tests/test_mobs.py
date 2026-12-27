@@ -14,10 +14,11 @@ import previa  # noqa: E402
 from molang import avaliar  # noqa: E402
 from mobs import MOBS, pacote  # noqa: E402
 from mobs.base import DONO, LADOS  # noqa: E402
+from mobs.leve import plano  # noqa: E402
 from mobs.pose import espelha, osso  # noqa: E402
 
 todos = pytest.mark.parametrize("mob", MOBS, ids=lambda m: m.nome)
-CHAO = {"golem_de_sucata", "golem_de_sino", "caranguejo_bau"}  # os que pisam
+CHAO = {"golem_de_sucata", "golem_de_sino", "caranguejo_bau", "tatu_bigorna", "toupeira_mineira", "cavaleiro_vazio", "sentinela_real", "rei_bigorna", "golenzinho_corrompido"}  # os que pisam
 
 
 def _faces(mob):
@@ -27,7 +28,9 @@ def _faces(mob):
         for n, c in enumerate(b.get("cubes", [])):
             t = onde @ osso(espelha(c.get("pivot", (0, 0, 0))), c.get("rotation", (0, 0, 0)))
             r, d = np.array(t.r), np.array(t.t)
-            for lado, (p, a, v, normal) in previa.faces(c).items():
+            for lado, (p, a, v, normal) in plano(c).items():
+                if lado not in c["uv"]:
+                    continue
                 (u, w), (uw, uh) = c["uv"][lado]["uv"], c["uv"][lado]["uv_size"]
                 a, v = np.array(a) / 2, np.array(v) / 2
                 sai.append(((b["name"], n, lado), r @ (np.array(p) + a + v) + d, r @ np.array(normal), r @ a, r @ v, (folha[w:w + uh, u:u + uw, 3] > 0).any()))
@@ -61,13 +64,78 @@ def test_cada_face_tem_o_seu_pedaco_da_folha(mob):
         usada = np.zeros((folha.height, folha.width), bool)
         for b in ossos:
             for c in b.get("cubes", []):
-                assert set(c["uv"]) == set(LADOS)
+                assert c["uv"] and set(c["uv"]) <= set(LADOS)
                 for f in c["uv"].values():
                     (x, y), (w, h) = f["uv"], f["uv_size"]
                     assert x + w <= folha.width and y + h <= folha.height and not usada[y:y + h, x:x + w].any()
                     usada[y:y + h, x:x + w] = True
         assert folha.width <= 512 and folha.height <= 512
         assert len(folha.getcolors(1 << 16)) <= 90, "poucas cores, de borda dura"
+
+
+def _poses(mob):
+    """O corpo parado, andando, olhando para os lados, e o meio de cada ação."""
+    fica = mob.base[0]
+    yield {}
+    for k in range(3):
+        yield previa.pose(mob, {fica: 1.3 * k, mob.base[1]: 1.3 * k}, anda=2.1 * k, modified_move_speed=1, target_x_rotation=25 - 25 * k, target_y_rotation=60 * k - 60)
+    for nome, (dura, _) in mob.acoes.items():
+        for k in (.3, .6):
+            yield previa.pose(mob, {mob.parado_em(mob.no_estado.get(nome)): dura * k, nome: dura * k})
+
+
+@todos
+def test_nenhuma_face_cortada_aparece(mob):
+    """Desenha o corpo inteiro com as faces cortadas em magenta: se um ponto magenta aparece, o jogo mostraria um buraco ali."""
+    aparecem, *_ = mob.planta()
+    folha = np.array([[(0, 160, 0, 255), (255, 0, 255, 255)]], np.uint8)
+    corpo = []
+    for o, b in enumerate(mob.corpo(mob.estados[0])):
+        cubos = [{**c, "uv": {lado: {"uv": [int((o, i, lado) in mob.cortadas), 0], "uv_size": [1, 1]} for lado in LADOS if (o, i, lado) in aparecem | mob.cortadas}} for i, c in enumerate(b["cubes"])]
+        corpo.append({**b, "cubes": cubos})
+    for mexe in _poses(mob):
+        lugares, todas = {}, []
+        for b in corpo:
+            m = mexe.get(b["name"], {})
+            gira = [x + y for x, y in zip(b.get("rotation", (0, 0, 0)), m.get("rotation", (0, 0, 0)))]
+            aqui = osso(espelha(b["pivot"]), gira, m.get("position", (0, 0, 0)), m.get("scale", (1, 1, 1)))
+            lugares[b["name"]] = lugares[b["parent"]] @ aqui if "parent" in b else aqui
+            todas.append((b, lugares[b["name"]], folha))
+        for giro, inclina in ((40, 25), (200, -30)):
+            img = np.asarray(previa.desenhar(todas, giro, inclina, 8, (200, 200), cabe=1.05)).astype(int)
+            magenta = (img[..., 0] > 60) & (img[..., 1] < 20) & (img[..., 2] > 60)
+            assert magenta.sum() <= 2, (giro, inclina, int(magenta.sum()))       # um ponto solto na quina é arredondamento
+
+
+@todos
+def test_o_mob_e_leve(mob):
+    peso, chefe = mob.peso(), mob.longe > 24
+    assert peso["perto"]["faces"] <= (850 if chefe else 420) and peso["longe"]["faces"] <= (360 if chefe else 310) and peso["longe"]["faces"] < peso["perto"]["faces"], peso
+    assert peso["folha"][0] * peso["folha"][1] <= 256 * 256, peso
+    # o material opaco serve para tudo que não está na lista dos furados
+    furados = set(mob.furados())
+    for longe in (False, True):
+        for estado in mob.estados:
+            ossos, folha = mob.montado(estado, longe)
+            alfa = np.asarray(folha)[..., 3]
+            for b in ossos:
+                for c in b.get("cubes", []):
+                    tem_furo = any((alfa[f["uv"][1]:f["uv"][1] + f["uv_size"][1], f["uv"][0]:f["uv"][0] + f["uv_size"][0]] == 0).any() for f in c["uv"].values())
+                    assert not tem_furo or b["name"] in furados, (b["name"], estado)
+    material = pacote.materiais(mob)
+    assert material["default"] in ("entity", "entity_emissive") and ("furado" in material) == bool(furados)
+
+
+@todos
+def test_de_longe_a_silhueta_e_a_mesma(mob):
+    """O corpo de longe tem os mesmos ossos e quase o mesmo contorno, para a troca não dar pulo."""
+    assert [b["name"] for b in mob.montado(longe=True)[0]] == [b["name"] for b in mob.montado()[0]]
+    some = mob.esconde.get(mob.estados[0], ())
+    for giro in (0, 90, 215):
+        # o mesmo enquadramento para os dois: a escala que cabe o corpo de perto
+        escala, centro = previa.enquadra(mob, (160, 160))
+        a, b = ((np.asarray(previa.desenhar(previa.partes(mob, esconde=some, longe=longe), giro, 12, escala, (160, 160), centro)) != previa.FUNDO).any(2) for longe in (False, True))
+        assert (a & b).sum() / (a | b).sum() > .88, giro
 
 
 @todos
@@ -138,13 +206,16 @@ def test_o_corpo_cabe_no_que_o_jogo_desenha(mob):
 
 @todos
 def test_o_addon_so_cita_o_que_existe(mob):
-    a, texturas = pacote.arquivos(), pacote.texturas()
+    a, texturas = pacote.arquivos(mob), pacote.texturas(mob)
     d = a[f"RP/entity/{mob.nome}.entity.json"]["minecraft:client_entity"]["description"]
     anims = a[f"RP/animations/{mob.nome}.animation.json"]["animations"]
     maquinas = a[f"RP/animation_controllers/{mob.nome}.animation_controllers.json"]["animation_controllers"]
     assert set(d["animations"].values()) <= set(anims) | set(maquinas)
     assert {k for t in d["scripts"]["animate"] for k in (t if isinstance(t, dict) else [t])} <= set(d["animations"])
     assert all(f"RP/{t}.png" in texturas for t in d["textures"].values())
+    assert sorted(f"RP/{t}.png" for t in a["RP/textures/textures_list.json"]) == sorted(texturas)
+    corpos = {a[f"RP/models/entity/{mob.nome}{n}.geo.json"]["minecraft:geometry"][0]["description"]["identifier"] for n in ("", ".longe")}
+    assert set(d["geometry"].values()) == corpos and set(d["materials"]) == {"default", *(["furado"] if mob.furados() else [])}
     c = a[f"RP/render_controllers/{mob.nome}.render_controllers.json"]["render_controllers"][d["render_controllers"][0]]
     assert set(re.findall(r"Texture\.(\w+)", json.dumps(c))) == set(d["textures"])
     e = a[f"BP/entities/{mob.nome}.json"]["minecraft:entity"]
@@ -173,8 +244,10 @@ def test_as_medidas_da_folha_do_golem_de_sucata():
 
 def test_o_gelo_so_aparece_na_fornalha_apagada():
     a = pacote.arquivos()["RP/render_controllers/golem_de_fornalha.render_controllers.json"]["render_controllers"]["controller.render.golem_de_fornalha"]
-    (osso_, conta), = a["part_visibility"][0].items()
-    assert osso_ == "ice" and avaliar(conta.replace(f"q.property('{DONO}:estado')", "q.estado"), {"q.estado": 0}) == 0 and avaliar(conta.replace(f"q.property('{DONO}:estado')", "q.estado"), {"q.estado": 1}) == 1
+    contas = {o: v for p in a["part_visibility"] for o, v in p.items()}
+    assert set(contas) == {"ice", "ice_furado", "fire"} and contas["ice"] == contas["ice_furado"]
+    conta = contas["ice"]
+    assert avaliar(conta.replace(f"q.property('{DONO}:estado')", "q.estado"), {"q.estado": 0}) == 0 and avaliar(conta.replace(f"q.property('{DONO}:estado')", "q.estado"), {"q.estado": 1}) == 1
     aceso, apagado = (np.asarray(MOBS[1].montado(e)[1])[..., 3] for e in ("aceso", "apagado"))
     assert (aceso == 18).any() and not (apagado == 18).any(), "apagado não tem luz própria"
 
@@ -217,6 +290,30 @@ def test_o_martelo_encosta_no_sino():
     martelo, cabeca = (previa.cantos([p for p in t if p[0]["name"] == n]) for n in ("hammer", "head"))
     folga = np.maximum(martelo.min(0) - cabeca.max(0), cabeca.min(0) - martelo.max(0)).max()
     assert folga < .5, folga
+
+
+def test_o_rabo_do_tatu_bate_na_bigorna():
+    tatu = next(m for m in MOBS if m.nome == "tatu_bigorna")
+    t = previa.partes(tatu, previa.pose(tatu, {"parado": .7, "martelar": .7}))
+    ossos = {b["name"] for b, *_ in t}
+    martelo, bigorna = (previa.cantos([p for p in t if p[0]["name"] == n]) for n in ("hammer" if "hammer" in ossos else "tail_tip", "anvil"))
+    folga = np.maximum(martelo.min(0) - bigorna.max(0), bigorna.min(0) - martelo.max(0)).max()
+    assert folga < .6, folga
+
+
+def test_a_mao_esquerda_da_sentinela_pega_a_espada():
+    """No golpe, as duas mãos no cabo; na guarda, a esquerda apoia a lâmina (as contas são de ferramentas/maos.py)."""
+    mob = next(m for m in MOBS if m.nome == "sentinela_real")
+    for acao, t, ponto in (("golpe", .5, (7.5, 10.3, 0)), ("golpe", .72, (7.5, 10.3, 0)), ("golpe", 1.1, (7.5, 10.3, 0)), ("guarda", 1.0, (7.5, 28, 1.2))):
+        lugar = {b["name"]: onde for b, onde, _ in previa.partes(mob, previa.pose(mob, {acao: t}))}
+        assert np.linalg.norm(np.subtract(lugar["gauntlet_left"]((-7.5, 12.7, .05)), lugar["sword"](ponto))) < 1.5, (acao, t)
+
+
+def test_o_monte_da_sentinela_fica_em_cima_do_chao():
+    mob = next(m for m in MOBS if m.nome == "sentinela_real")
+    for b, onde, folha in previa.partes(mob, previa.pose(mob, {"desmontar": 2.0})):
+        if b.get("cubes") and b["name"] not in ("cape", "cape_low", "soul"):
+            assert -1.2 < previa.cantos([(b, onde, folha)])[:, 1].min() < 12, b["name"]
 
 
 def test_o_caranguejo_escondido_e_so_um_bau():

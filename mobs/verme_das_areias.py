@@ -30,11 +30,9 @@ def junta(t, lado, cubo):
 
 
 def areia(t, lado, cubo):
-    """Um monte de areia: a beira de baixo se desfaz no chão."""
+    """Um monte de areia."""
     a, g = t.ruido(5), t.grao()
     t.tons(AREIA, 3 + (a > .4) + (g > .85) - (g < .12) - (lado not in ("up", "down")))
-    if lado == "up":
-        t.px[(t.beira() < 2) & (t.ruido(3) > .55)] = 0
 
 
 def espinho(t, lado, cubo):
@@ -148,4 +146,4 @@ MOB = Mob(
     nome="verme_das_areias", titulo={"pt_BR": "Verme das Areias", "en_US": "Sand Worm"}, corpo=corpo, movimentos=movimentos, densidade=1,
     faz="Chefe do deserto: sente seus passos, some na areia e sai embaixo de você. Quem anda agachado não é sentido.",
     acoes={"emergir": (EMERGIR, "minecraft:sand"), "bote": (BOTE, "minecraft:stick"), "cuspir": (CUSPIR, "minecraft:sandstone"), "enterrar": (ENTERRAR, "minecraft:iron_shovel")},
-    melhor={"emergir": .36, "bote": .52, "cuspir": .56, "enterrar": .45}, ovo=("#C29264", "#A63E36"), caixa=(2.2, 4.6), limites=(8, 9, 3), vida=250, fixo=True)
+    melhor={"emergir": .36, "bote": .52, "cuspir": .56, "enterrar": .45}, ovo=("#C29264", "#A63E36"), caixa=(2.2, 4.6), limites=(8, 9, 3), longe=40, vida=250, fixo=True)

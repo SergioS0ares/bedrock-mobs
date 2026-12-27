@@ -13,7 +13,10 @@ from mobs.base import LADOS
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUNCOES = {"sin", "cos", "abs", "min", "max", "clamp", "mod", "floor"}
 ITENS = {"iron_shovel": "pá de ferro", "poppy": "papoula", "iron_ingot": "barra de ferro", "coal": "carvão", "snowball": "bola de neve", "stick": "graveto", "feather": "pena", "bone": "osso", "lead": "laço",
-         "wither_rose": "rosa do wither", "gold_ingot": "barra de ouro", "chest": "baú", "bell": "sino", "sand": "areia", "sandstone": "arenito"}
+         "wither_rose": "rosa do wither", "gold_ingot": "barra de ouro", "chest": "baú", "bell": "sino", "sand": "areia", "sandstone": "arenito", "glowstone_dust": "pó de pedra luminosa", "shield": "escudo",
+         "raw_iron": "ferro bruto", "raw_gold": "ouro bruto", "torch": "tocha", "wheat": "trigo", "iron_hoe": "enxada de ferro", "iron_pickaxe": "picareta de ferro", "nether_wart": "fungo do Nether",
+         "glass_bottle": "frasco de vidro", "iron_sword": "espada de ferro", "echo_shard": "fragmento de eco", "sculk_sensor": "sensor de vibrações", "cobblestone": "pedregulho", "anvil": "bigorna",
+         "lodestone": "magnetita", "iron_block": "bloco de ferro"}
 
 
 def conta(v):
@@ -43,21 +46,26 @@ def pintura(img):
     return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
 
 
+def cubos(b):
+    """Cada cubo é [canto, tamanho, giro, pivô, uv das seis faces], com 0 na face que não existe."""
+    return [[c["origin"], c["size"], c.get("rotation", 0), c.get("pivot", 0), [c["uv"][lado]["uv"] + c["uv"][lado]["uv_size"] if lado in c["uv"] else 0 for lado in LADOS]] for c in b.get("cubes", [])]
+
+
 def ossos(mob):
-    """[nome, pai, pivô, giro, cubos], e cada cubo [canto, tamanho, giro, pivô, uv das seis faces]."""
-    return [[b["name"], b.get("parent"), b["pivot"], b.get("rotation", 0),
-             [[c["origin"], c["size"], c.get("rotation", 0), c.get("pivot", 0), [c["uv"][lado]["uv"] + c["uv"][lado]["uv_size"] for lado in LADOS]] for c in b.get("cubes", [])]] for b in mob.montado()[0]]
+    """[nome, pai, pivô, giro, cubos, cubos de longe]"""
+    return [[b["name"], b.get("parent"), b["pivot"], b.get("rotation", 0), cubos(b), cubos(de_longe)] for b, de_longe in zip(mob.montado()[0], mob.montado(longe=True)[0], strict=True)]
 
 
 def escrever():
-    from mobs.pacote import NOMES_DAS_ACOES
+    from mobs.pacote import NOMES_DAS_ACOES, NOMES_DOS_ESTADOS
     sai = ["// Gerado por build.py a partir de mobs/. Não edite aqui.", "const MOBS=["]
     for m in MOBS:
-        folha = m.montado()[1]
+        folha, texturas = m.montado()[1], m.texturas()
+        nomes = list(texturas)
         dados = {
-            "id": m.nome.replace("_", "-"), "nome": m.titulo["pt_BR"], "faz": m.faz, "vida": m.vida, "ossos": ossos(m), "folha": folha.size, "pinturas": [pintura(i) for i in m.texturas().values()],
-            "estados": m.estados, "esconde": m.esconde, "repouso": m.repouso, "noEstado": m.no_estado, "base": m.base, "voa": m.voa, "fixo": m.fixo,
-            "cubos": sum(len(b.get("cubes", [])) for b in m.montado()[0]),
+            "id": m.nome.replace("_", "-"), "nome": m.titulo["pt_BR"], "faz": m.faz, "vida": m.vida, "ossos": ossos(m), "folha": folha.size, "pinturas": [pintura(i) for i in texturas.values()], "pinta": [nomes.index(m.textura_de(e)) for e in m.estados],
+            "estados": m.estados, "nomes": [NOMES_DOS_ESTADOS.get(e, e) for e in m.estados], "esconde": {e: m.com_furado(o) for e, o in m.esconde.items()}, "repouso": m.repouso, "noEstado": m.no_estado, "base": m.base, "voa": m.voa, "fixo": m.fixo,
+            "longe": m.longe, "peso": [m.peso()["perto"]["faces"], m.peso()["longe"]["faces"]],
             "acoes": [[a, NOMES_DAS_ACOES[a][0], ITENS[item.split(":")[1]]] for a, (_, item) in m.acoes.items()]}
         sai.append(json.dumps(dados, ensure_ascii=False, separators=(",", ":"))[:-1] + ",movimentos:{" + ",".join(f"{n}:{movimento(a)}" for n, a in m.movimentos().items()) + "}},")
     with open(os.path.join(RAIZ, "visualizador", "mobs.js"), "w", encoding="utf-8", newline="\n") as f:

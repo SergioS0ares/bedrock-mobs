@@ -107,14 +107,14 @@
         },
         "foot_left": {
           "rotation": [
-            "math.max(0, math.sin(q.modified_distance_moved * 40 + 90) * 16)",
+            "math.max(0, math.sin(q.modified_distance_moved * 40 + -90) * 16)",
             0,
             0
           ]
         },
         "foot_right": {
           "rotation": [
-            "math.max(0, math.sin(q.modified_distance_moved * 40 + 90) * -16)",
+            "math.max(0, math.sin(q.modified_distance_moved * 40 + -90) * -16)",
             0,
             0
           ]

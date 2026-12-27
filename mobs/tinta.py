@@ -5,6 +5,8 @@ com a frente dele embaixo."""
 import numpy as np
 from PIL import Image, ImageDraw
 
+from .leve import plano
+
 LUZ = 18                     # alfa baixo = luz própria no material das entidades (o olho do Phantom do jogo usa 18); zero é furo
 
 # cada material, do tom mais escuro ao mais claro; ferro, ferrugem, tijolo, couro e gelo saíram das folhas de referência
@@ -111,6 +113,29 @@ class Tela:
             self.px[dentro & (self.y == self.h - 1 - c), :3] = tabela[1]
         if c:
             self.cor(tabela[0], self.beira() == 0)
+
+
+def onde(t, lado, cubo):
+    """(x, y, z) de cada ponto da face, nas medidas do modelo: para um desenho que continua de uma peça para a outra."""
+    canto, a, v, _ = plano(cubo)[lado]
+    s, q = (t.x + .5) / t.w, (t.y + .5) / t.h
+    x, y, z = (canto[k] + a[k] * s + v[k] * q for k in range(3))
+    return -x, y, z
+
+
+def pelo(tabela, tom=2, mecha=1.4, longo=4, ponta=True):
+    """Pelo curto em mechas, mais claro em cima e escuro embaixo."""
+    def pinta(t, lado, c):
+        r, a = t.ruido(mecha, longo), t.ruido(5)
+        i = tom + (r > .36) + (r > .66) - (a < .25)
+        if lado == "up":
+            i = i + 1
+        elif lado == "down":
+            i = i - 1
+        elif ponta:
+            i = i + (t.y < 1) - (t.y > t.h * .75)
+        t.tons(tabela, i)
+    return pinta
 
 
 # ---------- metal ----------

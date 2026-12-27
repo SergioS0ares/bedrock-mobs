@@ -22,12 +22,12 @@ def _numeros(mob): return {nome: i for i, nome in enumerate(mob.acoes, 1)}
 def entidade(mob):
     solto, preso, caido, para = f"{DONO}:solto", f"{DONO}:preso", f"{DONO}:caido", f"{DONO}:para"
     tempos = {nome: f"{DONO}:faz_{nome}" for nome in mob.acoes}
-    olhar = {"minecraft:behavior.look_at_player": {"priority": 7, "look_distance": 12, "probability": .1}, "minecraft:behavior.random_look_around": {"priority": 8}}
+    olhar = {"minecraft:behavior.look_at_player": {"priority": 7, "look_distance": 8, "probability": .02}, "minecraft:behavior.random_look_around": {"priority": 8}}
     if mob.fixo:
         andar = {"minecraft:movement": {"value": 0}, **olhar}
-    elif mob.voa:
+    elif mob.voa:                                            # achar caminho no ar é o que mais pesa num mob: `interval` faz ele pensar nisso de vez em quando
         andar = {"minecraft:movement": {"value": .1}, "minecraft:flying_speed": {"value": .08},
-                 "minecraft:behavior.random_hover": {"priority": 6, "xz_dist": 10, "y_dist": 6, "y_offset": -1, "interval": 1, "hover_height": [1, 5]}, **olhar}
+                 "minecraft:behavior.random_hover": {"priority": 6, "xz_dist": 10, "y_dist": 6, "y_offset": -1, "interval": 40, "hover_height": [1, 5]}, **olhar}
     else:
         andar = {"minecraft:movement": {"value": .2}, "minecraft:behavior.random_stroll": {"priority": 6, "speed_multiplier": .8}, **olhar}
     base = {
@@ -35,6 +35,7 @@ def entidade(mob):
         "minecraft:collision_box": {"width": mob.caixa[0], "height": mob.caixa[1]},
         **({} if mob.voa else {"minecraft:physics": {}}), "minecraft:persistent": {}, "minecraft:nameable": {},
         "minecraft:knockback_resistance": {"value": 1}, "minecraft:pushable": {"is_pushable": False, "is_pushable_by_piston": False},
+        "minecraft:conditional_bandwidth_optimization": {"default_values": {"max_optimized_distance": 48, "max_dropped_ticks": 7, "use_motion_prediction_hints": True}},   # longe do jogador, menos avisos de posição
         "minecraft:damage_sensor": {"triggers": [{"cause": "fall", "deals_damage": "no"}, {"cause": "suffocation", "deals_damage": "no"}]},
         "minecraft:interact": {"interactions": [{
             "on_interact": {"filters": {"all_of": [{"test": "is_family", "subject": "other", "value": "player"}, {"test": "has_equipment", "subject": "other", "domain": "hand", "value": item.split(":")[1]}]},
@@ -56,7 +57,7 @@ def entidade(mob):
     no_ar = {"minecraft:flying_speed": {"value": 0}, "minecraft:physics": {"has_gravity": False}} if mob.voa else {}
     grupos = {solto: {**andar, **({"minecraft:physics": {"has_gravity": False}} if mob.voa else {})}, preso: {"minecraft:movement": {"value": 0}, **no_ar}}
     if mob.repouso:
-        grupos[caido] = {"minecraft:movement": {"value": 0}, **no_ar, "minecraft:physics": {"has_gravity": True}}
+        grupos[caido] = {"minecraft:movement": {"value": 0}, **no_ar, **({"minecraft:physics": {"has_gravity": True}} if mob.voa else {})}
     corpos = list(grupos)
     grupos |= {tempos[nome]: {"minecraft:timer": {"looping": False, "time": dura, "time_down_event": {"event": para, "target": "self"}}} for nome, (dura, _) in mob.acoes.items()}
 
@@ -84,11 +85,22 @@ def entidade(mob):
 def _q(propriedade): return f"q.property('{propriedade}')"
 
 
+def materiais(mob):
+    """O material mais barato que serve: opaco e de um lado só. Só os ossos com furo na pintura pagam pelo teste de transparência."""
+    luz = "_emissive" * mob.tem_luz()
+    return {"default": f"entity{luz}", **({"furado": f"entity{luz}_alpha_one_sided" if luz else "entity_alphatest_one_sided"} if mob.furados() else {})}
+
+
+LONGE = "q.distance_from_camera"
+
+
 def visual(mob):
     nomes, estados = mob.movimentos(), mob.estados
     animacoes = {n: mob.animacao(n) for n in nomes}
     anda = f"{_q(ACAO)} == 0 ? math.min(1, q.modified_move_speed * 2) : 0"
-    toca = [mob.base[0]]
+    # a respiração de quem está parado some de longe; a batida de asa de quem voa, não
+    perto = "" if mob.voa else f"{LONGE} < {2 * mob.longe}"
+    toca = [{mob.base[0]: perto} if perto else mob.base[0]]
     if mob.repouso:
         toca = [{mob.base[0]: " || ".join(f"{_q(ESTADO)} == {i}" for i, e in enumerate(estados) if e not in mob.repouso)},
                 *({a: f"{_q(ESTADO)} == {estados.index(e)}"} for e, a in mob.repouso.items())]
@@ -97,9 +109,9 @@ def visual(mob):
     if mob.acoes:
         animacoes["acoes"] = f"controller.animation.{mob.nome}.acoes"
     descricao = {
-        "identifier": mob.id, "materials": {"default": "entity_emissive_alpha"},
-        "textures": {"default" if e == "normal" else e: f"{PASTA}/{t}" for e, t in zip(estados, mob.texturas())},
-        "geometry": {"default": mob.modelo}, "animations": animacoes, "scripts": {"animate": toca}, "render_controllers": [f"controller.render.{mob.nome}"],
+        "identifier": mob.id, "materials": materiais(mob),
+        "textures": {"default" if len(estados) == 1 else e: f"{PASTA}/{mob.textura_de(e)}" for e in estados},
+        "geometry": {"default": mob.modelo, "longe": f"{mob.modelo}.longe"}, "animations": animacoes, "scripts": {"animate": toca}, "render_controllers": [f"controller.render.{mob.nome}"],
         "spawn_egg": {"base_color": mob.ovo[0], "overlay_color": mob.ovo[1]}}
     if mob.solta_fumaca():
         animacoes["fumaca"] = f"controller.animation.{mob.nome}.fumaca"
@@ -109,11 +121,14 @@ def visual(mob):
 
 
 def desenho(mob):
-    """Qual textura e quais ossos aparecem em cada estado."""
-    c = {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}], "textures": ["Texture.default"]}
+    """O corpo de perto ou o de longe, qual textura e quais ossos aparecem em cada estado."""
+    listas = {"geometries": {"Array.corpos": ["Geometry.default", "Geometry.longe"]}}
+    c = {"arrays": listas, "geometry": f"Array.corpos[{LONGE} > {mob.longe}]", "materials": [{"*": "Material.default"}, *({o: "Material.furado"} for o in mob.furados())], "textures": ["Texture.default"]}
     if len(mob.estados) > 1:
-        c |= {"arrays": {"textures": {"Array.estados": [f"Texture.{e}" for e in mob.estados]}}, "textures": [f"Array.estados[{_q(ESTADO)}]"]}
-    some = [{o: f"{_q(ESTADO)} != {mob.estados.index(e)}"} for e, ossos in mob.esconde.items() for o in ossos]
+        listas["textures"] = {"Array.estados": [f"Texture.{e}" for e in mob.estados]}
+        c["textures"] = [f"Array.estados[{_q(ESTADO)}]"]
+    # o que some leva junto o osso dos cubos com furo dele
+    some = [{o: f"{_q(ESTADO)} != {mob.estados.index(e)}"} for e, ossos in mob.esconde.items() for o in mob.com_furado(ossos)]
     if some:
         c["part_visibility"] = some
     return {"format_version": "1.8.0", "render_controllers": {f"controller.render.{mob.nome}": c}}
@@ -129,7 +144,7 @@ def controles(mob):
     if mob.solta_fumaca():
         ligado = f" && {_q(ESTADO)} == 0" if len(mob.estados) > 1 else ""
         sai[f"controller.animation.{mob.nome}.fumaca"] = {"initial_state": "espera", "states": {
-            "espera": {"transitions": [{"solta": f"math.mod(q.life_time, 0.8) < 0.4{ligado}"}]},
+            "espera": {"transitions": [{"solta": f"math.mod(q.life_time, 0.8) < 0.4 && {LONGE} < {mob.longe}{ligado}"}]},
             "solta": {"particle_effects": [{"effect": "fumaca", "locator": "fumaca"}], "transitions": [{"espera": "math.mod(q.life_time, 0.8) >= 0.4"}]}}}
     return {"format_version": "1.10.0", "animation_controllers": sai}
 
@@ -167,7 +182,14 @@ NOMES_DAS_ACOES = {
     "cavucar": ("Cavucar", "Dig"), "plantar": ("Plantar", "Plant"), "consertar": ("Consertar", "Repair"), "abastecer": ("Abastecer", "Refuel"), "apagar": ("Apagar o fogo", "Put out the fire"), "bufar": ("Bufar", "Puff"),
     "mergulho": ("Mergulho", "Dive"), "rugido": ("Rugido", "Roar"), "rajada": ("Rajada", "Gust"), "agarrar": ("Agarrar", "Grab"), "morte": ("Morte", "Death"), "abrir": ("Abrir", "Open"), "esconder": ("Esconder", "Hide"),
     "beliscar": ("Beliscar", "Pinch"), "tocar": ("Tocar o sino", "Ring the bell"), "alerta": ("Alerta", "Alarm"), "saudar": ("Saudar", "Wave"), "emergir": ("Emergir", "Emerge"), "bote": ("Bote", "Strike"),
-    "cuspir": ("Cuspir areia", "Spit sand"), "enterrar": ("Enterrar", "Burrow")}
+    "cuspir": ("Cuspir", "Spit"), "enterrar": ("Enterrar", "Burrow"),
+    "iluminar": ("Iluminar", "Light up"), "avisar": ("Avisar do perigo", "Warn"), "rodear": ("Voar em volta", "Circle around"), "enrolar": ("Virar bola", "Roll up"), "martelar": ("Martelar", "Hammer"),
+    "farejar": ("Farejar", "Sniff"), "acordar": ("Acordar", "Wake up"), "fincar": ("Fincar no chão", "Stand on the stake"), "ceifar": ("Ceifar", "Reap"), "espantar": ("Espantar", "Scare away"),
+    "cavar": ("Cavar", "Burrow"), "entregar": ("Trazer o minério", "Bring the ore"), "engolir": ("Engolir", "Swallow"), "misturar": ("Misturar", "Brew"), "golpe": ("Golpe", "Slash"),
+    "guarda": ("Entrar em guarda", "Guard"), "desmontar": ("Desmontar", "Fall apart"), "gritar": ("Gritar", "Shriek"), "escutar": ("Escutar", "Listen"), "tapa": ("Dar um tapa", "Slap"),
+    "martelada": ("Martelada", "Hammer blow"), "atrair": ("Ligar o ímã", "Turn on the magnet"), "crescer": ("Crescer", "Grow")}
+# o nome de cada pintura, para o visualizador
+NOMES_DOS_ESTADOS = {"apagado": "Apagado", "alerta": "Em alerta", "dia": "De dia, na estaca", "com_minerio": "Com o minério", "visao": "Poção de visão", "salto": "Poção de salto", "furia": "Em fúria"}
 
 
 def textos(lingua):
@@ -180,16 +202,16 @@ def textos(lingua):
     return "\n".join(linhas) + "\n"
 
 
-def arquivos():
-    """{caminho no addon: conteúdo}: dicionário vira JSON, texto vira texto."""
-    sai = {f"RP/particles/{DONO}_fumaca.particle.json": fumaca()}
-    for m in MOBS:
-        sai |= {f"BP/entities/{m.nome}.json": entidade(m), f"RP/entity/{m.nome}.entity.json": visual(m), f"RP/models/entity/{m.nome}.geo.json": m.geometria(),
+def arquivos(*mobs):
+    """{caminho no addon: conteúdo}, de todos ou só dos `mobs`: dicionário vira JSON, texto vira texto."""
+    sai = {f"RP/particles/{DONO}_fumaca.particle.json": fumaca(), "RP/textures/textures_list.json": sorted(c[3:-4] for c in texturas(*mobs))}
+    for m in mobs or MOBS:
+        sai |= {f"BP/entities/{m.nome}.json": entidade(m), f"RP/entity/{m.nome}.entity.json": visual(m), f"RP/models/entity/{m.nome}.geo.json": m.geometria(), f"RP/models/entity/{m.nome}.longe.geo.json": m.geometria(longe=True),
                 f"RP/animations/{m.nome}.animation.json": m.animacoes(), f"RP/animation_controllers/{m.nome}.animation_controllers.json": controles(m), f"RP/render_controllers/{m.nome}.render_controllers.json": desenho(m)}
     for pack in ("BP", "RP"):
         sai |= {f"{pack}/texts/{lingua}.lang": textos(lingua) for lingua in ("pt_BR", "en_US")} | {f"{pack}/texts/languages.json": ["pt_BR", "en_US"]}
     return sai
 
 
-def texturas():
-    return {f"RP/{PASTA}/{nome}.png": img for m in MOBS for nome, img in m.texturas().items()} | {f"RP/{PASTA}/fumaca.png": tufos()}
+def texturas(*mobs):
+    return {f"RP/{PASTA}/{nome}.png": img for m in mobs or MOBS for nome, img in m.texturas().items()} | {f"RP/{PASTA}/fumaca.png": tufos()}

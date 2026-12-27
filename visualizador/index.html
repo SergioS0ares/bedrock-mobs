@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobs em 3D</title>
-<meta name="claude:search" content="Visualizador 3D de seis mobs para Minecraft Bedrock: Golem de Sucata, Golem de Fornalha, Phantom Boss, Caranguejo-Baú, Golem de Sino e Verme das Areias. A pessoa gira o modelo, toca as animações e compara o tamanho com um jogador. Tem também ideias de novos mobs. Palco colorido com chão de blocos, estilo pixel art.">
+<meta name="claude:search" content="Visualizador 3D de quinze mobs para Minecraft Bedrock, do Golem de Sucata ao Rei Bigorna. A pessoa gira o modelo, toca as animações, compara o tamanho com um jogador e vê o corpo simples que o jogo usa de longe. Tem também ideias de novos mobs. Palco colorido com chão de blocos, estilo pixel art.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rubik:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1d1712,#f4ece2);--fraco:light-dark(#6a5c50,#b7a797);--linha:light-dark(#e4dad0,#372d25);--ceu:#e8b04a;--chao:#8f5a34;--tinta:#22150b}
@@ -37,6 +37,7 @@ main{padding:clamp(32px,5vw,60px) max(4vw,16px);max-width:1240px;margin:auto;dis
 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px 36px}
 li{border-top:4px solid var(--c);padding-top:12px}
 li p{color:var(--fraco)}
+@media(min-width:900px){nav{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.acoes button:active{transform:none}}
 </style>
 </head>
@@ -48,11 +49,12 @@ li p{color:var(--fraco)}
   <div class="mesa">
     <div class="fila acoes" id="acoes"></div>
     <div class="fila vista" id="vista"></div>
-    <p id="dica">Arraste para girar e use a roda do mouse para chegar perto. O nome embaixo de cada ação é o item que mostra ela no addon de teste. Por enquanto existem o modelo, a pintura e os movimentos: o que cada um faz no mundo ainda vai ser programado.</p>
+    <p id="dica">Arraste para girar e use a roda do mouse para chegar perto. O nome embaixo de cada ação é o item que mostra ela no addon de teste. <span id="peso"></span> Por enquanto existem o modelo, a pintura e os movimentos: o que cada um faz no mundo ainda vai ser programado.</p>
   </div>
 </section>
 <main>
-  <section><h2>Ideias para os próximos</h2><ul id="ideias"></ul></section>
+  <section><h2>Ideias de golens</h2><ul id="golens"></ul></section>
+  <section><h2>Outras ideias</h2><ul id="ideias"></ul></section>
 </main>
 <script src="mobs.js"></script>
 <script>
@@ -60,16 +62,23 @@ li p{color:var(--fraco)}
 const $ = i => document.getElementById(i), R = Math.PI / 180;
 // o céu e o chão de cada um
 const CORES = {"golem-de-sucata": ["#7fc3b5", "#7a4a2e", "#0d2a25"], "golem-de-fornalha": ["#bfe0ef", "#33475a", "#13232f"], "phantom-boss": ["#f08a6b", "#3b2550", "#2a0f1c"],
-  "caranguejo-bau": ["#6fd0d8", "#8a5a24", "#06292d"], "golem-de-sino": ["#f3b9c4", "#4d7a3a", "#3a1220"], "verme-das-areias": ["#7d4fa0", "#8f5722", "#fff"]};
+  "caranguejo-bau": ["#6fd0d8", "#8a5a24", "#06292d"], "golem-de-sino": ["#f3b9c4", "#4d7a3a", "#3a1220"], "verme-das-areias": ["#7d4fa0", "#8f5722", "#fff"],
+  "mariposa-lanterna": ["#2f3f6e", "#2a5a4a", "#fff"], "tatu-bigorna": ["#f0c27a", "#9a5a2e", "#33200c"], "espantalho-vigia": ["#e98a4a", "#7a6a1f", "#331505"], "toupeira-mineira": ["#c9b79c", "#5f4a3c", "#2a1f16"],
+  "sapo-boticario": ["#a9d18e", "#4a5a34", "#14290c"], "cavaleiro-vazio": ["#b9a6dc", "#4b4560", "#1f1238"], "sentinela-real": ["#a9c4d9", "#3f4a5c", "#0f1c2a"], "golenzinho-corrompido": ["#0f3a47", "#0a2530", "#e6fbff"], "rei-bigorna": ["#d9694a", "#3f3a3c", "#2b0d06"]};
+const GOLENS = [
+  ["Trio Parafuso", "Três golenzinhos do Rei Bigorna. Sozinhos fogem; juntos, sobem um no ombro do outro e viram um golem grande.", "#a8552b"],
+  ["Golem de Lápide", "Nasce onde você morreu, guarda seus itens no peito e fica parado esperando. Só abre para o dono.", "#6f7a74"],
+  ["Golem de Ametista", "Crescem cristais nas costas, que você colhe. Ele canta uma nota diferente para cada minério que está por perto.", "#9a5cc6"],
+  ["Golem de Magma", "Anda por cima da lava e deixa um caminho de pedra atrás. Na água, vira obsidiana e trava até alguém quebrar a casca.", "#d9541e"],
+  ["Golem de Redstone", "Você mostra uma alavanca ou uma porta e ele aprende a ordem. Depois faz a ronda acionando tudo sozinho.", "#c4231f"],
+  ["Golem de Esponja", "Entra na caverna alagada e bebe a água toda. Fica enorme e pesado, e espreme tudo onde você mandar.", "#c9b52e"],
+  ["Golem Relojoeiro", "Feito de cobre e com um relógio no peito. Perto dele a plantação e a fornalha andam mais rápido, até ele oxidar e pedir cera.", "#3f9a83"],
+  ["Golem de Obsidiana", "Chefe que carrega um portal do Nether nas costas. Joga blocos, e quando ajoelha saem monstros do portal.", "#5a3a8a"]];
 const IDEIAS = [
-  ["Mariposa-Lanterna", "Voa em volta de você à noite e ilumina o caminho. Se um monstro chega perto, a luz fica vermelha.", "#e0a21b"],
-  ["Tatu-Bigorna", "Domesticado com minério, conserta sua armadura e suas ferramentas aos poucos. Com medo, vira uma bola de ferro que rola em cima dos inimigos.", "#6d7a86"],
-  ["Espantalho Vigia", "De dia afasta quem pisa na plantação. De noite sai da estaca e corre atrás dos zumbis.", "#c26a1f"],
-  ["Toupeira Mineira", "Você mostra um minério e ela cava até achar um igual. Volta com ele na boca e deixa o túnel aberto.", "#8a5a44"],
-  ["Sapo-Boticário", "Engole ingredientes e cospe uma poção pronta. A cor das costas mostra qual está fazendo.", "#4f9a46"],
-  ["Cavaleiro Vazio", "Uma armadura sem ninguém dentro. Perde as peças quando apanha, e quem pega uma pode vestir.", "#7a4fb0"],
-  ["Tartaruga-Ilha", "Chefe calmo do oceano, com árvores no casco. Dá para subir e morar em cima, e ela só briga se quebrarem a ilha.", "#1f8f86"],
-  ["Rei Bigorna", "O chefe dos golens de sucata. Junta o ferro que está no chão e cresce durante a luta. O ímã puxa quem usa armadura de ferro.", "#b0392b"]];
+  ["Besouro-Jardineiro", "Tem um canteiro nas costas. Colhe o que está maduro, replanta e joga farinha de osso no que falta crescer.", "#4f9a46"],
+  ["Coruja de Livros", "As asas são páginas. Pousa na mesa de encantamento e deixa você ver os três encantamentos antes de gastar o nível.", "#8a5a2e"],
+  ["Espelho Vivo", "Copia a armadura e a arma de quem olha para ele. Para ganhar, é preciso tirar o próprio equipamento.", "#7fa6a8"],
+  ["Leviatã de Magma", "Chefe do Nether que nada na lava e levanta ondas. Só dá para acertar quando a carapaça esfria e racha.", "#c23a1c"]];
 
 // ---------- as contas do Molang: ângulos em graus ----------
 const M = {sin: a => Math.sin(a * R), cos: a => Math.cos(a * R), abs: Math.abs, min: Math.min, max: Math.max, mod: (a, b) => a % b, floor: Math.floor, clamp: (x, a, b) => Math.min(Math.max(x, a), b)};
@@ -131,14 +140,14 @@ self.VISOR = {pose, lugares};
 // ---------- o desenho ----------
 const tela = $("tela"), gl = tela.getContext("webgl", {antialias: true, alpha: true});
 if (!gl) $("dica").textContent = "Este navegador não abre desenhos em 3D (WebGL). As imagens de cada mob estão na pasta docs/imagens.";
-const VS = `attribute vec3 p;attribute vec3 n;attribute vec2 u;attribute float o;uniform vec4 B[120];uniform mat4 C;varying vec2 U;varying float L;
+const VS = `attribute vec3 p;attribute vec3 n;attribute vec2 u;attribute float o;uniform vec4 B[156];uniform mat4 C;varying vec2 U;varying float L;
 void main(){int i=int(o)*3;vec4 a=B[i],b=B[i+1],c=B[i+2],v=vec4(p,1.);vec3 m=normalize(vec3(dot(a.xyz,n),dot(b.xyz,n),dot(c.xyz,n)));m*=m*sign(m);
 L=abs(m.x)*.78+(m.y>0.?m.y:-m.y*.5)+(m.z<0.?-m.z*.92:m.z*.7);U=u;gl_Position=C*vec4(dot(a,v),dot(b,v),dot(c,v),1.);}`;
 const FS = `precision mediump float;uniform sampler2D T;varying vec2 U;varying float L;void main(){vec4 c=texture2D(T,U);if(c.a<.01)discard;gl_FragColor=vec4(c.rgb*(c.a<.16?1.:L),1.);}`;
 const giz = {}, prog = gl && gl.createProgram();
 if (gl) {
   for (const [tipo, fonte] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(tipo); gl.shaderSource(s, fonte); gl.compileShader(s); gl.attachShader(prog, s); }
-  gl.linkProgram(prog); gl.useProgram(prog); gl.enable(gl.DEPTH_TEST);
+  gl.linkProgram(prog); gl.useProgram(prog); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.frontFace(gl.CW);      // como o jogo: a face de costas não é desenhada
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   for (const n of ["p", "n", "u", "o"]) { giz[n] = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(giz[n]); }
   giz.B = gl.getUniformLocation(prog, "B"); giz.C = gl.getUniformLocation(prog, "C");
@@ -149,11 +158,12 @@ function textura(img) {
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   return t;
 }
-function malha(ossos, folha) {                               // nove números por canto: lugar, direção, pintura e osso
+function malha(ossos, folha, qual = 4) {                     // nove números por canto: lugar, direção, pintura e osso. `qual`: 4 o corpo de perto, 5 o de longe
   const v = [];
-  ossos.forEach(([, , , , cubos], o) => cubos.forEach(([de, tam, gira, pivo, uv]) => {
+  ossos.forEach((osso, o) => osso[qual].forEach(([de, tam, gira, pivo, uv]) => {
     const t = lugar(pivo || [0, 0, 0], gira || [0, 0, 0]);
     faces(de, tam).forEach(([c, a, b, n], f) => {
+      if (!uv[f]) return;                                    // a face que ninguém vê não existe
       const [x, y, w, h] = uv[f], m = aplica(t[0], n);
       for (const [i, j] of [[0, 0], [1, 0], [0, 1], [0, 1], [1, 0], [1, 1]])
         v.push(...mais(aplica(t[0], c.map((e, k) => e + a[k] * i + b[k] * j)), t[1]), ...m, (x + w * i) / folha[0], (y + h * j) / folha[1], o);
@@ -175,13 +185,14 @@ const cinza = gl && textura({w: 1, h: 1, data: new Uint8Array([246, 240, 232, 25
 
 // ---------- o estado da página ----------
 const parado = matchMedia("(prefers-reduced-motion:reduce)").matches;
-let mob, giro = 35, sobe = 16, perto = 1, estado = 0, tempo = 0, andado = 0, anda = 0, acao = null, comJogador = true, toca = !parado, andando = false, ultimo = 0, suja = true;
+let mob, giro = 35, sobe = 16, perto = 1, estado = 0, tempo = 0, andado = 0, anda = 0, acao = null, comJogador = true, simples = false, toca = !parado, andando = false, ultimo = 0, suja = true;
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 
 function prepara(m) {
   if (m.malha || !gl) return;
-  m.malha = malha(m.ossos, m.folha);
-  m.texs = m.pinturas.map(src => { const t = {}, i = new Image(); i.onload = () => { t.t = textura(i); suja = true; }; i.src = src; return t; });
+  m.malha = malha(m.ossos, m.folha); m.simples = malha(m.ossos, m.folha, 5);
+  const prontas = m.pinturas.map(src => { const t = {}, i = new Image(); i.onload = () => { t.t = textura(i); suja = true; }; i.src = src; return t; });
+  m.texs = m.pinta.map(i => prontas[i]);
   const onde = lugares(m, {}), v = m.malha.v, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9], some = m.esconde[m.estados[0]] || [];
   for (let i = 0; i < v.length; i += 9) {
     const [nome] = m.ossos[v[i + 8]];
@@ -194,7 +205,7 @@ function prepara(m) {
   // o chão: quadrados de um bloco, em dois tons, até onde o mob alcança
   const n = Math.ceil(m.raio / 16) + 2, c = hex(CORES[m.id][1]), px = new Uint8Array(n * n * 16);
   for (let i = 0; i < 4 * n * n; i++) { const x = i % (2 * n), y = i / (2 * n) | 0, k = (x + y) % 2 ? 1.28 : 1.12, longe = Math.hypot(x - n + .5, y - n + .5) > n; px.set([...c.map(e => Math.min(255, e * k)), longe ? 0 : 255], i * 4); }
-  m.chao = malha([["c", null, [0, 0, 0], 0, [[[-16 * n, -.2, -16 * n], [32 * n, .1, 32 * n], 0, 0, [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 2 * n, 2 * n], [0, 0, 0, 0]]]]]], [2 * n, 2 * n]);
+  m.chao = malha([["c", null, [0, 0, 0], 0, [[[-16 * n, -.2, -16 * n], [32 * n, .1, 32 * n], 0, 0, [0, 0, 0, 0, [0, 0, 2 * n, 2 * n], 0]]]]], [2 * n, 2 * n]);
   m.chaoTex = textura({w: 2 * n, h: 2 * n, data: px});
 }
 function desenha() {
@@ -202,8 +213,8 @@ function desenha() {
   if (tela.width !== Math.round(w * d) || tela.height !== Math.round(h * d)) { tela.width = Math.round(w * d); tela.height = Math.round(h * d); }
   gl.viewport(0, 0, tela.width, tela.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   if (!mob.texs[estado].t) return;
-  const lado = comJogador ? 13 : 0, meio = mob.raio * .85 + lado * .6, f = 1 / Math.tan(17 * R), longe = (Math.max(mob.alto + meio * .35, meio * h / w) * f * 1.1 + meio * .6) * perto;
-  const cg = Math.cos(giro * R), sg = Math.sin(giro * R), cp = Math.cos(sobe * R), sp = Math.sin(sobe * R), alvo = [mob.meio[0] + lado * .5, mob.meio[1], mob.meio[2]];
+  const lado = comJogador ? 13 : 0, alto = comJogador ? Math.max(mob.alto, 17) : mob.alto, meio = mob.raio * .85 + lado * .6, f = 1 / Math.tan(17 * R), longe = (Math.max(alto + meio * .35, meio * h / w) * f * 1.1 + meio * .6) * perto;
+  const cg = Math.cos(giro * R), sg = Math.sin(giro * R), cp = Math.cos(sobe * R), sp = Math.sin(sobe * R), alvo = [mob.meio[0] + lado * .5, comJogador ? Math.max(mob.meio[1], 15) : mob.meio[1], mob.meio[2]];
   // para trás da câmera (z), para a direita (x) e para cima (y)
   const z = [-sg * cp, sp, -cg * cp], x = [-cg, 0, sg], y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
   const olho = alvo.map((a, i) => a + z[i] * longe), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], n = longe * .05, F = longe * 6 + mob.raio * 4;
@@ -216,7 +227,7 @@ function desenha() {
   const camadas = [[fica, tempo, 1], [mob.base[1], tempo, anda]];
   if (acao) camadas.push([acao.nome, Math.min(acao.t, acao.dura), Math.min(1, acao.t / .1, Math.max(0, (acao.fim - acao.t) / .25))]);
   const onde = lugares(mob, pose(mob, camadas, q)), some = mob.esconde[nome] || [];
-  pinta(mob.malha, mob.texs[estado].t, mob.ossos.map(([o]) => some.includes(o) ? NADA : onde[o]));
+  pinta(simples ? mob.simples : mob.malha, mob.texs[estado].t, mob.ossos.map(([o]) => some.includes(o) ? NADA : onde[o]));
   if (comJogador) pinta(jogador, cinza, [[SOLTO[0], [Math.max(mob.meio[0] + 14, -mob.beira + 12), 0, 0]]]);
   if (sobe > 0) pinta(mob.chao, mob.chaoTex, [SOLTO]);
 }
@@ -234,9 +245,10 @@ const VISTAS = [["Frente", 0, 6], ["Lado", 90, 6], ["Costas", 180, 6], ["De cima
 function botoes() {
   $("lista").innerHTML = MOBS.map(m => `<button id="mob-${m.id}" aria-current="${m === mob}">${m.nome}</button>`).join("");
   $("acoes").innerHTML = mob.acoes.map(([a, nome, item]) => `<button id="acao-${a}">${nome}<small>${item}</small></button>`).join("");
-  const liga = [["andar", mob.voa ? "Voar" : "Andar", andando], ["jogador", "Jogador ao lado", comJogador], ["tempo", "Movimento", toca]].filter(x => x[0] !== "andar" || !mob.fixo);
+  const liga = [["andar", mob.voa ? "Voar" : "Andar", andando], ["jogador", "Jogador ao lado", comJogador], ["tempo", "Movimento", toca], ["simples", "Corpo de longe", simples]].filter(x => x[0] !== "andar" || !mob.fixo);
   $("vista").innerHTML = VISTAS.map(([n], i) => `<button id="vista-${i}">${n}</button>`).join("") + liga.map(([i, n, l]) => `<button id="liga-${i}" aria-pressed="${l}">${n}</button>`).join("")
-    + (mob.estados.length > 1 ? `<button id="liga-estado" aria-pressed="${estado > 0}">Apagado</button>` : "");
+    + mob.estados.slice(1).map((e, i) => `<button id="estado-${i + 1}" aria-pressed="${estado === i + 1}">${mob.nomes[i + 1]}</button>`).join("");
+  $("peso").textContent = `De perto ele tem ${mob.peso[0]} faces. A mais de ${mob.longe} blocos, o jogo troca pelo corpo de longe, com ${mob.peso[1]}.`;
 }
 function abre(id, foco) {
   mob = MOBS.find(m => m.id === id) || MOBS[0];
@@ -257,7 +269,8 @@ document.querySelector(".palco").addEventListener("click", e => {
   if (qual === "andar") { andando = !andando; if (andando) toca = true; }
   if (qual === "jogador") comJogador = !comJogador;
   if (qual === "tempo") toca = !toca;
-  if (qual === "estado") { estado = estado ? 0 : 1; acao = null; }
+  if (qual === "simples") simples = !simples;
+  if (tipo === "estado") { estado = estado === +qual ? 0 : +qual; acao = null; }
   suja = true; botoes(); $(b.id)?.focus({preventScroll: true});
 });
 let dedo = null;
@@ -269,7 +282,7 @@ tela.addEventListener("wheel", e => { e.preventDefault(); perto = Math.min(1.8, 
 tela.addEventListener("keydown", e => { const k = {ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, 6], ArrowDown: [0, -6]}[e.key]; if (k) { e.preventDefault(); gira(...k); } });
 const medida = new ResizeObserver(() => suja = true); medida.observe(tela);
 addEventListener("hashchange", () => abre(location.hash.slice(1)));
-$("ideias").innerHTML = IDEIAS.map(([n, d, c]) => `<li style="--c:${c}"><h3>${n}</h3><p>${d}</p></li>`).join("");
+for (const [id, lista] of [["golens", GOLENS], ["ideias", IDEIAS]]) $(id).innerHTML = lista.map(([n, d, c]) => `<li style="--c:${c}"><h3>${n}</h3><p>${d}</p></li>`).join("");
 abre(location.hash.slice(1));
 requestAnimationFrame(quadro);
 }

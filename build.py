@@ -30,14 +30,15 @@ def manifestos(versao):
         "RP/manifest.json": {"format_version": 2, "header": cabeca("rp"), "modules": [{"type": "resources", "uuid": UUIDS["rp_recursos"], "version": versao}], "capabilities": ["pbr"]}}
 
 
-def gravar(pasta, caminho, dados):
+def gravar(pasta, caminho, dados, junto=False):
+    """`junto`: sem espaço nem quebra de linha, para o arquivo que só o jogo lê."""
     destino = os.path.join(pasta, *caminho.split("/"))
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     if hasattr(dados, "save"):
-        dados.save(destino)
+        dados.save(destino, optimize=True)
         return
     with open(destino, "w", encoding="utf-8", newline="\n") as f:
-        f.write(dados if isinstance(dados, str) else json.dumps(dados, indent=2, ensure_ascii=False))
+        f.write(dados if isinstance(dados, str) else json.dumps(dados, ensure_ascii=False, **({"separators": (",", ":")} if junto else {"indent": 2})))
 
 
 def opaca(img):
@@ -50,6 +51,7 @@ def opaca(img):
 def modelos_soltos():
     for m in MOBS:
         gravar(MODELOS, f"{m.nome}/{m.nome}.geo.json", m.geometria())
+        gravar(MODELOS, f"{m.nome}/{m.nome}.longe.geo.json", m.geometria(longe=True))
         gravar(MODELOS, f"{m.nome}/{m.nome}.animation.json", m.animacoes())
         for nome, img in m.texturas().items():
             gravar(MODELOS, f"{m.nome}/{nome}.png", img)
@@ -76,7 +78,7 @@ def main():
     if os.path.isdir(DIST):                                  # dist/ é só o que este script gera
         shutil.rmtree(DIST)
     for caminho, dados in {**pacote.arquivos(), **pacote.texturas()}.items():
-        gravar(DIST, caminho, dados)
+        gravar(DIST, caminho, dados, junto=caminho.startswith(("RP/models/", "RP/animations/")))
     figura = icone()
     for pack in ("BP", "RP"):
         gravar(DIST, f"{pack}/pack_icon.png", figura)

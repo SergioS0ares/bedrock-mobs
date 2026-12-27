@@ -336,4 +336,4 @@ MOB = Mob(
     nome="phantom_boss", titulo={"pt_BR": "Phantom Boss", "en_US": "Phantom Boss"}, corpo=corpo, movimentos=movimentos, densidade=1,
     faz="Chefe voador: mergulha, derruba com o vento das asas e agarra. O ponto fraco é o coração, que aparece quando ele ruge.",
     acoes={"mergulho": (MERGULHO, "minecraft:feather"), "rugido": (RUGIDO, "minecraft:bone"), "rajada": (RAJADA, "minecraft:stick"), "agarrar": (AGARRAR, "minecraft:lead"), "morte": (MORTE, "minecraft:wither_rose")},
-    melhor={"mergulho": .48, "rugido": .32, "rajada": .19, "agarrar": .38, "morte": .7}, ovo=("#37437A", "#50BA4C"), caixa=(3.6, 2.2), limites=(18, 12, 2.5), vida=300, voa=True)
+    melhor={"mergulho": .48, "rugido": .32, "rajada": .19, "agarrar": .38, "morte": .7}, ovo=("#37437A", "#50BA4C"), caixa=(3.6, 2.2), limites=(18, 12, 2.5), longe=40, vida=300, voa=True)
