@@ -222,10 +222,16 @@ NOMES_DAS_ACOES = {
     "beber": ("Beber a água", "Drink the water"), "esguichar": ("Esguichar", "Squirt"), "espremer": ("Espremer", "Wring out"),
     "acelerar": ("Acelerar o tempo", "Speed up time"), "dar_corda": ("Dar corda", "Wind up"), "oxidar": ("Oxidar", "Oxidize"), "encerar": ("Encerar", "Wax"),
     "receber": ("Entregar ou pegar o item", "Give or take the item"), "carregar": ("Carregar a chunk", "Load the chunk"),
-    "arremessar": ("Arremessar um bloco", "Throw a block"), "esmagar": ("Esmagar", "Smash"), "invocar": ("Abrir o portal", "Open the portal")}
+    "arremessar": ("Arremessar um bloco", "Throw a block"), "esmagar": ("Esmagar", "Smash"), "invocar": ("Abrir o portal", "Open the portal"),
+    "cantar": ("Cantar", "Sing"), "chover": ("Chover na plantação", "Rain on the crops"), "jorrar": ("Soltar um arco-íris", "Blow a rainbow"), "pousar": ("Descer para você subir", "Come down to board"),
+    "cascudo": ("Cascudo", "Knuckle rap"), "barrigada": ("Barrigada", "Belly bump"), "fincar_marco": ("Fincar o marco do território", "Plant the territory post"), "tacada": ("Tacada com o tronco", "Log swing"),
+    "pulsar": ("Pulsar", "Throb"), "pingar": ("Pingar", "Drip"), "cuspir_longe": ("Cuspir de longe", "Spit from afar"),
+    "encarar": ("Encarar", "Stare"), "espiar": ("Espiar de lado", "Peek"), "apontar": ("Apontar para você", "Point at you"), "sorrir": ("Sorrir", "Grin"), "sumir": ("Sumir na sombra", "Sink into the shadow")}
 # o nome de cada pintura, para o visualizador
 NOMES_DOS_ESTADOS = {"apagado": "Apagado", "alerta": "Em alerta", "dia": "De dia, na estaca", "com_minerio": "Com o minério", "visao": "Poção de visão", "salto": "Poção de salto", "furia": "Em fúria", "montado": "Montado", "vazio": "Sem os itens",
                      "ouro": "Nota do ouro", "diamante": "Nota do diamante", "esmeralda": "Nota da esmeralda", "frio": "Com a casca fria", "encharcado": "Encharcado", "acelerado": "Tempo acelerado", "oxidado": "Oxidado", "aberto": "Portal aberto",
+                     "chuva": "Chovendo",
+                     "visto": "Visto, sorrindo",
                      "mordomo": "Pose: mordomo", "heroi": "Pose: herói", "campeao": "Pose: campeão", "reverencia": "Pose: reverência", "apontar": "Pose: apontar", "pensador": "Pose: pensador", "bailarina": "Pose: bailarina", "continencia": "Pose: continência"}
 
 

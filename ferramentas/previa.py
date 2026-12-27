@@ -44,11 +44,12 @@ def _na_hora(canal, t, vars_):
 def pose(mob, tocando, anda=0, **consultas):
     """{osso: {canal: valor}} com as animações somadas, como no jogo. `tocando`: {animação: instante}."""
     todas, sai = mob.movimentos(), {}
+    vida = max(tocando.values(), default=0)                  # o tempo de vida é um só para todas as animações que tocam juntas, como no jogo
     for nome, t in tocando.items():
         a = todas[nome]
         if a.get("loop") is True and a.get("animation_length"):
             t = t % a["animation_length"]
-        vars_ = {"q.anim_time": t, "q.life_time": t, "q.modified_distance_moved": anda, **{f"q.{k}": v for k, v in consultas.items()}}
+        vars_ = {"q.anim_time": t, "q.life_time": vida, "q.modified_distance_moved": anda, **{f"q.{k}": v for k, v in consultas.items()}}
         for o, canais in a["bones"].items():
             for canal, valor in canais.items():
                 v = _na_hora(valor, t, vars_)

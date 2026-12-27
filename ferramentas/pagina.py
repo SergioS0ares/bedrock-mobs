@@ -18,7 +18,11 @@ ITENS = {"iron_shovel": "pá de ferro", "poppy": "papoula", "iron_ingot": "barra
          "glass_bottle": "frasco de vidro", "iron_sword": "espada de ferro", "echo_shard": "fragmento de eco", "sculk_sensor": "sensor de vibrações", "cobblestone": "pedregulho", "anvil": "bigorna",
          "lodestone": "magnetita", "iron_block": "bloco de ferro", "iron_nugget": "pepita de ferro", "gold_nugget": "pepita de ouro", "iron_axe": "machado de ferro", "slime_ball": "bola de slime", "diamond": "diamante", "emerald": "esmeralda",
          "amethyst_shard": "fragmento de ametista", "magma_cream": "creme de magma", "water_bucket": "balde de água", "lava_bucket": "balde de lava", "bucket": "balde", "prismarine_shard": "fragmento de prismarinho", "clock": "relógio",
-         "copper_ingot": "barra de cobre", "honeycomb": "favo de mel", "obsidian": "obsidiana", "crying_obsidian": "obsidiana chorona", "flint_and_steel": "isqueiro", "soul_sand": "areia das almas", "compass": "bússola"}
+         "copper_ingot": "barra de cobre", "honeycomb": "favo de mel", "obsidian": "obsidiana", "crying_obsidian": "obsidiana chorona", "flint_and_steel": "isqueiro", "soul_sand": "areia das almas", "compass": "bússola",
+         "goat_horn": "chifre de cabra", "saddle": "sela",
+         "leather": "couro", "crimson_fungus": "fungo carmesim", "golden_axe": "machado de ouro",
+         "beef": "bife cru", "redstone": "pó de redstone", "rotten_flesh": "carne podre",
+         "ender_eye": "olho de Ender", "spyglass": "luneta", "arrow": "flecha", "carved_pumpkin": "abóbora entalhada", "ink_sac": "bolsa de tinta"}
 
 
 def conta(v):

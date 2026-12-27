@@ -1,6 +1,6 @@
 # Mobs 3D para Minecraft Bedrock
 
-Vinte e quatro mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
+Vinte e oito mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
 
 Para girar os modelos no navegador, abra `visualizador/index.html`.
 
@@ -32,6 +32,10 @@ Para girar os modelos no navegador, abra `visualizador/index.html`.
 | **Golem Relojoeiro** | Perto dele a plantação e a fornalha andam mais rápido. Com o tempo o cobre verdeja e ele trava, até alguém passar cera. | acelerar (relógio), dar corda (barra de cobre), oxidar (balde de água), encerar (favo de mel) |
 | **Golem de Magnetita** | Estátua pomposa que mantém a chunk carregada, segura o item que você der e troca de pose. | entregar ou pegar o item (qualquer item), carregar a chunk (bússola), trocar de pose (agachado) |
 | **Golem de Obsidiana** | Chefe que carrega um portal do Nether nas costas. Joga blocos, faz espinhos saírem do chão, e quando ajoelha saem monstros do portal. | arremessar (obsidiana), esmagar (obsidiana chorona), abrir o portal (isqueiro), morte (rosa do wither) |
+| **Baleia das Nuvens** | Voa devagar com um jardim nas costas, e leva dois no banco. Canta, solta arco-íris, chove na plantação e desce para você subir. | cantar (chifre de cabra), chover na plantação (balde de água), soltar um arco-íris (frasco de vidro), descer para você subir (sela) |
+| **Piglin Parrudo** | O valentão dos piglins. Bate nos próprios companheiros e finca o marco no chão que diz que é dele. | cascudo (barra de ouro), barrigada (couro), fincar o marco do território (fungo carmesim), tacada com o tronco (machado de ouro) |
+| **Coágulo** | Uma bola de carne que flutua na altura da cabeça, pingando sangue. Não chega perto: cospe um coágulo escuro de longe. | pulsar (bife cru), pingar (pó de redstone), cuspir de longe (carne podre), morte (rosa do wither) |
+| **Vulto da Sombra** | Um vulto transparente que fica parado na sombra, encarando você. Quando ele sorri e aponta, a lua de sangue vai começar. | encarar (olho de Ender), espiar de lado (luneta), apontar para você (flecha), sorrir (abóbora entalhada), sumir na sombra (bolsa de tinta) |
 
 ![Golem de Sucata](docs/imagens/golem_de_sucata.png)
 ![Golem de Fornalha](docs/imagens/golem_de_fornalha.png)
@@ -57,6 +61,10 @@ Para girar os modelos no navegador, abra `visualizador/index.html`.
 ![Golem Relojoeiro](docs/imagens/golem_relojoeiro.png)
 ![Golem de Magnetita](docs/imagens/golem_de_magnetita.png)
 ![Golem de Obsidiana](docs/imagens/golem_de_obsidiana.png)
+![Baleia das Nuvens](docs/imagens/baleia_das_nuvens.png)
+![Piglin Parrudo](docs/imagens/piglin_parrudo.png)
+![Coágulo](docs/imagens/coagulo.png)
+![Vulto da Sombra](docs/imagens/vulto_da_sombra.png)
 
 ## Ver no jogo
 
@@ -128,6 +136,10 @@ O corpo de cada mob já sai enxuto:
 | Golem Relojoeiro | 366 | 345 | 283 |
 | Golem de Magnetita | 378 | 345 | 230 |
 | Golem de Obsidiana | 396 | 369 | 288 |
+| Baleia das Nuvens | 558 | 409 | 327 |
+| Piglin Parrudo | 330 | 304 | 263 |
+| Coágulo | 288 | 249 | 188 |
+| Vulto da Sombra | 168 | 103 | 91 |
 
 Ao pôr no seu mod:
 

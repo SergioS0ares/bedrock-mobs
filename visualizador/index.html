@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobs em 3D</title>
-<meta name="claude:search" content="Visualizador 3D de vinte e quatro mobs para Minecraft Bedrock, do Golem de Sucata ao Golem de Obsidiana. A pessoa gira o modelo, toca as animações, compara o tamanho com um jogador e vê o corpo simples que o jogo usa de longe. Tem também ideias de novos mobs. Palco colorido com chão de blocos, estilo pixel art.">
+<meta name="claude:search" content="Visualizador 3D de vinte e oito mobs para Minecraft Bedrock, do Golem de Sucata ao Golem de Obsidiana. A pessoa gira o modelo, toca as animações, compara o tamanho com um jogador e vê o corpo simples que o jogo usa de longe. Tem também ideias de novos mobs. Palco colorido com chão de blocos, estilo pixel art.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rubik:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1d1712,#f4ece2);--fraco:light-dark(#6a5c50,#b7a797);--linha:light-dark(#e4dad0,#372d25);--ceu:#e8b04a;--chao:#8f5a34;--tinta:#22150b}
@@ -66,7 +66,11 @@ const CORES = {"golem-de-sucata": ["#7fc3b5", "#7a4a2e", "#0d2a25"], "golem-de-f
   "mariposa-lanterna": ["#2f3f6e", "#2a5a4a", "#fff"], "tatu-bigorna": ["#f0c27a", "#9a5a2e", "#33200c"], "espantalho-vigia": ["#e98a4a", "#7a6a1f", "#331505"], "toupeira-mineira": ["#c9b79c", "#5f4a3c", "#2a1f16"],
   "sapo-boticario": ["#a9d18e", "#4a5a34", "#14290c"], "cavaleiro-vazio": ["#b9a6dc", "#4b4560", "#1f1238"], "sentinela-real": ["#a9c4d9", "#3f4a5c", "#0f1c2a"], "golenzinho-corrompido": ["#0f3a47", "#0a2530", "#e6fbff"], "rei-bigorna": ["#d9694a", "#3f3a3c", "#2b0d06"],
   "trio-parafuso": ["#f2c14e", "#6b4a3a", "#2e1c06"], "golem-de-lapide": ["#8fb0a6", "#3f5a34", "#10231c"], "golem-de-mausoleu": ["#5f7f8c", "#34452f", "#f2fbff"], "golem-de-ametista": ["#e2b8ef", "#4a3a66", "#2c0f3d"],
-  "golem-de-magma": ["#f2a35e", "#3a2626", "#351204"], "golem-de-esponja": ["#7fd0e6", "#7d6829", "#06303c"], "golem-relojoeiro": ["#a5d8c4", "#8a4f35", "#0c2c22"], "golem-de-magnetita": ["#d7a9a0", "#5a4a3c", "#33120d"], "golem-de-obsidiana": ["#c0483f", "#4a1c22", "#fff"]};
+  "golem-de-magma": ["#f2a35e", "#3a2626", "#351204"], "golem-de-esponja": ["#7fd0e6", "#7d6829", "#06303c"], "golem-relojoeiro": ["#a5d8c4", "#8a4f35", "#0c2c22"], "golem-de-magnetita": ["#d7a9a0", "#5a4a3c", "#33120d"], "golem-de-obsidiana": ["#c0483f", "#4a1c22", "#fff"],
+  "baleia-das-nuvens": ["#f7c6a3", "#5c8a4a", "#3b1d12"],
+  "piglin-parrudo": ["#5fb5a6", "#6e2230", "#06302b"],
+  "coagulo": ["#2c4a5e", "#3a2226", "#ffe3dc"],
+  "vulto-da-sombra": ["#7a1f2b", "#5a4750", "#fff"]};
 const GOLENS = [
   ["Golem de Colmeia", "As abelhas moram dentro dele. Poliniza a horta, dá mel para quem chega com calma, e solta o enxame em quem bate.", "#e0a021"],
   ["Golem de Estante", "O corpo é cheio de livros. Guarda seus encantamentos e troca um livro por outro na hora que você precisar.", "#8a5a2e"],
@@ -117,7 +121,7 @@ function pose(mob, camadas, q0) {
   const sai = {};
   for (const [nome, t, peso] of camadas) {
     if (peso <= 0) continue;
-    const q = {...q0, anim_time: t, life_time: t}, ossos = mob.movimentos[nome].ossos;
+    const q = {...q0, anim_time: t, life_time: q0.life_time ?? t}, ossos = mob.movimentos[nome].ossos;
     for (const o in ossos) for (const c in ossos[o]) {
       const v = naHora(ossos[o][c], t, q), s = sai[o] ??= {rotation: [0, 0, 0], position: [0, 0, 0], scale: [1, 1, 1]};
       for (let i = 0; i < 3; i++) c === "scale" ? s.scale[i] *= 1 + (v[i] - 1) * peso : s[c][i] += v[i] * peso;
@@ -221,7 +225,7 @@ function desenha() {
   gl.uniformMatrix4fv(giz.C, false, C);
   // a cabeça acompanha quem olha, até onde o pescoço deixa
   const volta = ((giro + 180) % 360 + 360) % 360 - 180, ve = Math.abs(volta) < 100;
-  const nome = mob.estados[estado], fica = mob.repouso[nome] || mob.base[0], q = {modified_distance_moved: andado, modified_move_speed: 1, target_y_rotation: ve ? -volta : 0, target_x_rotation: ve ? -sobe * .5 : 0};
+  const nome = mob.estados[estado], fica = mob.repouso[nome] || mob.base[0], q = {life_time: tempo, modified_distance_moved: andado, modified_move_speed: 1, target_y_rotation: ve ? -volta : 0, target_x_rotation: ve ? -sobe * .5 : 0};
   const k = mob.poses ? Math.min(1, troca.t / .4) : 1, macio = k * k * (3 - 2 * k), camadas = [[fica, tempo, macio]], passo = mob.passeio[nome] || (mob.repouso[nome] ? null : mob.base[1]);     // travado num estado, ele não anda
   if (macio < 1) camadas.push([troca.de, tempo, 1 - macio]);                // de uma pose para a outra, devagar
   if (passo) camadas.push([passo, tempo, anda]);

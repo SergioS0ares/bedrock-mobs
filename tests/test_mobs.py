@@ -19,7 +19,7 @@ from mobs.pose import espelha, osso  # noqa: E402
 
 todos = pytest.mark.parametrize("mob", MOBS, ids=lambda m: m.nome)
 CHAO = {"golem_de_sucata", "golem_de_sino", "caranguejo_bau", "tatu_bigorna", "toupeira_mineira", "cavaleiro_vazio", "sentinela_real", "rei_bigorna", "golenzinho_corrompido",
-        "trio_parafuso", "golem_de_lapide", "golem_de_mausoleu", "golem_de_ametista", "golem_de_magma", "golem_de_esponja", "golem_relojoeiro", "golem_de_magnetita", "golem_de_obsidiana"}  # os que pisam
+        "trio_parafuso", "golem_de_lapide", "golem_de_mausoleu", "golem_de_ametista", "golem_de_magma", "golem_de_esponja", "golem_relojoeiro", "golem_de_magnetita", "golem_de_obsidiana", "piglin_parrudo", "vulto_da_sombra"}  # os que pisam
 
 
 def _faces(mob):
@@ -351,3 +351,35 @@ def test_o_que_a_lapide_guarda_fica_enterrado():
         for nome in ("chest", "lid", "item_sword", "item_apple", "clod"):
             p = caixas[nome]
             assert (p[:, [0, 2]].max(0) < monte[:, [0, 2]].max(0)).all() and (p[:, [0, 2]].min(0) > monte[:, [0, 2]].min(0)).all() and p[:, 1].max() < monte[:, 1].max(), nome
+
+
+@pytest.mark.parametrize("mob", [m for m in MOBS if m.nome == "baleia_das_nuvens"], ids=lambda m: m.nome)
+def test_a_nadadeira_da_baleia_espera_no_chao_e_pousa_na_beira_do_jardim(mob):
+    """No `pousar` a nadadeira esquerda deita no chão, quieta, e depois dobra por cima do flanco até a ponta pousar na beira do canteiro, sem entrar nele.
+    A batida de asa do parado continua tocando por baixo, em qualquer fase (o parado e a ação têm cada um o seu tempo, e o tempo de vida é um só): a ação desfaz ela."""
+    def cantos(mexe, osso): return next(previa.cantos([(b, onde, folha)]) for b, onde, folha in previa.partes(mob, mexe) if b["name"] == osso)
+    for vida in np.linspace(0, 6, 13):
+        for t in (*np.arange(2.4, 4.21, .05), 5.1, 5.5):
+            mexe = previa.pose(mob, {"parado": vida, "pousar": t}, life_time=vida + 7)
+            if t < 4.5:                                      # do pouso até ela sair do chão, sem afundar nem antes nem depois da espera
+                assert -1 < cantos(mexe, "fin_tip_left")[:, 1].min() < (1.2 if 2.9 <= t <= 3.9 else 4), (vida, t)
+            else:                                            # a nadadeira e o jardim são do mesmo corpo: sem o giro dele, a beira do canteiro fica em pé
+                reto = {o: v for o, v in mexe.items() if o != "body"}
+                ponta, beira = cantos(reto, "fin_tip_left") * (-1, 1, 1), (cantos(reto, "garden")[:8] * (-1, 1, 1)).max(0)[:2]
+                assert np.abs(ponta[12:, :2] - beira).max() < 4 and not (ponta[:, :2] < beira).all(1).any(), (vida, t)
+
+
+def test_a_cusparada_do_coagulo_so_sai_quando_ele_cospe():
+    """Parado, andando, olhando para qualquer lado e nas outras ações, a cusparada fica inteira dentro do miolo da bola; e as gotas ajudantes, fora do pingar."""
+    mob = next(m for m in MOBS if m.nome == "coagulo")
+    (x, y, z), (w, h, d) = next((c["origin"], c["size"]) for c in next(b for b in mob.montado()[0] if b["name"] == "flesh")["cubes"] if c["size"] == [10.9, 10.7, 10.8])
+    olhares = [dict(target_x_rotation=a, target_y_rotation=b) for a in (-60, 0, 60) for b in (-50, 0, 50)]
+    poses = [(None, previa.pose(mob, {"parado": t, "andar": t}, anda=2 * t, modified_move_speed=1, **q)) for t in np.linspace(0, 3, 7) for q in olhares]
+    poses += [(acao, previa.pose(mob, {"parado": t, acao: t}, **q)) for acao, (dura, _) in mob.acoes.items() for t in np.linspace(0, dura, 23) for q in olhares[::4]]
+    for acao, mexe in poses:
+        onde = {b["name"]: (b, lugar, folha) for b, lugar, folha in previa.partes(mob, mexe)}
+        r, t = np.array(onde["flesh"][1].r), np.array(onde["flesh"][1].t)
+        for nome, solta in (("glob", "cuspir_longe"), ("fall_0", "pingar"), ("fall_1", "pingar")):
+            if acao != solta:
+                p = np.linalg.solve(r, (previa.cantos([onde[nome]]) - t).T).T      # no espaço da carne, que incha, murcha e gira
+                assert (p > (-(x + w), y, z)).all() and (p < (-x, y + h, z + d)).all(), (nome, acao)
