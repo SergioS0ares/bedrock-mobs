@@ -1,6 +1,6 @@
 # Mobs 3D para Minecraft Bedrock
 
-Trinta e três mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
+Trinta e oito mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
 
 Para girar os modelos no navegador, abra `visualizador/index.html`.
 
@@ -41,6 +41,11 @@ Para girar os modelos no navegador, abra `visualizador/index.html`.
 | **Wendigo** | O chefe da Lua de Sangue: alguma coisa magra e enorme vestida de alce. Anda em pé, e de quatro passa por um alce doente até chegar perto. | ficar de pé (osso), investida de quatro (couro), bramido (chifre de cabra), garrada (sílex), morte (rosa do wither) |
 | **Olho Guloso** | Uma bola de couro em chamas com um olho só, que voa atrás de você. A pupila é uma boca: ele chupa o seu XP, e o papo das costas estufa e acende de verde quando enche. | sugar o XP (frasco de experiência), engolir (pó de pedra luminosa), fechar a pálpebra (couro), morte (rosa do wither) |
 | **Zumbi Primordial** | O primeiro zumbi, um antigo da cidade antiga tomado pelo sculk. Sai do chão, escuta, morde, e abre as costelas para soltar o grito das almas. | sair do chão (sculk), morder (carne podre), escutar (sensor de vibrações), grito das almas (fragmento de eco), morte (rosa do wither) |
+| **Locomotiva** | Maria-fumaça de bitola estreita que puxa o Vagão de Passageiros. Leva o maquinista na cabine, apita, e bufa fumaça quando anda. | apitar (chifre de cabra), pôr carvão na fornalha (carvão), dar a partida (trilho), frear (alavanca) |
+| **Vagão de Passageiros** | Carro aberto do trenzinho, com dois bancos de madeira para dois passageiros e um lampião em cada ponta. Engata atrás da Locomotiva. | abrir a porta para embarcar (porta de ferro), acender os lampiões (lampião), sacolejar no trilho (trilho), engatar (barra de ferro) |
+| **Britadeira** | Ferramenta feita de um bloco motor, um pistão e barras de ferro: quebra os blocos em 3x3. Aqui ela fica em pé, de vitrine. | ligar (pó de redstone), quebrar em 3x3 (picareta de ferro), superaquecer (pó de chamas), desligar (alavanca) |
+| **Bloco Motor** | O motor da britadeira: um bloco de ferro e latão que não sai do lugar. Ligado na alavanca, gira o volante e solta um pulso de redstone por segundo. | ligar o motor (alavanca), soltar um pulso de redstone (pó de redstone), engasgar (carvão), desligar o motor (barra de ferro) |
+| **Feiticeiro Pillager** | O feiticeiro dos pillagers: veste o couro de um devastador e transforma os colegas em devastadores. Quando bebe a poção, as runas do couro e os olhos dele acendem. | transformar em devastador (totem da imortalidade), rugido da fera (chifre de cabra), cajadada (graveto), beber a poção (frasco de vidro) |
 
 ![Golem de Sucata](docs/imagens/golem_de_sucata.png)
 ![Golem de Fornalha](docs/imagens/golem_de_fornalha.png)
@@ -75,6 +80,11 @@ Para girar os modelos no navegador, abra `visualizador/index.html`.
 ![Wendigo](docs/imagens/wendigo.png)
 ![Olho Guloso](docs/imagens/olho_guloso.png)
 ![Zumbi Primordial](docs/imagens/zumbi_primordial.png)
+![Locomotiva](docs/imagens/locomotiva.png)
+![Vagão de Passageiros](docs/imagens/vagao_de_passageiros.png)
+![Britadeira](docs/imagens/britadeira.png)
+![Bloco Motor](docs/imagens/bloco_motor.png)
+![Feiticeiro Pillager](docs/imagens/feiticeiro_pillager.png)
 
 ## Ver no jogo
 
@@ -155,6 +165,11 @@ O corpo de cada mob já sai enxuto:
 | Wendigo | 546 | 460 | 318 |
 | Olho Guloso | 372 | 227 | 213 |
 | Zumbi Primordial | 438 | 334 | 282 |
+| Locomotiva | 612 | 419 | 293 |
+| Vagão de Passageiros | 444 | 309 | 218 |
+| Britadeira | 378 | 307 | 221 |
+| Bloco Motor | 288 | 226 | 158 |
+| Feiticeiro Pillager | 372 | 337 | 301 |
 
 Ao pôr no seu mod:
 

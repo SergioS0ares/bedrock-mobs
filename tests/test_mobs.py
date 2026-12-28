@@ -19,7 +19,7 @@ from mobs.pose import espelha, osso  # noqa: E402
 
 todos = pytest.mark.parametrize("mob", MOBS, ids=lambda m: m.nome)
 CHAO = {"golem_de_sucata", "golem_de_sino", "caranguejo_bau", "tatu_bigorna", "toupeira_mineira", "cavaleiro_vazio", "sentinela_real", "rei_bigorna", "golenzinho_corrompido",
-        "trio_parafuso", "golem_de_lapide", "golem_de_mausoleu", "golem_de_ametista", "golem_de_magma", "golem_de_esponja", "golem_relojoeiro", "golem_de_magnetita", "golem_de_obsidiana", "piglin_parrudo", "vulto_da_sombra", "rainha_esmeril", "marionetista", "wendigo", "zumbi_primordial"}  # os que pisam
+        "trio_parafuso", "golem_de_lapide", "golem_de_mausoleu", "golem_de_ametista", "golem_de_magma", "golem_de_esponja", "golem_relojoeiro", "golem_de_magnetita", "golem_de_obsidiana", "piglin_parrudo", "vulto_da_sombra", "rainha_esmeril", "marionetista", "wendigo", "zumbi_primordial", "locomotiva", "vagao_de_passageiros", "britadeira", "bloco_motor", "feiticeiro_pillager"}  # os que pisam
 
 
 def _faces(mob):
@@ -429,3 +429,82 @@ def test_o_anel_e_a_mancha_do_zumbi_ficam_dentro_da_bacia():
         for nome in ("wave", "patch"):
             p = caixas[nome]
             assert (p.max(0) < bacia.max(0)).all() and (p.min(0) > bacia.min(0)).all(), nome
+
+
+def test_a_biela_da_locomotiva_da_a_volta_sem_girar():
+    """A biela vai presa no pino da roda e fica sempre deitada, andando e quando as rodas patinam na partida."""
+    mob = next(m for m in MOBS if m.nome == "locomotiva")
+    poses = [previa.pose(mob, {"parado": 0, "andar": 0}, anda=float(d), modified_move_speed=1) for d in np.linspace(0, 2, 9)] + [previa.pose(mob, {"parado": t, "arrancar_trem": t}) for t in np.linspace(.3, 1.1, 5)]
+    alturas = set()
+    for mexe in poses:
+        ossos = {b["name"]: (b, onde) for b, onde, _ in previa.partes(mob, mexe)}
+        for nome in ("rod_left", "rod_right"):
+            b, onde = ossos[nome]
+            assert np.allclose(onde.r, np.eye(3), atol=1e-6), nome
+            pino, eixo = onde(espelha(b["pivot"])), ossos["axle_mid"][0]["pivot"]
+            assert abs(np.hypot(pino[1] - eixo[1], pino[2] - eixo[2]) - 2.5) < 1e-6, nome
+            alturas.add(round(pino[1], 1))
+    assert len(alturas) > 4, "a biela sobe e desce com a roda"
+
+
+def test_os_dois_passageiros_cabem_no_vagao():
+    """Cada um senta em cima de um banco, com a cabeça embaixo do teto e longe dos lampiões, e o lugar do addon é o ponto do modelo (no addon o z é positivo para a frente)."""
+    mob = next(m for m in MOBS if m.nome == "vagao_de_passageiros")
+    corpo = next(b for b in mob.montado()[0] if b["name"] == "body")
+    teto = max(corpo["cubes"], key=lambda c: c["size"][0] * c["size"][2])
+    monta = mob.componentes["minecraft:rideable"]
+    assert list(corpo["locators"]) == ["seat_1", "seat_2"] and monta["seat_count"] == len(monta["seats"]) == 2
+    for (x, y, z), lugar in zip(corpo["locators"].values(), monta["seats"]):
+        assert np.allclose(lugar["position"], (x, y / 16 - .2, -z / 16), atol=.01)
+        assert y + 20 <= teto["origin"][1], "um jogador sentado tem 20 de altura"
+        assert any(abs(c["origin"][1] + c["size"][1] - y) < .01 and c["origin"][0] < x - 4 and x + 4 < c["origin"][0] + c["size"][0] and c["origin"][2] < z < c["origin"][2] + c["size"][2] for c in corpo["cubes"]), "tem banco embaixo"
+    # a cabeça é uma caixa de 8 a partir de 12 acima do assento, e não acompanha os ossos: os lampiões não tocam nela parados, andando, nem balançando numa ação
+    cabecas = [np.array(((x - 4, y + 12, z - 4), (x + 4, y + 20, z + 4))) for x, y, z in corpo["locators"].values()]
+    poses = [previa.pose(mob, {"parado": t, "andar": t}, anda=1.7 * t, modified_move_speed=1) for t in np.linspace(0, 9, 60)]
+    poses += [previa.pose(mob, {"parado": t, nome: t}) for nome, (dura, _) in mob.acoes.items() for t in np.linspace(0, dura, 60)]
+    for mexe in poses:
+        for b, onde, folha in previa.partes(mob, mexe):
+            for c in b.get("cubes", []) if b["name"].startswith("lantern") else []:
+                p = previa.cantos([({"cubes": [c]}, onde, folha)])
+                assert all(np.maximum(p.min(0) - cima, baixo - p.max(0)).max() > .2 for baixo, cima in cabecas), b["name"]
+
+
+def test_as_lascas_e_os_sopros_da_britadeira_ficam_guardados():
+    """Fora da ação deles, as lascas e os sopros ficam dentro da carcaça e do pistão: pintados de magenta, nenhum ponto aparece, nem com ela tremendo, pulando ou inchando."""
+    mob = next(m for m in MOBS if m.nome == "britadeira")
+    lascas, sopros = {f"chip_{i}" for i in range(5)}, {"puff_left", "puff_right"}
+    for toca, guardados in (({}, lascas | sopros), ({"ligada": .7}, lascas | sopros), ({"ligada": 1.13, "dar_partida": 1.13}, lascas | {"puff_right"}), ({"ligada": 2.3, "superaquecer": 2.3}, lascas), ({"parado": 1.86, "desligar": 1.86}, lascas | {"puff_right"})):
+        todas = [(b, onde, np.full_like(folha, (255, 0, 255, 255)) if b["name"] in guardados else folha) for b, onde, folha in previa.partes(mob, previa.pose(mob, toca))]
+        for giro, inclina in ((35, 20), (215, 20), (0, -70), (0, 80)):
+            img = np.asarray(previa.desenhar(todas, giro, inclina, 8, (240, 240), cabe=1.1)).astype(int)
+            assert not ((img[..., 0] > 200) & (img[..., 1] < 40) & (img[..., 2] > 200)).any(), (toca, giro, inclina)
+
+
+def test_o_que_o_motor_guarda_fica_dentro_da_carcaca():
+    """O clarão, a fuligem e os riscos de pó só saem da chapa na ação deles."""
+    mob = next(m for m in MOBS if m.nome == "bloco_motor")
+    usa = {"pulso": {"flare", "flare_back"}, "engasgar": {"flare", "puff"}, "ligar_motor": {"puff"}, "desligar_motor": {"puff"}}
+    guarda = {"flare", "flare_back", "puff", "streak_front", "streak_back", "streak_left", "streak_right"}
+    for acao, t in [(None, t) for t in np.linspace(0, 1, 9)] + [(a, t) for a, (dura, _) in mob.acoes.items() for t in np.linspace(0, dura, 41)]:
+        for fase in (0, .4):
+            fica = mob.parado_em(mob.no_estado.get(acao, "ligado" if acao is None else None))
+            lugar = previa.partes(mob, previa.pose(mob, {fica: t + fase, **({acao: t} if acao else {})}))
+            corpo = next(onde for b, onde, _ in lugar if b["name"] == "body")
+            for b, onde, folha in lugar:
+                if b["name"] in guarda - usa.get(acao, set()) and not (acao == "pulso" and b["name"].startswith("streak")):
+                    p = np.linalg.solve(np.array(corpo.r), (previa.cantos([(b, onde, folha)]) - corpo.t).T).T
+                    assert abs(p[:, [0, 2]]).max() < 7.5 and .5 < p[:, 1].min() and p[:, 1].max() < 15.5, (b["name"], acao, t)
+
+
+@pytest.mark.parametrize("vida", (0, 4, 5, 5.5, 6, 6.5))
+def test_o_repelao_do_feiticeiro_pillager_nao_entorta_as_acoes(vida):
+    """Em qualquer ponto do repelão da pata, os chifres do cajado e a gaiola não somem dentro do chão, e a cabeça de luz nasce bem na frente dele."""
+    mob = next(m for m in MOBS if m.nome == "feiticeiro_pillager")
+
+    def onde_estao(acao, t, ossos):
+        return previa.cantos([p for p in previa.partes(mob, previa.pose(mob, {"parado": t, acao: t}, life_time=vida + t)) if p[0].get("cubes") and p[0]["name"].startswith(ossos)])
+    for t in np.linspace(0, mob.acoes["cajadada"][0], 46):
+        assert onde_estao("cajadada", t, ("staff", "cage", "flame"))[:, 1].min() > -1, round(float(t), 2)
+    for t in (2.2, 2.6, 2.9):
+        x = onde_estao("transformar", t, "ghost")[:, 0]
+        assert abs(x.min() + x.max()) < 2, (t, x.min(), x.max())

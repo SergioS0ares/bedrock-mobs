@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobs em 3D</title>
-<meta name="claude:search" content="Visualizador 3D de trinta e três mobs para Minecraft Bedrock, do Golem de Sucata ao Golem de Obsidiana. A pessoa gira o modelo, toca as animações, compara o tamanho com um jogador e vê o corpo simples que o jogo usa de longe. Tem também ideias de novos mobs. Palco colorido com chão de blocos, estilo pixel art.">
+<meta name="claude:search" content="Visualizador 3D de trinta e oito mobs para Minecraft Bedrock, do Golem de Sucata ao Golem de Obsidiana. A pessoa gira o modelo, toca as animações, compara o tamanho com um jogador e vê o corpo simples que o jogo usa de longe. Tem também ideias de novos mobs. Palco colorido com chão de blocos, estilo pixel art.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rubik:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1d1712,#f4ece2);--fraco:light-dark(#6a5c50,#b7a797);--linha:light-dark(#e4dad0,#372d25);--ceu:#e8b04a;--chao:#8f5a34;--tinta:#22150b}
@@ -75,7 +75,12 @@ const CORES = {"golem-de-sucata": ["#7fc3b5", "#7a4a2e", "#0d2a25"], "golem-de-f
   "marionetista": ["#3f7f86", "#5a3424", "#fff"],
   "wendigo": ["#b5645c", "#cdbcb8", "#240a0a"],
   "olho-guloso": ["#7a4a6a", "#2b3a2a", "#ffe9a8"],
-  "zumbi-primordial": ["#16323c", "#0b1f27", "#dffcff"]};
+  "zumbi-primordial": ["#16323c", "#0b1f27", "#dffcff"],
+  "locomotiva": ["#bcd9e8", "#6f6a5c", "#12303a"],
+  "vagao-de-passageiros": ["#f2d9a0", "#6a5a48", "#12302a"],
+  "britadeira": ["#93b9c6", "#6f5f50", "#0f2831"],
+  "bloco-motor": ["#9db4c4", "#6a3028", "#101d28"],
+  "feiticeiro-pillager": ["#8794a3", "#5b5140", "#101820"]};
 const GOLENS = [
   ["Golem de Colmeia", "As abelhas moram dentro dele. Poliniza a horta, dá mel para quem chega com calma, e solta o enxame em quem bate.", "#e0a021"],
   ["Golem de Estante", "O corpo é cheio de livros. Guarda seus encantamentos e troca um livro por outro na hora que você precisar.", "#8a5a2e"],
@@ -230,7 +235,7 @@ function desenha() {
   gl.uniformMatrix4fv(giz.C, false, C);
   // a cabeça acompanha quem olha, até onde o pescoço deixa
   const volta = ((giro + 180) % 360 + 360) % 360 - 180, ve = Math.abs(volta) < 100;
-  const nome = mob.estados[estado], fica = mob.repouso[nome] || mob.base[0], q = {life_time: tempo, modified_distance_moved: andado, modified_move_speed: 1, target_y_rotation: ve ? -volta : 0, target_x_rotation: ve ? -sobe * .5 : 0};
+  const nome = mob.estados[estado], fica = mob.repouso[nome] || mob.base[0], q = {life_time: tempo, modified_distance_moved: andado, modified_move_speed: anda, target_y_rotation: ve ? -volta : 0, target_x_rotation: ve ? -sobe * .5 : 0};
   const k = mob.poses ? Math.min(1, troca.t / .4) : 1, macio = k * k * (3 - 2 * k), camadas = [[fica, tempo, macio]], passo = mob.passeio[nome] || (mob.repouso[nome] ? null : mob.base[1]);     // travado num estado, ele não anda
   if (macio < 1) camadas.push([troca.de, tempo, 1 - macio]);                // de uma pose para a outra, devagar
   if (passo) camadas.push([passo, tempo, anda]);

@@ -191,10 +191,11 @@ def tira(mob, acao, n=6, tam=(400, 420), giro=35, inclina=12):
     escala, centro = enquadra(mob, tam, 1.05)
     estado = mob.no_estado.get(acao) or next((e for d in (mob.repouso, mob.passeio) for e, x in d.items() if x == acao), None)
     fica, some = mob.parado_em(estado), mob.esconde.get(estado or mob.estados[0], ())
+    anda = acao in (mob.base[1], *mob.passeio.values())
     img = Image.new("RGB", (3 * tam[0], -(-n // 3) * tam[1]), FUNDO)
     for i in range(n):
         t = dura * i / (n - 1 if "loop" not in a else n)
-        mexe = pose(mob, {acao: t} if acao == fica else {fica: t, acao: t}, anda=9 * i / n if acao in (mob.base[1], *mob.passeio.values()) else 0, modified_move_speed=1)
+        mexe = pose(mob, {acao: t} if acao == fica else {fica: t, acao: t}, anda=9 * i / n * anda, modified_move_speed=int(anda))
         q = desenhar(partes(mob, mexe, estado, esconde=some), giro, inclina, escala, tam, centro, cabe=1.15)
         ImageDraw.Draw(q).text((10, 8), f"{acao} {t:.2f}s", fill=(40, 50, 66), font=_letra(16))
         img.paste(q, (i % 3 * tam[0], i // 3 * tam[1]))

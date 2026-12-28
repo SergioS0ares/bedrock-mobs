@@ -234,7 +234,12 @@ NOMES_DAS_ACOES = {
     "cortar": ("Cortar os fios de uma armadura", "Cut one armour's strings"), "cair": ("Cortar os últimos fios", "Cut the last strings"), "erguer": ("Erguer as armaduras de novo", "Raise the armours again"),
     "levantar": ("Ficar de pé", "Rise on two legs"), "investida": ("Investida de quatro", "Charge on all fours"), "bramido": ("Bramido", "Bellow"), "garrada": ("Garrada", "Claw sweep"),
     "sugar": ("Sugar o XP", "Suck the XP"), "fechar": ("Fechar a pálpebra", "Shut the eyelid"),
-    "nascer": ("Sair do chão", "Claw out of the ground"), "morder": ("Morder", "Bite"), "grito": ("Grito das almas", "Soul shriek")}
+    "nascer": ("Sair do chão", "Claw out of the ground"), "morder": ("Morder", "Bite"), "grito": ("Grito das almas", "Soul shriek"),
+    "apitar": ("Apitar", "Blow the whistle"), "alimentar": ("Pôr carvão na fornalha", "Stoke the firebox"), "arrancar_trem": ("Dar a partida", "Pull away"), "frear": ("Frear", "Brake"),
+    "embarcar": ("Abrir a porta para embarcar", "Open the door to board"), "acender": ("Acender os lampiões", "Light the lanterns"), "sacolejar": ("Sacolejar no trilho", "Rattle on the track"), "engatar": ("Engatar", "Couple up"),
+    "dar_partida": ("Ligar", "Start it"), "britar": ("Quebrar em 3x3", "Break in 3x3"), "superaquecer": ("Superaquecer", "Overheat"), "desligar": ("Desligar", "Switch off"),
+    "ligar_motor": ("Ligar o motor", "Switch the motor on"), "pulso": ("Soltar um pulso de redstone", "Send a redstone pulse"), "engasgar": ("Engasgar", "Sputter"), "desligar_motor": ("Desligar o motor", "Switch the motor off"),
+    "transformar": ("Transformar em devastador", "Turn into a ravager"), "rugir": ("Rugido da fera", "Beast roar"), "cajadada": ("Cajadada", "Staff strike"), "beber_pocao": ("Beber a poção", "Drink the brew")}
 # o nome de cada pintura, para o visualizador
 NOMES_DOS_ESTADOS = {"apagado": "Apagado", "alerta": "Em alerta", "dia": "De dia, na estaca", "com_minerio": "Com o minério", "visao": "Poção de visão", "salto": "Poção de salto", "furia": "Em fúria", "montado": "Montado", "vazio": "Sem os itens",
                      "ouro": "Nota do ouro", "diamante": "Nota do diamante", "esmeralda": "Nota da esmeralda", "frio": "Com a casca fria", "encharcado": "Encharcado", "acelerado": "Tempo acelerado", "oxidado": "Oxidado", "aberto": "Portal aberto",
@@ -244,6 +249,10 @@ NOMES_DOS_ESTADOS = {"apagado": "Apagado", "alerta": "Em alerta", "dia": "De dia
                      "um": "Só uma armadura", "nenhum": "Sem armaduras, caído",
                      "de_quatro": "De quatro, como um alce",
                      "cheio": "Cheio de XP",
+                     "aceso": "Lampiões acesos",
+                     "ligada": "Ligada",
+                     "ligado": "Ligado, pulsando",
+                     "ritual": "No ritual",
                      "mordomo": "Pose: mordomo", "heroi": "Pose: herói", "campeao": "Pose: campeão", "reverencia": "Pose: reverência", "apontar": "Pose: apontar", "pensador": "Pose: pensador", "bailarina": "Pose: bailarina", "continencia": "Pose: continência"}
 
 
