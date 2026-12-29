@@ -1,104 +1,509 @@
 # Mobs 3D para Minecraft Bedrock
 
-Quarenta e três mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
+Quarenta e quatro mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
 
-Para girar os modelos no navegador, abra `visualizador/index.html`.
+As imagens são desenhadas pelo projeto, não são prints do jogo, e os modelos ainda não foram testados dentro do Minecraft.
+
+## Girar os modelos no navegador
+
+Baixe o repositório (**Code > Download ZIP**), extraia e abra o `index.html`. Dá para girar cada mob, tocar as ações e comparar com o tamanho de um jogador. Não precisa instalar nada.
 
 ## Os mobs
 
-| Mob | O que ele deve fazer | Ações animadas (item que mostra no addon de teste) |
-|---|---|---|
-| **Golem de Sucata** | Conserta golens feridos, planta flores e cavuca a terra atrás de sucata. | cavucar (pá de ferro), plantar (papoula), consertar (barra de ferro) |
-| **Golem de Fornalha** | Montaria voadora a carvão. Bola de neve apaga, e ele cai; carvão acende de novo. | abastecer (carvão), apagar (bola de neve), bufar (graveto) |
-| **Phantom Boss** | Chefe voador de 13 blocos de asa a asa. O ponto fraco é o coração, dentro das costelas. | mergulho (pena), rugido (osso), rajada (graveto), agarrar (laço), morte (rosa do wither) |
-| **Caranguejo-Baú** | Segue você carregando itens. Com medo, recolhe as patas e parece um baú qualquer. | abrir (barra de ouro), esconder (baú), beliscar (graveto) |
-| **Golem de Sino** | Vigia da vila: toca o sino quando vem monstro e deixa os outros golens mais fortes. | tocar (sino), alerta (osso), saudar (papoula) |
-| **Verme das Areias** | Chefe do deserto: sente seus passos e sai embaixo de você. Quem anda agachado não é sentido. | emergir (areia), bote (graveto), cuspir (arenito), enterrar (pá de ferro) |
-| **Mariposa-Lanterna** | Voa em volta de você à noite e ilumina o caminho. A luz fica vermelha quando um monstro chega perto. | iluminar (pó de pedra luminosa), avisar (osso), voar em volta (pena) |
-| **Tatu-Bigorna** | Domesticado com minério, conserta sua armadura e suas ferramentas. Com medo, vira uma bola de ferro. | virar bola (escudo), martelar (barra de ferro), farejar (ferro bruto) |
-| **Espantalho Vigia** | De dia afasta quem pisa na plantação. De noite sai da estaca e corre atrás dos zumbis. | ceifar (enxada de ferro), espantar (pena), fincar (trigo), acordar (tocha) |
-| **Toupeira Mineira** | Você mostra um minério e ela cava até achar um igual. Volta com ele na boca. | cavar (picareta de ferro), farejar (ouro bruto), trazer o minério (ferro bruto) |
-| **Sapo-Boticário** | Engole ingredientes e cospe uma poção. A cor do frasco nas costas mostra qual está fazendo. | engolir (fungo do Nether), misturar (pó de pedra luminosa), cuspir (frasco de vidro) |
-| **Cavaleiro Vazio** | Uma armadura sem ninguém dentro. Perde as peças quando apanha, e quem pega uma pode vestir. | golpe (espada de ferro), guarda (escudo), desmontar (osso) |
-| **Sentinela Real** | Guarda o lugar que você marcar. Fica imóvel como armadura de enfeite, até um inimigo chegar perto. | golpe (espada de ferro), guarda (escudo), desmontar (osso) |
-| **Rei Bigorna** | O chefe dos golens de sucata. Junta o ferro do chão e cresce durante a luta. O ímã puxa quem usa armadura de ferro. | martelada (bigorna), ligar o ímã (magnetita), crescer (bloco de ferro), morte (rosa do wither) |
-| **Golenzinho Corrompido** | Vaga no escuro da cidade antiga. Quando escuta alguém, o emissor de sculk da cabeça grita e chama o Guarda (Warden). | gritar (fragmento de eco), escutar (sensor de vibrações), dar um tapa (pedregulho) |
-| **Trio Parafuso** | Porca, Parafuso e Arruela, os ajudantes do Rei Bigorna. Sozinhos fogem de você; juntos, se encaixam e viram um golem grande. | montar (pepita de ferro), rodopio (machado de ferro), separar (pepita de ouro), rolar (bola de slime) |
-| **Golem de Lápide** | Pequeno e fixo no lugar: nasce onde você morreu, com seus itens enterrados na frente. Desenterra para o dono, e dá pazada em quem mexer. | emergir (osso), devolver (baú), proteger (escudo), descansar (areia das almas) |
-| **Golem de Mausoléu** | Um cofre que anda: tranca seus itens na cela do peito, vai atrás de você e só abre para o dono. | emergir (osso), devolver (baú), proteger (escudo), descansar (areia das almas) |
-| **Golem de Ametista** | Canta uma nota diferente para cada minério escondido por perto, e os cristais ficam da cor dele. Os das costas dá para colher. | nota do ouro (barra de ouro), do diamante (diamante), da esmeralda (esmeralda), afinar (fragmento de ametista) |
-| **Golem de Magma** | Anda por cima da lava e deixa um caminho de pedra atrás. Na água vira obsidiana e trava, até alguém quebrar a casca. | trilha (pedregulho), erupção (creme de magma), esfriar (balde de água), esquentar (balde de lava) |
-| **Golem de Esponja** | Bebe a água da caverna alagada, fica enorme e pesado, e depois se torce e espreme tudo onde você mandar. | beber (balde de água), esguichar (fragmento de prismarinho), espremer (balde) |
-| **Golem Relojoeiro** | Perto dele a plantação e a fornalha andam mais rápido. Com o tempo o cobre verdeja e ele trava, até alguém passar cera. | acelerar (relógio), dar corda (barra de cobre), oxidar (balde de água), encerar (favo de mel) |
-| **Golem de Magnetita** | Estátua pomposa que mantém a chunk carregada, segura o item que você der e troca de pose. | entregar ou pegar o item (qualquer item), carregar a chunk (bússola), trocar de pose (agachado) |
-| **Golem de Obsidiana** | Chefe que carrega um portal do Nether nas costas. Joga blocos, faz espinhos saírem do chão, e quando ajoelha saem monstros do portal. | arremessar (obsidiana), esmagar (obsidiana chorona), abrir o portal (isqueiro), morte (rosa do wither) |
-| **Baleia das Nuvens** | Voa devagar com um jardim nas costas, e leva dois no banco. Canta, solta arco-íris, chove na plantação e desce para você subir. | cantar (chifre de cabra), chover na plantação (balde de água), soltar um arco-íris (frasco de vidro), descer para você subir (sela) |
-| **Piglin Parrudo** | O valentão dos piglins. Bate nos próprios companheiros e finca o marco no chão que diz que é dele. | cascudo (barra de ouro), barrigada (couro), fincar o marco do território (fungo carmesim), tacada com o tronco (machado de ouro) |
-| **Coágulo** | Uma bola de carne que flutua na altura da cabeça, pingando sangue. Não chega perto: cospe um coágulo escuro de longe. | pulsar (bife cru), pingar (pó de redstone), cuspir de longe (carne podre), morte (rosa do wither) |
-| **Vulto da Sombra** | Um vulto transparente que fica parado na sombra, encarando você. Quando ele sorri e aponta, a lua de sangue vai começar. | encarar (olho de Ender), espiar de lado (luneta), apontar para você (flecha), sorrir (abóbora entalhada), sumir na sombra (bolsa de tinta) |
-| **Rainha Esmeril** | A rainha do Rei Bigorna. A saia é uma pedra de amolar que não para de girar. Na luta, ela arranca os encantamentos da sua arma e usa contra você. | amolar as lâminas (rebolo), arrancar o encantamento (livro encantado), lançar o feitiço roubado (lápis-lazúli), rodopio (tesoura), morte (rosa do wither) |
-| **Marionetista** | Chefe que flutua no alto e move duas armaduras vazias por fios. Corte os fios para derrubar cada uma, e depois ele. | golpe (espada de ferro), cortar os fios de uma armadura (tesoura), cortar os últimos fios (sílex), erguer as armaduras de novo (linha), morte (rosa do wither) |
-| **Wendigo** | O chefe da Lua de Sangue: alguma coisa magra e enorme vestida de alce. Anda em pé, e de quatro passa por um alce doente até chegar perto. | ficar de pé (osso), investida de quatro (couro), bramido (chifre de cabra), garrada (sílex), morte (rosa do wither) |
-| **Olho Guloso** | Uma bola de couro em chamas com um olho só, que voa atrás de você. A pupila é uma boca: ele chupa o seu XP, e o papo das costas estufa e acende de verde quando enche. | sugar o XP (frasco de experiência), engolir (pó de pedra luminosa), fechar a pálpebra (couro), morte (rosa do wither) |
-| **Zumbi Primordial** | O primeiro zumbi, um antigo da cidade antiga tomado pelo sculk. Sai do chão, escuta, morde, e abre as costelas para soltar o grito das almas. | sair do chão (sculk), morder (carne podre), escutar (sensor de vibrações), grito das almas (fragmento de eco), morte (rosa do wither) |
-| **Locomotiva** | Maria-fumaça de bitola estreita que puxa o Vagão de Passageiros. Leva o maquinista na cabine, apita, e bufa fumaça quando anda. | apitar (chifre de cabra), pôr carvão na fornalha (carvão), dar a partida (trilho), frear (alavanca) |
-| **Vagão de Passageiros** | Carro aberto do trenzinho, com dois bancos de madeira para dois passageiros e um lampião em cada ponta. Engata atrás da Locomotiva. | abrir a porta para embarcar (porta de ferro), acender os lampiões (lampião), sacolejar no trilho (trilho), engatar (barra de ferro) |
-| **Britadeira** | Ferramenta feita de um bloco motor, um pistão e barras de ferro: quebra os blocos em 3x3. Aqui ela fica em pé, de vitrine. | ligar (pó de redstone), quebrar em 3x3 (picareta de ferro), superaquecer (pó de chamas), desligar (alavanca) |
-| **Bloco Motor** | O motor da britadeira: um bloco de ferro e latão que não sai do lugar. Ligado na alavanca, gira o volante e solta um pulso de redstone por segundo. | ligar o motor (alavanca), soltar um pulso de redstone (pó de redstone), engasgar (carvão), desligar o motor (barra de ferro) |
-| **Feiticeiro Pillager** | O feiticeiro dos pillagers: veste o couro de um devastador e transforma os colegas em devastadores. Quando bebe a poção, as runas do couro e os olhos dele acendem. | transformar em devastador (totem da imortalidade), rugido da fera (chifre de cabra), cajadada (graveto), beber a poção (frasco de vidro) |
-| **Golem de Baú** | Um baú com pernas que segue você carregando os seus itens. Mande sentar e ele fica quietinho no chão, esperando. | sentar e ficar quietinho (graveto), levantar para seguir você (laço), abrir a tampa (baú), guardar um item (funil) |
-| **Leão da Montanha** | Puma que caça sozinho: se abaixa, espreita a presa e dá o bote com as garras de fora. | espreitar a presa (coelho cru), dar o bote (couro), rosnar (osso), patada (sílex) |
-| **Besouro Assassino** | Caça nos túneis fundos fingindo que é uma pedra. Quando o mineiro chega perto, a pedra abre as mandíbulas. | tesourada das mandíbulas (tesoura), abrir as asas e zumbir (membrana de fantasma), fingir de pedra (ardosiabissal), cavar a rocha (pá de ferro) |
-| **Comprador Viajante** | Um mercador que não vende: ele compra. Avalia o que você traz, pesa na balança e paga em esmeraldas. | avaliar a mercadoria (luneta), pesar na balança (ferro bruto), pagar em esmeraldas (esmeralda), recusar a oferta (carne podre) |
-| **Caranguejo-Eremita** | Mora na casa que achar: uma concha de náutilo ou um capacete velho. Dê um balde, e ele entrega o que tem nas costas e se enterra na areia. | trocar a concha pelo capacete (capacete de ferro), dar o balde: ele entrega a concha e se enterra (balde), dar o balde: ele entrega o capacete e se enterra (balde de água), sair da areia (concha de náutilo), entrar na concha (graveto) |
+Clique em um para ir até ele.
 
-![Golem de Sucata](docs/imagens/golem_de_sucata.png)
-![Golem de Fornalha](docs/imagens/golem_de_fornalha.png)
-![Phantom Boss](docs/imagens/phantom_boss.png)
-![Caranguejo-Baú](docs/imagens/caranguejo_bau.png)
-![Golem de Sino](docs/imagens/golem_de_sino.png)
-![Verme das Areias](docs/imagens/verme_das_areias.png)
-![Mariposa-Lanterna](docs/imagens/mariposa_lanterna.png)
-![Tatu-Bigorna](docs/imagens/tatu_bigorna.png)
-![Espantalho Vigia](docs/imagens/espantalho_vigia.png)
-![Toupeira Mineira](docs/imagens/toupeira_mineira.png)
-![Sapo-Boticário](docs/imagens/sapo_boticario.png)
-![Cavaleiro Vazio](docs/imagens/cavaleiro_vazio.png)
-![Sentinela Real](docs/imagens/sentinela_real.png)
-![Rei Bigorna](docs/imagens/rei_bigorna.png)
-![Golenzinho Corrompido](docs/imagens/golenzinho_corrompido.png)
-![Trio Parafuso](docs/imagens/trio_parafuso.png)
-![Golem de Lápide](docs/imagens/golem_de_lapide.png)
-![Golem de Mausoléu](docs/imagens/golem_de_mausoleu.png)
-![Golem de Ametista](docs/imagens/golem_de_ametista.png)
-![Golem de Magma](docs/imagens/golem_de_magma.png)
-![Golem de Esponja](docs/imagens/golem_de_esponja.png)
-![Golem Relojoeiro](docs/imagens/golem_relojoeiro.png)
-![Golem de Magnetita](docs/imagens/golem_de_magnetita.png)
-![Golem de Obsidiana](docs/imagens/golem_de_obsidiana.png)
-![Baleia das Nuvens](docs/imagens/baleia_das_nuvens.png)
-![Piglin Parrudo](docs/imagens/piglin_parrudo.png)
-![Coágulo](docs/imagens/coagulo.png)
-![Vulto da Sombra](docs/imagens/vulto_da_sombra.png)
-![Rainha Esmeril](docs/imagens/rainha_esmeril.png)
-![Marionetista](docs/imagens/marionetista.png)
-![Wendigo](docs/imagens/wendigo.png)
-![Olho Guloso](docs/imagens/olho_guloso.png)
-![Zumbi Primordial](docs/imagens/zumbi_primordial.png)
-![Locomotiva](docs/imagens/locomotiva.png)
-![Vagão de Passageiros](docs/imagens/vagao_de_passageiros.png)
-![Britadeira](docs/imagens/britadeira.png)
-![Bloco Motor](docs/imagens/bloco_motor.png)
-![Feiticeiro Pillager](docs/imagens/feiticeiro_pillager.png)
-![Golem de Baú](docs/imagens/golem_de_bau.png)
-![Leão da Montanha](docs/imagens/leao_da_montanha.png)
-![Besouro Assassino](docs/imagens/besouro_assassino.png)
-![Comprador Viajante](docs/imagens/mercador_comprador.png)
-![Caranguejo-Eremita](docs/imagens/caranguejo_eremita.png)
+**Golens**
+
+<table>
+<tr><td align="center" width="150"><a href="#golem_de_sucata"><img src="docs/imagens/mini/golem_de_sucata.png" width="130" alt=""><br>Golem de Sucata</a></td><td align="center" width="150"><a href="#golem_de_fornalha"><img src="docs/imagens/mini/golem_de_fornalha.png" width="130" alt=""><br>Golem de Fornalha</a></td><td align="center" width="150"><a href="#golem_de_sino"><img src="docs/imagens/mini/golem_de_sino.png" width="130" alt=""><br>Golem de Sino</a></td><td align="center" width="150"><a href="#golenzinho_corrompido"><img src="docs/imagens/mini/golenzinho_corrompido.png" width="130" alt=""><br>Golenzinho Corrompido</a></td><td align="center" width="150"><a href="#trio_parafuso"><img src="docs/imagens/mini/trio_parafuso.png" width="130" alt=""><br>Trio Parafuso</a></td><td align="center" width="150"><a href="#golem_de_lapide"><img src="docs/imagens/mini/golem_de_lapide.png" width="130" alt=""><br>Golem de Lápide</a></td></tr>
+<tr><td align="center" width="150"><a href="#golem_de_mausoleu"><img src="docs/imagens/mini/golem_de_mausoleu.png" width="130" alt=""><br>Golem de Mausoléu</a></td><td align="center" width="150"><a href="#golem_de_ametista"><img src="docs/imagens/mini/golem_de_ametista.png" width="130" alt=""><br>Golem de Ametista</a></td><td align="center" width="150"><a href="#golem_de_magma"><img src="docs/imagens/mini/golem_de_magma.png" width="130" alt=""><br>Golem de Magma</a></td><td align="center" width="150"><a href="#golem_de_esponja"><img src="docs/imagens/mini/golem_de_esponja.png" width="130" alt=""><br>Golem de Esponja</a></td><td align="center" width="150"><a href="#golem_relojoeiro"><img src="docs/imagens/mini/golem_relojoeiro.png" width="130" alt=""><br>Golem Relojoeiro</a></td><td align="center" width="150"><a href="#golem_de_magnetita"><img src="docs/imagens/mini/golem_de_magnetita.png" width="130" alt=""><br>Golem de Magnetita</a></td></tr>
+<tr><td align="center" width="150"><a href="#golem_de_bau"><img src="docs/imagens/mini/golem_de_bau.png" width="130" alt=""><br>Golem de Baú</a></td></tr>
+</table>
+
+**Chefes**
+
+<table>
+<tr><td align="center" width="150"><a href="#phantom_boss"><img src="docs/imagens/mini/phantom_boss.png" width="130" alt=""><br>Phantom Boss</a></td><td align="center" width="150"><a href="#verme_das_areias"><img src="docs/imagens/mini/verme_das_areias.png" width="130" alt=""><br>Verme das Areias</a></td><td align="center" width="150"><a href="#rei_bigorna"><img src="docs/imagens/mini/rei_bigorna.png" width="130" alt=""><br>Rei Bigorna</a></td><td align="center" width="150"><a href="#rainha_esmeril"><img src="docs/imagens/mini/rainha_esmeril.png" width="130" alt=""><br>Rainha Esmeril</a></td><td align="center" width="150"><a href="#golem_de_obsidiana"><img src="docs/imagens/mini/golem_de_obsidiana.png" width="130" alt=""><br>Golem de Obsidiana</a></td><td align="center" width="150"><a href="#marionetista"><img src="docs/imagens/mini/marionetista.png" width="130" alt=""><br>Marionetista</a></td></tr>
+<tr><td align="center" width="150"><a href="#wendigo"><img src="docs/imagens/mini/wendigo.png" width="130" alt=""><br>Wendigo</a></td><td align="center" width="150"><a href="#urgrath"><img src="docs/imagens/mini/urgrath.png" width="130" alt=""><br>Urgrath</a></td></tr>
+</table>
+
+**Monstros**
+
+<table>
+<tr><td align="center" width="150"><a href="#cavaleiro_vazio"><img src="docs/imagens/mini/cavaleiro_vazio.png" width="130" alt=""><br>Cavaleiro Vazio</a></td><td align="center" width="150"><a href="#piglin_parrudo"><img src="docs/imagens/mini/piglin_parrudo.png" width="130" alt=""><br>Piglin Parrudo</a></td><td align="center" width="150"><a href="#coagulo"><img src="docs/imagens/mini/coagulo.png" width="130" alt=""><br>Coágulo</a></td><td align="center" width="150"><a href="#vulto_da_sombra"><img src="docs/imagens/mini/vulto_da_sombra.png" width="130" alt=""><br>Vulto da Sombra</a></td><td align="center" width="150"><a href="#olho_guloso"><img src="docs/imagens/mini/olho_guloso.png" width="130" alt=""><br>Olho Guloso</a></td><td align="center" width="150"><a href="#zumbi_primordial"><img src="docs/imagens/mini/zumbi_primordial.png" width="130" alt=""><br>Zumbi Primordial</a></td></tr>
+<tr><td align="center" width="150"><a href="#feiticeiro_pillager"><img src="docs/imagens/mini/feiticeiro_pillager.png" width="130" alt=""><br>Feiticeiro Pillager</a></td><td align="center" width="150"><a href="#besouro_assassino"><img src="docs/imagens/mini/besouro_assassino.png" width="130" alt=""><br>Besouro Assassino</a></td></tr>
+</table>
+
+**Bichos e companheiros**
+
+<table>
+<tr><td align="center" width="150"><a href="#caranguejo_bau"><img src="docs/imagens/mini/caranguejo_bau.png" width="130" alt=""><br>Caranguejo-Baú</a></td><td align="center" width="150"><a href="#mariposa_lanterna"><img src="docs/imagens/mini/mariposa_lanterna.png" width="130" alt=""><br>Mariposa-Lanterna</a></td><td align="center" width="150"><a href="#tatu_bigorna"><img src="docs/imagens/mini/tatu_bigorna.png" width="130" alt=""><br>Tatu-Bigorna</a></td><td align="center" width="150"><a href="#espantalho_vigia"><img src="docs/imagens/mini/espantalho_vigia.png" width="130" alt=""><br>Espantalho Vigia</a></td><td align="center" width="150"><a href="#toupeira_mineira"><img src="docs/imagens/mini/toupeira_mineira.png" width="130" alt=""><br>Toupeira Mineira</a></td><td align="center" width="150"><a href="#sapo_boticario"><img src="docs/imagens/mini/sapo_boticario.png" width="130" alt=""><br>Sapo-Boticário</a></td></tr>
+<tr><td align="center" width="150"><a href="#sentinela_real"><img src="docs/imagens/mini/sentinela_real.png" width="130" alt=""><br>Sentinela Real</a></td><td align="center" width="150"><a href="#baleia_das_nuvens"><img src="docs/imagens/mini/baleia_das_nuvens.png" width="130" alt=""><br>Baleia das Nuvens</a></td><td align="center" width="150"><a href="#leao_da_montanha"><img src="docs/imagens/mini/leao_da_montanha.png" width="130" alt=""><br>Leão da Montanha</a></td><td align="center" width="150"><a href="#mercador_comprador"><img src="docs/imagens/mini/mercador_comprador.png" width="130" alt=""><br>Comprador Viajante</a></td><td align="center" width="150"><a href="#caranguejo_eremita"><img src="docs/imagens/mini/caranguejo_eremita.png" width="130" alt=""><br>Caranguejo-Eremita</a></td></tr>
+</table>
+
+**Trem e máquinas**
+
+<table>
+<tr><td align="center" width="150"><a href="#locomotiva"><img src="docs/imagens/mini/locomotiva.png" width="130" alt=""><br>Locomotiva</a></td><td align="center" width="150"><a href="#vagao_de_passageiros"><img src="docs/imagens/mini/vagao_de_passageiros.png" width="130" alt=""><br>Vagão de Passageiros</a></td><td align="center" width="150"><a href="#britadeira"><img src="docs/imagens/mini/britadeira.png" width="130" alt=""><br>Britadeira</a></td><td align="center" width="150"><a href="#bloco_motor"><img src="docs/imagens/mini/bloco_motor.png" width="130" alt=""><br>Bloco Motor</a></td></tr>
+</table>
+
+## Golens
+
+<a id="golem_de_sucata"></a>
+
+### Golem de Sucata
+
+Conserta golens feridos, planta flores e cavuca a terra atrás de sucata.
+
+**Ações no addon de teste:** cavucar (pá de ferro), plantar (papoula), consertar (barra de ferro).
+
+![Golem de Sucata visto de vários lados e em cada ação](docs/imagens/golem_de_sucata.png)
+
+<a id="golem_de_fornalha"></a>
+
+### Golem de Fornalha
+
+Montaria voadora a carvão. Bola de neve apaga, e ele cai; carvão acende de novo.
+
+**Ações no addon de teste:** abastecer (carvão), apagar (bola de neve), bufar (graveto).
+
+![Golem de Fornalha visto de vários lados e em cada ação](docs/imagens/golem_de_fornalha.png)
+
+<a id="golem_de_sino"></a>
+
+### Golem de Sino
+
+Vigia da vila: toca o sino quando vem monstro e deixa os outros golens mais fortes.
+
+**Ações no addon de teste:** tocar (sino), alerta (osso), saudar (papoula).
+
+![Golem de Sino visto de vários lados e em cada ação](docs/imagens/golem_de_sino.png)
+
+<a id="golenzinho_corrompido"></a>
+
+### Golenzinho Corrompido
+
+Vaga no escuro da cidade antiga. Quando escuta alguém, o emissor de sculk da cabeça grita e chama o Guarda (Warden).
+
+**Ações no addon de teste:** gritar (fragmento de eco), escutar (sensor de vibrações), dar um tapa (pedregulho).
+
+![Golenzinho Corrompido visto de vários lados e em cada ação](docs/imagens/golenzinho_corrompido.png)
+
+<a id="trio_parafuso"></a>
+
+### Trio Parafuso
+
+Porca, Parafuso e Arruela, os ajudantes do Rei Bigorna. Sozinhos fogem de você; juntos, se encaixam e viram um golem grande.
+
+**Ações no addon de teste:** montar (pepita de ferro), rodopio (machado de ferro), separar (pepita de ouro), rolar (bola de slime).
+
+![Trio Parafuso visto de vários lados e em cada ação](docs/imagens/trio_parafuso.png)
+
+<a id="golem_de_lapide"></a>
+
+### Golem de Lápide
+
+Pequeno e fixo no lugar: nasce onde você morreu, com seus itens enterrados na frente. Desenterra para o dono, e dá pazada em quem mexer.
+
+**Ações no addon de teste:** emergir (osso), devolver (baú), proteger (escudo), descansar (areia das almas).
+
+![Golem de Lápide visto de vários lados e em cada ação](docs/imagens/golem_de_lapide.png)
+
+<a id="golem_de_mausoleu"></a>
+
+### Golem de Mausoléu
+
+Um cofre que anda: tranca seus itens na cela do peito, vai atrás de você e só abre para o dono.
+
+**Ações no addon de teste:** emergir (osso), devolver (baú), proteger (escudo), descansar (areia das almas).
+
+![Golem de Mausoléu visto de vários lados e em cada ação](docs/imagens/golem_de_mausoleu.png)
+
+<a id="golem_de_ametista"></a>
+
+### Golem de Ametista
+
+Canta uma nota diferente para cada minério escondido por perto, e os cristais ficam da cor dele. Os das costas dá para colher.
+
+**Ações no addon de teste:** nota do ouro (barra de ouro), do diamante (diamante), da esmeralda (esmeralda), afinar (fragmento de ametista).
+
+![Golem de Ametista visto de vários lados e em cada ação](docs/imagens/golem_de_ametista.png)
+
+<a id="golem_de_magma"></a>
+
+### Golem de Magma
+
+Anda por cima da lava e deixa um caminho de pedra atrás. Na água vira obsidiana e trava, até alguém quebrar a casca.
+
+**Ações no addon de teste:** trilha (pedregulho), erupção (creme de magma), esfriar (balde de água), esquentar (balde de lava).
+
+![Golem de Magma visto de vários lados e em cada ação](docs/imagens/golem_de_magma.png)
+
+<a id="golem_de_esponja"></a>
+
+### Golem de Esponja
+
+Bebe a água da caverna alagada, fica enorme e pesado, e depois se torce e espreme tudo onde você mandar.
+
+**Ações no addon de teste:** beber (balde de água), esguichar (fragmento de prismarinho), espremer (balde).
+
+![Golem de Esponja visto de vários lados e em cada ação](docs/imagens/golem_de_esponja.png)
+
+<a id="golem_relojoeiro"></a>
+
+### Golem Relojoeiro
+
+Perto dele a plantação e a fornalha andam mais rápido. Com o tempo o cobre verdeja e ele trava, até alguém passar cera.
+
+**Ações no addon de teste:** acelerar (relógio), dar corda (barra de cobre), oxidar (balde de água), encerar (favo de mel).
+
+![Golem Relojoeiro visto de vários lados e em cada ação](docs/imagens/golem_relojoeiro.png)
+
+<a id="golem_de_magnetita"></a>
+
+### Golem de Magnetita
+
+Estátua pomposa que mantém a chunk carregada, segura o item que você der e troca de pose.
+
+**Ações no addon de teste:** entregar ou pegar o item (qualquer item), carregar a chunk (bússola), trocar de pose (agachado).
+
+![Golem de Magnetita visto de vários lados e em cada ação](docs/imagens/golem_de_magnetita.png)
+
+<a id="golem_de_bau"></a>
+
+### Golem de Baú
+
+Um baú com pernas que segue você carregando os seus itens. Mande sentar e ele fica quietinho no chão, esperando.
+
+**Ações no addon de teste:** sentar e ficar quietinho (graveto), levantar para seguir você (laço), abrir a tampa (baú), guardar um item (funil).
+
+![Golem de Baú visto de vários lados e em cada ação](docs/imagens/golem_de_bau.png)
+
+## Chefes
+
+<a id="phantom_boss"></a>
+
+### Phantom Boss
+
+Chefe voador de 13 blocos de asa a asa. O ponto fraco é o coração, dentro das costelas.
+
+**Ações no addon de teste:** mergulho (pena), rugido (osso), rajada (graveto), agarrar (laço), morte (rosa do wither).
+
+![Phantom Boss visto de vários lados e em cada ação](docs/imagens/phantom_boss.png)
+
+<a id="verme_das_areias"></a>
+
+### Verme das Areias
+
+Chefe do deserto: sente seus passos e sai embaixo de você. Quem anda agachado não é sentido.
+
+**Ações no addon de teste:** emergir (areia), bote (graveto), cuspir (arenito), enterrar (pá de ferro).
+
+![Verme das Areias visto de vários lados e em cada ação](docs/imagens/verme_das_areias.png)
+
+<a id="rei_bigorna"></a>
+
+### Rei Bigorna
+
+O chefe dos golens de sucata. Junta o ferro do chão e cresce durante a luta. O ímã puxa quem usa armadura de ferro.
+
+**Ações no addon de teste:** martelada (bigorna), ligar o ímã (magnetita), crescer (bloco de ferro), morte (rosa do wither).
+
+![Rei Bigorna visto de vários lados e em cada ação](docs/imagens/rei_bigorna.png)
+
+<a id="rainha_esmeril"></a>
+
+### Rainha Esmeril
+
+A rainha do Rei Bigorna. A saia é uma pedra de amolar que não para de girar. Na luta, ela arranca os encantamentos da sua arma e usa contra você.
+
+**Ações no addon de teste:** amolar as lâminas (rebolo), arrancar o encantamento (livro encantado), lançar o feitiço roubado (lápis-lazúli), rodopio (tesoura), morte (rosa do wither).
+
+![Rainha Esmeril visto de vários lados e em cada ação](docs/imagens/rainha_esmeril.png)
+
+<a id="golem_de_obsidiana"></a>
+
+### Golem de Obsidiana
+
+Chefe que carrega um portal do Nether nas costas. Joga blocos, faz espinhos saírem do chão, e quando ajoelha saem monstros do portal.
+
+**Ações no addon de teste:** arremessar (obsidiana), esmagar (obsidiana chorona), abrir o portal (isqueiro), morte (rosa do wither).
+
+![Golem de Obsidiana visto de vários lados e em cada ação](docs/imagens/golem_de_obsidiana.png)
+
+<a id="marionetista"></a>
+
+### Marionetista
+
+Chefe que flutua no alto e move duas armaduras vazias por fios. Corte os fios para derrubar cada uma, e depois ele.
+
+**Ações no addon de teste:** golpe (espada de ferro), cortar os fios de uma armadura (tesoura), cortar os últimos fios (sílex), erguer as armaduras de novo (linha), morte (rosa do wither).
+
+![Marionetista visto de vários lados e em cada ação](docs/imagens/marionetista.png)
+
+<a id="wendigo"></a>
+
+### Wendigo
+
+O chefe da Lua de Sangue: alguma coisa magra e enorme vestida de alce. Anda em pé, e de quatro passa por um alce doente até chegar perto.
+
+**Ações no addon de teste:** ficar de pé (osso), investida de quatro (couro), bramido (chifre de cabra), garrada (sílex), morte (rosa do wither).
+
+![Wendigo visto de vários lados e em cada ação](docs/imagens/wendigo.png)
+
+<a id="urgrath"></a>
+
+### Urgrath
+
+Um colosso de basalto e cobre que anda apoiado nos punhos. Não tem olhos na cara: o único fica no meio do peito, e é ali que ele se machuca. Nasceu para outro addon, ficou de fora, e agora mora aqui.
+
+**Ações no addon de teste:** rugido (chifre de cabra).
+
+![Urgrath visto de vários lados e em cada ação](docs/imagens/urgrath.png)
+
+## Monstros
+
+<a id="cavaleiro_vazio"></a>
+
+### Cavaleiro Vazio
+
+Uma armadura sem ninguém dentro. Perde as peças quando apanha, e quem pega uma pode vestir.
+
+**Ações no addon de teste:** golpe (espada de ferro), guarda (escudo), desmontar (osso).
+
+![Cavaleiro Vazio visto de vários lados e em cada ação](docs/imagens/cavaleiro_vazio.png)
+
+<a id="piglin_parrudo"></a>
+
+### Piglin Parrudo
+
+O valentão dos piglins. Bate nos próprios companheiros e finca o marco no chão que diz que é dele.
+
+**Ações no addon de teste:** cascudo (barra de ouro), barrigada (couro), fincar o marco do território (fungo carmesim), tacada com o tronco (machado de ouro).
+
+![Piglin Parrudo visto de vários lados e em cada ação](docs/imagens/piglin_parrudo.png)
+
+<a id="coagulo"></a>
+
+### Coágulo
+
+Uma bola de carne que flutua na altura da cabeça, pingando sangue. Não chega perto: cospe um coágulo escuro de longe.
+
+**Ações no addon de teste:** pulsar (bife cru), pingar (pó de redstone), cuspir de longe (carne podre), morte (rosa do wither).
+
+![Coágulo visto de vários lados e em cada ação](docs/imagens/coagulo.png)
+
+<a id="vulto_da_sombra"></a>
+
+### Vulto da Sombra
+
+Um vulto transparente que fica parado na sombra, encarando você. Quando ele sorri e aponta, a lua de sangue vai começar.
+
+**Ações no addon de teste:** encarar (olho de Ender), espiar de lado (luneta), apontar para você (flecha), sorrir (abóbora entalhada), sumir na sombra (bolsa de tinta).
+
+![Vulto da Sombra visto de vários lados e em cada ação](docs/imagens/vulto_da_sombra.png)
+
+<a id="olho_guloso"></a>
+
+### Olho Guloso
+
+Uma bola de couro em chamas com um olho só, que voa atrás de você. A pupila é uma boca: ele chupa o seu XP, e o papo das costas estufa e acende de verde quando enche.
+
+**Ações no addon de teste:** sugar o XP (frasco de experiência), engolir (pó de pedra luminosa), fechar a pálpebra (couro), morte (rosa do wither).
+
+![Olho Guloso visto de vários lados e em cada ação](docs/imagens/olho_guloso.png)
+
+<a id="zumbi_primordial"></a>
+
+### Zumbi Primordial
+
+O primeiro zumbi, um antigo da cidade antiga tomado pelo sculk. Sai do chão, escuta, morde, e abre as costelas para soltar o grito das almas.
+
+**Ações no addon de teste:** sair do chão (sculk), morder (carne podre), escutar (sensor de vibrações), grito das almas (fragmento de eco), morte (rosa do wither).
+
+![Zumbi Primordial visto de vários lados e em cada ação](docs/imagens/zumbi_primordial.png)
+
+<a id="feiticeiro_pillager"></a>
+
+### Feiticeiro Pillager
+
+O feiticeiro dos pillagers: veste o couro de um devastador e transforma os colegas em devastadores. Quando bebe a poção, as runas do couro e os olhos dele acendem.
+
+**Ações no addon de teste:** transformar em devastador (totem da imortalidade), rugido da fera (chifre de cabra), cajadada (graveto), beber a poção (frasco de vidro).
+
+![Feiticeiro Pillager visto de vários lados e em cada ação](docs/imagens/feiticeiro_pillager.png)
+
+<a id="besouro_assassino"></a>
+
+### Besouro Assassino
+
+Caça nos túneis fundos fingindo que é uma pedra. Quando o mineiro chega perto, a pedra abre as mandíbulas.
+
+**Ações no addon de teste:** tesourada das mandíbulas (tesoura), abrir as asas e zumbir (membrana de fantasma), fingir de pedra (ardosiabissal), cavar a rocha (pá de ferro).
+
+![Besouro Assassino visto de vários lados e em cada ação](docs/imagens/besouro_assassino.png)
+
+## Bichos e companheiros
+
+<a id="caranguejo_bau"></a>
+
+### Caranguejo-Baú
+
+Segue você carregando itens. Com medo, recolhe as patas e parece um baú qualquer.
+
+**Ações no addon de teste:** abrir (barra de ouro), esconder (baú), beliscar (graveto).
+
+![Caranguejo-Baú visto de vários lados e em cada ação](docs/imagens/caranguejo_bau.png)
+
+<a id="mariposa_lanterna"></a>
+
+### Mariposa-Lanterna
+
+Voa em volta de você à noite e ilumina o caminho. A luz fica vermelha quando um monstro chega perto.
+
+**Ações no addon de teste:** iluminar (pó de pedra luminosa), avisar (osso), voar em volta (pena).
+
+![Mariposa-Lanterna visto de vários lados e em cada ação](docs/imagens/mariposa_lanterna.png)
+
+<a id="tatu_bigorna"></a>
+
+### Tatu-Bigorna
+
+Domesticado com minério, conserta sua armadura e suas ferramentas. Com medo, vira uma bola de ferro.
+
+**Ações no addon de teste:** virar bola (escudo), martelar (barra de ferro), farejar (ferro bruto).
+
+![Tatu-Bigorna visto de vários lados e em cada ação](docs/imagens/tatu_bigorna.png)
+
+<a id="espantalho_vigia"></a>
+
+### Espantalho Vigia
+
+De dia afasta quem pisa na plantação. De noite sai da estaca e corre atrás dos zumbis.
+
+**Ações no addon de teste:** ceifar (enxada de ferro), espantar (pena), fincar (trigo), acordar (tocha).
+
+![Espantalho Vigia visto de vários lados e em cada ação](docs/imagens/espantalho_vigia.png)
+
+<a id="toupeira_mineira"></a>
+
+### Toupeira Mineira
+
+Você mostra um minério e ela cava até achar um igual. Volta com ele na boca.
+
+**Ações no addon de teste:** cavar (picareta de ferro), farejar (ouro bruto), trazer o minério (ferro bruto).
+
+![Toupeira Mineira visto de vários lados e em cada ação](docs/imagens/toupeira_mineira.png)
+
+<a id="sapo_boticario"></a>
+
+### Sapo-Boticário
+
+Engole ingredientes e cospe uma poção. A cor do frasco nas costas mostra qual está fazendo.
+
+**Ações no addon de teste:** engolir (fungo do Nether), misturar (pó de pedra luminosa), cuspir (frasco de vidro).
+
+![Sapo-Boticário visto de vários lados e em cada ação](docs/imagens/sapo_boticario.png)
+
+<a id="sentinela_real"></a>
+
+### Sentinela Real
+
+Guarda o lugar que você marcar. Fica imóvel como armadura de enfeite, até um inimigo chegar perto.
+
+**Ações no addon de teste:** golpe (espada de ferro), guarda (escudo), desmontar (osso).
+
+![Sentinela Real visto de vários lados e em cada ação](docs/imagens/sentinela_real.png)
+
+<a id="baleia_das_nuvens"></a>
+
+### Baleia das Nuvens
+
+Voa devagar com um jardim nas costas, e leva dois no banco. Canta, solta arco-íris, chove na plantação e desce para você subir.
+
+**Ações no addon de teste:** cantar (chifre de cabra), chover na plantação (balde de água), soltar um arco-íris (frasco de vidro), descer para você subir (sela).
+
+![Baleia das Nuvens visto de vários lados e em cada ação](docs/imagens/baleia_das_nuvens.png)
+
+<a id="leao_da_montanha"></a>
+
+### Leão da Montanha
+
+Puma que caça sozinho: se abaixa, espreita a presa e dá o bote com as garras de fora.
+
+**Ações no addon de teste:** espreitar a presa (coelho cru), dar o bote (couro), rosnar (osso), patada (sílex).
+
+![Leão da Montanha visto de vários lados e em cada ação](docs/imagens/leao_da_montanha.png)
+
+<a id="mercador_comprador"></a>
+
+### Comprador Viajante
+
+Um mercador que não vende: ele compra. Avalia o que você traz, pesa na balança e paga em esmeraldas.
+
+**Ações no addon de teste:** avaliar a mercadoria (luneta), pesar na balança (ferro bruto), pagar em esmeraldas (esmeralda), recusar a oferta (carne podre).
+
+![Comprador Viajante visto de vários lados e em cada ação](docs/imagens/mercador_comprador.png)
+
+<a id="caranguejo_eremita"></a>
+
+### Caranguejo-Eremita
+
+Mora na casa que achar: uma concha de náutilo ou um capacete velho. Dê um balde, e ele entrega o que tem nas costas e se enterra na areia.
+
+**Ações no addon de teste:** trocar a concha pelo capacete (capacete de ferro), dar o balde: ele entrega a concha e se enterra (balde), dar o balde: ele entrega o capacete e se enterra (balde de água), sair da areia (concha de náutilo), entrar na concha (graveto).
+
+![Caranguejo-Eremita visto de vários lados e em cada ação](docs/imagens/caranguejo_eremita.png)
+
+## Trem e máquinas
+
+<a id="locomotiva"></a>
+
+### Locomotiva
+
+Maria-fumaça de bitola estreita que puxa o Vagão de Passageiros. Leva o maquinista na cabine, apita, e bufa fumaça quando anda.
+
+**Ações no addon de teste:** apitar (chifre de cabra), pôr carvão na fornalha (carvão), dar a partida (trilho), frear (alavanca).
+
+![Locomotiva visto de vários lados e em cada ação](docs/imagens/locomotiva.png)
+
+<a id="vagao_de_passageiros"></a>
+
+### Vagão de Passageiros
+
+Carro aberto do trenzinho, com dois bancos de madeira para dois passageiros e um lampião em cada ponta. Engata atrás da Locomotiva.
+
+**Ações no addon de teste:** abrir a porta para embarcar (porta de ferro), acender os lampiões (lampião), sacolejar no trilho (trilho), engatar (barra de ferro).
+
+![Vagão de Passageiros visto de vários lados e em cada ação](docs/imagens/vagao_de_passageiros.png)
+
+Os dois engatados:
+
+![Locomotiva e Vagão de Passageiros engatados](docs/imagens/trem_montado.png)
+
+<a id="britadeira"></a>
+
+### Britadeira
+
+Ferramenta feita de um bloco motor, um pistão e barras de ferro: quebra os blocos em 3x3. Aqui ela fica em pé, de vitrine.
+
+**Ações no addon de teste:** ligar (pó de redstone), quebrar em 3x3 (picareta de ferro), superaquecer (pó de chamas), desligar (alavanca).
+
+![Britadeira visto de vários lados e em cada ação](docs/imagens/britadeira.png)
+
+<a id="bloco_motor"></a>
+
+### Bloco Motor
+
+O motor da britadeira: um bloco de ferro e latão que não sai do lugar. Ligado na alavanca, gira o volante e solta um pulso de redstone por segundo.
+
+**Ações no addon de teste:** ligar o motor (alavanca), soltar um pulso de redstone (pó de redstone), engasgar (carvão), desligar o motor (barra de ferro).
+
+![Bloco Motor visto de vários lados e em cada ação](docs/imagens/bloco_motor.png)
 
 ## Ver no jogo
 
-1. Dê dois cliques em `Mobs.mcaddon` e ative os dois packs em um mundo criativo.
+1. Rode `python build.py` para criar o `Mobs.mcaddon`, dê dois cliques nele e ative os dois packs em um mundo criativo.
 2. Procure os ovos pelo nome do mob.
 3. Segure o item da ação e toque no mob. Sem item, ele anda, voa e olha para você.
 
@@ -185,6 +590,7 @@ O corpo de cada mob já sai enxuto:
 | Besouro Assassino | 468 | 382 | 290 |
 | Comprador Viajante | 468 | 388 | 301 |
 | Caranguejo-Eremita | 348 | 332 | 270 |
+| Urgrath | 702 | 625 | 343 |
 
 Ao pôr no seu mod:
 
@@ -203,6 +609,7 @@ Cada mob é um arquivo em `mobs/`: os cubos, quem pinta cada um e as animações
 ```
 python ferramentas/previa.py golem_de_sucata            # a folha dele, em docs/imagens
 python ferramentas/previa.py golem_de_sucata:cavucar    # seis instantes da ação, em previa/
+python ferramentas/previa.py mini                       # os retratos do índice do README
 python ferramentas/testes.py                            # os testes
 python ferramentas/maos.py                              # as mãos e o monte da Sentinela Real, depois de mexer no corpo dela
 python build.py                                         # modelos/, visualizador/ e Mobs.mcaddon

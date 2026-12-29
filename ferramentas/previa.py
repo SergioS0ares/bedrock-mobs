@@ -202,20 +202,31 @@ def tira(mob, acao, n=6, tam=(400, 420), giro=35, inclina=12):
     return img
 
 
+def mini(mob, tam=(220, 220)):
+    """O retrato pequeno do índice do README."""
+    todas = partes(mob, pose(mob, {mob.parado_em(None): 0}), esconde=mob.esconde.get(mob.estados[0], ()))
+    escala, centro = enquadra(mob, tam)
+    return desenhar(todas, 35, 20, escala, tam, centro, cabe=1.12)
+
+
 def _faz(pedido):
     """Uma imagem. Fica solta para rodar em outro processo."""
     nome, acao, giro = pedido
     mob = next(m for m in MOBS if m.nome == nome)
-    if acao:
+    if acao == "mini":
+        mini(mob).save(os.path.join(RAIZ, "docs", "imagens", "mini", f"{nome}.png"), optimize=True)
+    elif acao:
         tira(mob, acao, giro=giro).save(os.path.join(RAIZ, "previa", f"{nome}_{acao}.png"))
     else:
         folha(mob).save(os.path.join(RAIZ, "docs", "imagens", f"{nome}.png"))
 
 
 def main(args):
-    """`mob` = a folha dele, `mob:ação` ou `mob:ação:giro` = os instantes da ação. Sem nada, a folha de todos."""
+    """`mob` = a folha dele, `mob:ação` ou `mob:ação:giro` = os instantes da ação, `mini` = os retratos do índice do README. Sem nada, a folha de todos."""
+    if args == ["mini"]:
+        args = [f"{m.nome}:mini" for m in MOBS]
     pedidos = [(*(a.split(":") + ["", ""])[:2], int((a.split(":") + ["", "", "35"])[2] or 35)) for a in args] or [(m.nome, "", 0) for m in MOBS]
-    for pasta in ("previa", os.path.join("docs", "imagens")):
+    for pasta in ("previa", os.path.join("docs", "imagens", "mini")):
         os.makedirs(os.path.join(RAIZ, pasta), exist_ok=True)
     # um processo por imagem, no máximo metade dos núcleos, para não travar o computador
     with ProcessPoolExecutor(max(1, min(len(pedidos), (os.cpu_count() or 2) // 2, 6))) as juntos:
