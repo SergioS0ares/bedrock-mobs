@@ -239,7 +239,12 @@ NOMES_DAS_ACOES = {
     "embarcar": ("Abrir a porta para embarcar", "Open the door to board"), "acender": ("Acender os lampiões", "Light the lanterns"), "sacolejar": ("Sacolejar no trilho", "Rattle on the track"), "engatar": ("Engatar", "Couple up"),
     "dar_partida": ("Ligar", "Start it"), "britar": ("Quebrar em 3x3", "Break in 3x3"), "superaquecer": ("Superaquecer", "Overheat"), "desligar": ("Desligar", "Switch off"),
     "ligar_motor": ("Ligar o motor", "Switch the motor on"), "pulso": ("Soltar um pulso de redstone", "Send a redstone pulse"), "engasgar": ("Engasgar", "Sputter"), "desligar_motor": ("Desligar o motor", "Switch the motor off"),
-    "transformar": ("Transformar em devastador", "Turn into a ravager"), "rugir": ("Rugido da fera", "Beast roar"), "cajadada": ("Cajadada", "Staff strike"), "beber_pocao": ("Beber a poção", "Drink the brew")}
+    "transformar": ("Transformar em devastador", "Turn into a ravager"), "rugir": ("Rugido da fera", "Beast roar"), "cajadada": ("Cajadada", "Staff strike"), "beber_pocao": ("Beber a poção", "Drink the brew"),
+    "sentar": ("Sentar e ficar quietinho", "Sit and stay"), "ficar_de_pe": ("Levantar para seguir você", "Get up and follow"), "mostrar": ("Abrir a tampa", "Open the lid"), "guardar_item": ("Guardar um item", "Stow an item"),
+    "espreitar": ("Espreitar a presa", "Stalk the prey"), "salto": ("Dar o bote", "Pounce"), "rosnar": ("Rosnar", "Snarl"), "patada": ("Patada", "Paw swipe"),
+    "tesourada": ("Tesourada das mandíbulas", "Mandible snap"), "zumbir": ("Abrir as asas e zumbir", "Spread wings and buzz"), "virar_pedra": ("Fingir de pedra", "Play boulder"), "cavucar_chao": ("Cavar a rocha", "Dig the rock"),
+    "avaliar": ("Avaliar a mercadoria", "Appraise the goods"), "pesar": ("Pesar na balança", "Weigh on the scale"), "pagar": ("Pagar em esmeraldas", "Pay in emeralds"), "recusar": ("Recusar a oferta", "Turn the offer down"),
+    "mudar_de_casa": ("Trocar a concha pelo capacete", "Swap the shell for the helmet"), "entregar_concha": ("Dar o balde: ele entrega a concha e se enterra", "Give the bucket: he hands over the shell and digs in"), "entregar_capacete": ("Dar o balde: ele entrega o capacete e se enterra", "Give the bucket: he hands over the helmet and digs in"), "desenterrar": ("Sair da areia", "Come out of the sand"), "recolher": ("Entrar na concha", "Duck into the shell")}
 # o nome de cada pintura, para o visualizador
 NOMES_DOS_ESTADOS = {"apagado": "Apagado", "alerta": "Em alerta", "dia": "De dia, na estaca", "com_minerio": "Com o minério", "visao": "Poção de visão", "salto": "Poção de salto", "furia": "Em fúria", "montado": "Montado", "vazio": "Sem os itens",
                      "ouro": "Nota do ouro", "diamante": "Nota do diamante", "esmeralda": "Nota da esmeralda", "frio": "Com a casca fria", "encharcado": "Encharcado", "acelerado": "Tempo acelerado", "oxidado": "Oxidado", "aberto": "Portal aberto",
@@ -253,6 +258,8 @@ NOMES_DOS_ESTADOS = {"apagado": "Apagado", "alerta": "Em alerta", "dia": "De dia
                      "ligada": "Ligada",
                      "ligado": "Ligado, pulsando",
                      "ritual": "No ritual",
+                     "sentado": "Sentado, quietinho",
+                     "nautilo": "Com a concha de náutilo", "capacete": "De capacete", "enterrado": "Enterrado na areia, de balde",
                      "mordomo": "Pose: mordomo", "heroi": "Pose: herói", "campeao": "Pose: campeão", "reverencia": "Pose: reverência", "apontar": "Pose: apontar", "pensador": "Pose: pensador", "bailarina": "Pose: bailarina", "continencia": "Pose: continência"}
 
 

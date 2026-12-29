@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobs em 3D</title>
-<meta name="claude:search" content="Visualizador 3D de trinta e oito mobs para Minecraft Bedrock, do Golem de Sucata ao Golem de Obsidiana. A pessoa gira o modelo, toca as animações, compara o tamanho com um jogador e vê o corpo simples que o jogo usa de longe. Tem também ideias de novos mobs. Palco colorido com chão de blocos, estilo pixel art.">
+<meta name="claude:search" content="Visualizador 3D de quarenta e três mobs para Minecraft Bedrock, do Golem de Sucata ao Golem de Obsidiana. A pessoa gira o modelo, toca as animações, compara o tamanho com um jogador e vê o corpo simples que o jogo usa de longe. Tem também ideias de novos mobs. Palco colorido com chão de blocos, estilo pixel art.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rubik:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1d1712,#f4ece2);--fraco:light-dark(#6a5c50,#b7a797);--linha:light-dark(#e4dad0,#372d25);--ceu:#e8b04a;--chao:#8f5a34;--tinta:#22150b}
@@ -80,7 +80,12 @@ const CORES = {"golem-de-sucata": ["#7fc3b5", "#7a4a2e", "#0d2a25"], "golem-de-f
   "vagao-de-passageiros": ["#f2d9a0", "#6a5a48", "#12302a"],
   "britadeira": ["#93b9c6", "#6f5f50", "#0f2831"],
   "bloco-motor": ["#9db4c4", "#6a3028", "#101d28"],
-  "feiticeiro-pillager": ["#8794a3", "#5b5140", "#101820"]};
+  "feiticeiro-pillager": ["#8794a3", "#5b5140", "#101820"],
+  "golem-de-bau": ["#a8cfa0", "#6b5a34", "#1a2a12"],
+  "leao-da-montanha": ["#9fc3d1", "#6e6a55", "#14262e"],
+  "besouro-assassino": ["#7f93a8", "#2c303c", "#0d1420"],
+  "mercador-comprador": ["#9fc6cf", "#6f5a34", "#2f1d08"],
+  "caranguejo-eremita": ["#8fd8d2", "#c9a566", "#0b2f33"]};
 const GOLENS = [
   ["Golem de Colmeia", "As abelhas moram dentro dele. Poliniza a horta, dá mel para quem chega com calma, e solta o enxame em quem bate.", "#e0a021"],
   ["Golem de Estante", "O corpo é cheio de livros. Guarda seus encantamentos e troca um livro por outro na hora que você precisar.", "#8a5a2e"],
@@ -90,7 +95,21 @@ const IDEIAS = [
   ["Besouro-Jardineiro", "Tem um canteiro nas costas. Colhe o que está maduro, replanta e joga farinha de osso no que falta crescer.", "#4f9a46"],
   ["Coruja de Livros", "As asas são páginas. Pousa na mesa de encantamento e deixa você ver os três encantamentos antes de gastar o nível.", "#8a5a2e"],
   ["Espelho Vivo", "Copia a armadura e a arma de quem olha para ele. Para ganhar, é preciso tirar o próprio equipamento.", "#7fa6a8"],
-  ["Leviatã de Magma", "Chefe do Nether que nada na lava e levanta ondas. Só dá para acertar quando a carapaça esfria e racha.", "#c23a1c"]];
+  ["Leviatã de Magma", "Chefe do Nether que nada na lava e levanta ondas. Só dá para acertar quando a carapaça esfria e racha.", "#c23a1c"],
+  ["Gaiola de Costelas", "Monstro da Lua de Sangue. Uma caixa de costelas que anda nas próprias pontas e se fecha para prender quem está perto.", "#b9b09a"],
+  ["Urubu Catador", "Aparece no fim da Lua de Sangue, cata os ossos que sobraram e troca o que juntou com você.", "#6b4a52"],
+  ["Piglin Capacho", "O pequeno que carrega o ouro da tribo. Se você derruba a carga, ele larga tudo e foge.", "#d9a23a"],
+  ["Piglin Mandachuva", "Chefe da tribo, carregado numa liteira pelos Capachos. Quando eles fogem, ele cai e luta em pé.", "#a8323a"],
+  ["Cavalo Primordial", "O cavalo que o sculk pegou primeiro. Dá para montar, e ele escuta os monstros de longe.", "#1f8f96"],
+  ["Berço Primordial", "A planta de sculk onde os zumbis nascem. Presa no chão, bate com as raízes em quem chega perto.", "#157a80"],
+  ["Rei Morsa", "Chefe do gelo. Racha o chão com as presas e se joga de barriga para fazer onda.", "#7f9db3"],
+  ["Capitão Polvo", "Mora no navio afundado, com uma coisa do navio em cada tentáculo. Cada objeto derrubado é um ataque a menos.", "#d0552e"],
+  ["Capivara-Balsa", "Atravessa o rio com você e um amigo nas costas, e os outros bichos pegam carona.", "#8a6238"],
+  ["Andorinha-Bússola", "Pousa no ombro e aponta o bico para a sua cama ou para onde você morreu.", "#35558f"],
+  ["Cacto Pugilista", "Parece um cacto qualquer, até um monstro chegar perto. Aí ele levanta a guarda e sai no soco.", "#4f9a46"],
+  ["Carpa de Papel", "Nada no ar quando chove. Quem vai atrás dela chega a um tesouro.", "#e0653a"],
+  ["Curupira e o Queixada", "Protege a mata montado num porco-do-mato. Quem derruba árvore demais se perde, e quem replanta ganha presente.", "#c4471c"],
+  ["Lagarta-Ônibus", "Leva você e mais três, um em cada gomo. Devagar, mas sobe parede de caverna.", "#c9b52a"]];
 
 // ---------- as contas do Molang: ângulos em graus ----------
 const M = {sin: a => Math.sin(a * R), cos: a => Math.cos(a * R), abs: Math.abs, min: Math.min, max: Math.max, mod: (a, b) => a % b, floor: Math.floor, clamp: (x, a, b) => Math.min(Math.max(x, a), b)};

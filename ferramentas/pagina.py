@@ -30,7 +30,11 @@ ITENS = {"iron_shovel": "pá de ferro", "poppy": "papoula", "iron_ingot": "barra
          "rail": "trilho", "lever": "alavanca",
          "iron_door": "porta de ferro", "lantern": "lampião",
          "blaze_powder": "pó de chamas",
-         "totem_of_undying": "totem da imortalidade"}
+         "totem_of_undying": "totem da imortalidade",
+         "hopper": "funil",
+         "rabbit": "coelho cru",
+         "phantom_membrane": "membrana de fantasma", "deepslate": "ardosiabissal",
+         "iron_helmet": "capacete de ferro", "nautilus_shell": "concha de náutilo"}
 
 
 def conta(v):

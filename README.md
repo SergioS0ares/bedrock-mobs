@@ -1,6 +1,6 @@
 # Mobs 3D para Minecraft Bedrock
 
-Trinta e oito mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
+Quarenta e três mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
 
 Para girar os modelos no navegador, abra `visualizador/index.html`.
 
@@ -46,6 +46,11 @@ Para girar os modelos no navegador, abra `visualizador/index.html`.
 | **Britadeira** | Ferramenta feita de um bloco motor, um pistão e barras de ferro: quebra os blocos em 3x3. Aqui ela fica em pé, de vitrine. | ligar (pó de redstone), quebrar em 3x3 (picareta de ferro), superaquecer (pó de chamas), desligar (alavanca) |
 | **Bloco Motor** | O motor da britadeira: um bloco de ferro e latão que não sai do lugar. Ligado na alavanca, gira o volante e solta um pulso de redstone por segundo. | ligar o motor (alavanca), soltar um pulso de redstone (pó de redstone), engasgar (carvão), desligar o motor (barra de ferro) |
 | **Feiticeiro Pillager** | O feiticeiro dos pillagers: veste o couro de um devastador e transforma os colegas em devastadores. Quando bebe a poção, as runas do couro e os olhos dele acendem. | transformar em devastador (totem da imortalidade), rugido da fera (chifre de cabra), cajadada (graveto), beber a poção (frasco de vidro) |
+| **Golem de Baú** | Um baú com pernas que segue você carregando os seus itens. Mande sentar e ele fica quietinho no chão, esperando. | sentar e ficar quietinho (graveto), levantar para seguir você (laço), abrir a tampa (baú), guardar um item (funil) |
+| **Leão da Montanha** | Puma que caça sozinho: se abaixa, espreita a presa e dá o bote com as garras de fora. | espreitar a presa (coelho cru), dar o bote (couro), rosnar (osso), patada (sílex) |
+| **Besouro Assassino** | Caça nos túneis fundos fingindo que é uma pedra. Quando o mineiro chega perto, a pedra abre as mandíbulas. | tesourada das mandíbulas (tesoura), abrir as asas e zumbir (membrana de fantasma), fingir de pedra (ardosiabissal), cavar a rocha (pá de ferro) |
+| **Comprador Viajante** | Um mercador que não vende: ele compra. Avalia o que você traz, pesa na balança e paga em esmeraldas. | avaliar a mercadoria (luneta), pesar na balança (ferro bruto), pagar em esmeraldas (esmeralda), recusar a oferta (carne podre) |
+| **Caranguejo-Eremita** | Mora na casa que achar: uma concha de náutilo ou um capacete velho. Dê um balde, e ele entrega o que tem nas costas e se enterra na areia. | trocar a concha pelo capacete (capacete de ferro), dar o balde: ele entrega a concha e se enterra (balde), dar o balde: ele entrega o capacete e se enterra (balde de água), sair da areia (concha de náutilo), entrar na concha (graveto) |
 
 ![Golem de Sucata](docs/imagens/golem_de_sucata.png)
 ![Golem de Fornalha](docs/imagens/golem_de_fornalha.png)
@@ -85,6 +90,11 @@ Para girar os modelos no navegador, abra `visualizador/index.html`.
 ![Britadeira](docs/imagens/britadeira.png)
 ![Bloco Motor](docs/imagens/bloco_motor.png)
 ![Feiticeiro Pillager](docs/imagens/feiticeiro_pillager.png)
+![Golem de Baú](docs/imagens/golem_de_bau.png)
+![Leão da Montanha](docs/imagens/leao_da_montanha.png)
+![Besouro Assassino](docs/imagens/besouro_assassino.png)
+![Comprador Viajante](docs/imagens/mercador_comprador.png)
+![Caranguejo-Eremita](docs/imagens/caranguejo_eremita.png)
 
 ## Ver no jogo
 
@@ -125,8 +135,8 @@ Os materiais `entity_emissive` fazem os olhos e o fogo brilharem no escuro. As p
 O corpo de cada mob já sai enxuto:
 
 - **Face que ninguém vê não existe.** O que fica enterrado dentro de outra peça é cortado, e um teste desenha o corpo com o corte em magenta para garantir que nada aparece.
-- **Corpo simples de longe.** A mais de 24 blocos (16 no Golenzinho, 40 nos chefes) o jogo troca por um modelo com menos peças e o mesmo contorno.
-- **Material opaco e de um lado só.** O transparente, que é mais caro, ficou só na pele das asas do Phantom Boss e no gelo da fornalha.
+- **Corpo simples de longe.** A mais de 24 blocos (16 no Golenzinho, 40 nos chefes e nos maiores, como a Baleia) o jogo troca por um modelo com menos peças e o mesmo contorno.
+- **Material opaco e de um lado só.** O transparente, que é mais caro, fica só nas peças que têm furo na pintura, como a pele das asas do Phantom Boss, o gelo da fornalha, o Vulto da Sombra, a chama do Olho Guloso e os trapos do Wendigo.
 - **Pinturas pequenas**, de 128x128 a 256x256 (a do Golem de Obsidiana é 128x512, com a mesma área), e uma só quando dois estados são iguais.
 - **De longe, menos movimento:** quem está parado deixa de respirar, e a fumaça some. Quem voa procura caminho de vez em quando, e não o tempo todo.
 
@@ -170,6 +180,11 @@ O corpo de cada mob já sai enxuto:
 | Britadeira | 378 | 307 | 221 |
 | Bloco Motor | 288 | 226 | 158 |
 | Feiticeiro Pillager | 372 | 337 | 301 |
+| Golem de Baú | 216 | 196 | 132 |
+| Leão da Montanha | 312 | 301 | 215 |
+| Besouro Assassino | 468 | 382 | 290 |
+| Comprador Viajante | 468 | 388 | 301 |
+| Caranguejo-Eremita | 348 | 332 | 270 |
 
 Ao pôr no seu mod:
 
@@ -208,3 +223,17 @@ Para um mob novo, copie o arquivo do mais parecido e acrescente em `mobs/__init_
 - **Coruja de Livros:** as asas são páginas. Pousa na mesa de encantamento e deixa você ver os três encantamentos antes de gastar o nível.
 - **Espelho Vivo:** copia a armadura e a arma de quem olha para ele. Para ganhar, é preciso tirar o próprio equipamento.
 - **Leviatã de Magma:** chefe do Nether que nada na lava e levanta ondas. Só dá para acertar quando a carapaça esfria e racha.
+- **Gaiola de Costelas:** monstro da Lua de Sangue. Uma caixa de costelas que anda nas próprias pontas e se fecha para prender quem está perto.
+- **Urubu Catador:** aparece no fim da Lua de Sangue, cata os ossos que sobraram e troca o que juntou com você.
+- **Piglin Capacho:** o pequeno que carrega o ouro da tribo. Se você derruba a carga, ele larga tudo e foge.
+- **Piglin Mandachuva:** chefe da tribo, carregado numa liteira pelos Capachos. Quando eles fogem, ele cai e luta em pé.
+- **Cavalo Primordial:** o cavalo que o sculk pegou primeiro. Dá para montar, e ele escuta os monstros de longe.
+- **Berço Primordial:** a planta de sculk onde os zumbis nascem. Presa no chão, bate com as raízes em quem chega perto.
+- **Rei Morsa:** chefe do gelo. Racha o chão com as presas e se joga de barriga para fazer onda.
+- **Capitão Polvo:** mora no navio afundado, com uma coisa do navio em cada tentáculo. Cada objeto derrubado é um ataque a menos.
+- **Capivara-Balsa:** atravessa o rio com você e um amigo nas costas, e os outros bichos pegam carona.
+- **Andorinha-Bússola:** pousa no ombro e aponta o bico para a sua cama ou para onde você morreu.
+- **Cacto Pugilista:** parece um cacto qualquer, até um monstro chegar perto. Aí ele levanta a guarda e sai no soco.
+- **Carpa de Papel:** nada no ar quando chove. Quem vai atrás dela chega a um tesouro.
+- **Curupira e o Queixada:** protege a mata montado num porco-do-mato. Quem derruba árvore demais se perde, e quem replanta ganha presente.
+- **Lagarta-Ônibus:** leva você e mais três, um em cada gomo. Devagar, mas sobe parede de caverna.

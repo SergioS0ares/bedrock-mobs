@@ -19,7 +19,7 @@ from mobs.pose import espelha, osso  # noqa: E402
 
 todos = pytest.mark.parametrize("mob", MOBS, ids=lambda m: m.nome)
 CHAO = {"golem_de_sucata", "golem_de_sino", "caranguejo_bau", "tatu_bigorna", "toupeira_mineira", "cavaleiro_vazio", "sentinela_real", "rei_bigorna", "golenzinho_corrompido",
-        "trio_parafuso", "golem_de_lapide", "golem_de_mausoleu", "golem_de_ametista", "golem_de_magma", "golem_de_esponja", "golem_relojoeiro", "golem_de_magnetita", "golem_de_obsidiana", "piglin_parrudo", "vulto_da_sombra", "rainha_esmeril", "marionetista", "wendigo", "zumbi_primordial", "locomotiva", "vagao_de_passageiros", "britadeira", "bloco_motor", "feiticeiro_pillager"}  # os que pisam
+        "trio_parafuso", "golem_de_lapide", "golem_de_mausoleu", "golem_de_ametista", "golem_de_magma", "golem_de_esponja", "golem_relojoeiro", "golem_de_magnetita", "golem_de_obsidiana", "piglin_parrudo", "vulto_da_sombra", "rainha_esmeril", "marionetista", "wendigo", "zumbi_primordial", "locomotiva", "vagao_de_passageiros", "britadeira", "bloco_motor", "feiticeiro_pillager", "golem_de_bau", "leao_da_montanha", "besouro_assassino", "mercador_comprador", "caranguejo_eremita"}  # os que pisam
 
 
 def _faces(mob):
@@ -508,3 +508,57 @@ def test_o_repelao_do_feiticeiro_pillager_nao_entorta_as_acoes(vida):
     for t in (2.2, 2.6, 2.9):
         x = onde_estao("transformar", t, "ghost")[:, 0]
         assert abs(x.min() + x.max()) < 2, (t, x.min(), x.max())
+
+
+def test_o_besouro_fingindo_de_pedra_nao_mostra_pata_nem_cabeca():
+    """Enquanto ele espera, só o casco e a picareta aparecem: o resto fica dentro do corpo, e o casco encosta no chão. Na dobra e na desdobra, nada atravessa a pedra."""
+    mob = next(m for m in MOBS if m.nome == "besouro_assassino")
+
+    def caixas_em(t): return {b["name"]: previa.cantos([(b, onde, folha)]) for b, onde, folha in previa.partes(mob, previa.pose(mob, {"parado": t, "virar_pedra": t})) if b.get("cubes")}
+    for t in (.9, 1.5, 2):
+        caixas = caixas_em(t)
+        casco = np.concatenate([p for n, p in caixas.items() if n in ("body", "case_left", "case_right")])
+        assert abs(casco[:, 1].min()) < .8, t
+        for nome, p in caixas.items():
+            if nome not in ("body", "case_left", "case_right", "pickaxe", "rope"):
+                assert (p.max(0) < casco.max(0)).all() and (p.min(0) > casco.min(0)).all(), (nome, t)
+    for t in (.42, .5, 4.15):
+        caixas = caixas_em(t)
+        largo = max(abs(caixas[n][:, 0]).max() for n in ("case_left", "case_right"))
+        for nome, p in caixas.items():
+            if "mandible" in nome:
+                assert np.ptp(p, 0).max() < 1.5, (nome, t, "só cresce com a cabeça do lado de fora")
+            elif nome.startswith(("leg", "shin")):
+                assert abs(p[:, 0]).max() < largo, (nome, t, "as patas dobram para baixo do casco")
+
+
+def test_a_balanca_do_mercador_comprador_fica_no_prumo():
+    """O braço e o tronco giram, e o cabo da balança continua em pé; o travessão tomba na pesagem, e os pratos ficam deitados."""
+    mob = next(m for m in MOBS if m.nome == "mercador_comprador")
+    for acao, (dura, _) in mob.acoes.items():
+        for t in np.linspace(0, dura, 60):
+            lugar = {b["name"]: onde for b, onde, _ in previa.partes(mob, previa.pose(mob, {acao: float(t)}))}
+            for nome in ("scale", "pan_left", "pan_right"):
+                assert lugar[nome].r[1][1] > .985, (acao, round(float(t), 2), nome)      # menos de dez graus
+    tomba = {b["name"]: onde for b, onde, _ in previa.partes(mob, previa.pose(mob, {"pesar": 1.95}))}
+    assert tomba["beam"].r[1][1] < .97, "a mercadoria pesa"
+
+
+def test_as_casas_guardadas_do_eremita_ficam_dentro_do_casco():
+    """A casa que ele não veste e o monte de areia ficam encolhidos no miolo do casco, nos três estados e no meio de cada ação, para onde ele for."""
+    mob = next(m for m in MOBS if m.nome == "caranguejo_eremita")
+    cenas = [(e, {mob.parado_em(e): t, **({} if mob.travado_em(e) else {mob.anda_em(e): t})}, t) for e in mob.estados for t in np.linspace(0, 9, 19)]
+    cenas += [(mob.no_estado.get(a, mob.estados[0]), {mob.parado_em(mob.no_estado.get(a)): t, a: t}, 0) for a, (dura, _) in mob.acoes.items() for t in np.arange(.035, dura, .05)]       # fora da troca, que dura um centésimo
+    guardadas = {e: set() for e in mob.estados}
+    for estado, toca, anda in cenas:
+        mexe = previa.pose(mob, toca, anda=anda, modified_move_speed=1)
+        ossos = {b["name"]: (b, onde, folha) for b, onde, folha in previa.partes(mob, mexe)}
+        b, onde, _ = ossos["body"]
+        casco, volta = b["cubes"][0], np.linalg.inv(np.array(onde.r))
+        for casa in ("shell", "helmet", "bucket", "mound"):
+            if max(mexe.get(casa, {}).get("scale", (1, 1, 1))) < .051:
+                p = (previa.cantos([ossos[casa]] + [ossos["handle"]] * (casa == "bucket")) - onde.t) @ volta.T * (-1, 1, 1)       # nas medidas do casco
+                assert (p > np.array(casco["origin"]) + .3).all() and (p < np.add(casco["origin"], casco["size"]) - .3).all(), (estado, casa, toca)
+                if len(toca) < 2 or mob.anda_em(estado) in toca:
+                    guardadas[estado].add(casa)
+    assert guardadas == {"nautilo": {"helmet", "bucket", "mound"}, "capacete": {"shell", "bucket", "mound"}, "enterrado": {"shell", "helmet"}}
