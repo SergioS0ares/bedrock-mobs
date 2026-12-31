@@ -605,9 +605,10 @@ O corpo de cada mob já sai enxuto:
 
 - **Face que ninguém vê não existe.** O que fica enterrado dentro de outra peça é cortado, e um teste desenha o corpo com o corte em magenta para garantir que nada aparece.
 - **Nem a que só parece que aparece.** `python ferramentas/nunca_vistas.py <mob>` procura, em centenas de poses e de todos os lados, as faces que nenhum movimento mostra, e tira elas também. Já passou nos seis mobs mais novos: Coágulo Colossal, Brutamonte Coagulado, Phantom Filhote, Golem de Baú Duplo, Golenzinho de Feno e Zumbi Costurado.
-- **Corpo simples de longe.** A mais de 24 blocos (16 no Golenzinho, 40 nos chefes e nos maiores, como a Baleia) o jogo troca por um modelo com menos peças e o mesmo contorno.
+- **Corpo simples de longe.** A mais de 24 blocos (16 no Golenzinho Corrompido, 32 no Zumbi Costurado, 40 nos chefes e nos maiores, como a Baleia) o jogo troca por um modelo com menos peças e o mesmo contorno.
 - **Material opaco e de um lado só.** O transparente, que é mais caro, fica só nas peças que têm furo na pintura, como a pele das asas do Phantom Boss e do filhote, o gelo da fornalha, o Vulto da Sombra, a chama do Olho Guloso e os trapos do Wendigo.
 - **Pinturas pequenas**, de 128x128 a 256x256 (a do Golem de Obsidiana é 128x512, com a mesma área), e uma só quando dois estados são iguais.
+- **Poucas contas para se mexer.** Em 45 dos 50 mobs as ações são só poses prontas, sem nenhuma conta por quadro. Parado ou andando são poucas: no Golem de Baú Duplo, no Golenzinho de Feno e no Zumbi Costurado, de 12 a 31. O mais pesado é o Feiticeiro Pillager, durante as ações dele.
 - **De longe, menos movimento:** quem está parado deixa de respirar, e a fumaça some. Quem voa procura caminho de vez em quando, e não o tempo todo.
 
 | Mob | Faces, seis por cubo | De perto | De longe |
