@@ -71,7 +71,8 @@ def procura(mob, faces, cubos, solidos):
             p, a, v, n = (np.array(k, float) for k in leve.plano(corpo[quem[0]]["cubes"][quem[1]])[quem[2]])
             sobe = np.cross(r @ v, r @ a)
             sobe *= np.sign(sobe @ (r @ n)) / (np.linalg.norm(sobe) + 1e-12)
-            s, k = (x.ravel()[:, None] for x in np.meshgrid(*(np.linspace(.015, .985, int(np.clip(np.linalg.norm(e) / .6, 5, 14))) for e in (a, v))))
+            # com pontos colados na beira: a face de dentro de um prisma encosta na quina, e o fio dela aparece
+            s, k = (x.ravel()[:, None] for x in np.meshgrid(*(np.r_[.001, np.linspace(.015, .985, int(np.clip(np.linalg.norm(e) / .6, 5, 14))), .999] for e in (a, v))))
             pontos, raios = (p + s * a + k * v) @ r.T + t + sobe * .02, DIRECOES[DIRECOES @ sobe > .02]
             livre = np.ones((len(pontos), len(raios)), bool)
             for outro, volta, t2, baixo, cima, _ in tapam:

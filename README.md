@@ -1,6 +1,6 @@
 # Mobs 3D para Minecraft Bedrock
 
-Quarenta e sete mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
+Cinquenta mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. As exceções são o Golem de Magnetita e o inventário do Golem de Baú Duplo (veja abaixo).
 
 As imagens são desenhadas pelo projeto, não são prints do jogo, e os modelos ainda não foram testados dentro do Minecraft.
 
@@ -17,7 +17,7 @@ Clique em um para ir até ele.
 <table>
 <tr><td align="center" width="150"><a href="#golem_de_sucata"><img src="docs/imagens/mini/golem_de_sucata.png" width="130" alt=""><br>Golem de Sucata</a></td><td align="center" width="150"><a href="#golem_de_fornalha"><img src="docs/imagens/mini/golem_de_fornalha.png" width="130" alt=""><br>Golem de Fornalha</a></td><td align="center" width="150"><a href="#golem_de_sino"><img src="docs/imagens/mini/golem_de_sino.png" width="130" alt=""><br>Golem de Sino</a></td><td align="center" width="150"><a href="#golenzinho_corrompido"><img src="docs/imagens/mini/golenzinho_corrompido.png" width="130" alt=""><br>Golenzinho Corrompido</a></td><td align="center" width="150"><a href="#trio_parafuso"><img src="docs/imagens/mini/trio_parafuso.png" width="130" alt=""><br>Trio Parafuso</a></td><td align="center" width="150"><a href="#golem_de_lapide"><img src="docs/imagens/mini/golem_de_lapide.png" width="130" alt=""><br>Golem de Lápide</a></td></tr>
 <tr><td align="center" width="150"><a href="#golem_de_mausoleu"><img src="docs/imagens/mini/golem_de_mausoleu.png" width="130" alt=""><br>Golem de Mausoléu</a></td><td align="center" width="150"><a href="#golem_de_ametista"><img src="docs/imagens/mini/golem_de_ametista.png" width="130" alt=""><br>Golem de Ametista</a></td><td align="center" width="150"><a href="#golem_de_magma"><img src="docs/imagens/mini/golem_de_magma.png" width="130" alt=""><br>Golem de Magma</a></td><td align="center" width="150"><a href="#golem_de_esponja"><img src="docs/imagens/mini/golem_de_esponja.png" width="130" alt=""><br>Golem de Esponja</a></td><td align="center" width="150"><a href="#golem_relojoeiro"><img src="docs/imagens/mini/golem_relojoeiro.png" width="130" alt=""><br>Golem Relojoeiro</a></td><td align="center" width="150"><a href="#golem_de_magnetita"><img src="docs/imagens/mini/golem_de_magnetita.png" width="130" alt=""><br>Golem de Magnetita</a></td></tr>
-<tr><td align="center" width="150"><a href="#golem_de_bau"><img src="docs/imagens/mini/golem_de_bau.png" width="130" alt=""><br>Golem de Baú</a></td></tr>
+<tr><td align="center" width="150"><a href="#golem_de_bau"><img src="docs/imagens/mini/golem_de_bau.png" width="130" alt=""><br>Golem de Baú</a></td><td align="center" width="150"><a href="#golem_de_bau_duplo"><img src="docs/imagens/mini/golem_de_bau_duplo.png" width="130" alt=""><br>Golem de Baú Duplo</a></td><td align="center" width="150"><a href="#golenzinho_de_feno"><img src="docs/imagens/mini/golenzinho_de_feno.png" width="130" alt=""><br>Golenzinho de Feno</a></td></tr>
 </table>
 
 **Chefes**
@@ -31,7 +31,7 @@ Clique em um para ir até ele.
 
 <table>
 <tr><td align="center" width="150"><a href="#cavaleiro_vazio"><img src="docs/imagens/mini/cavaleiro_vazio.png" width="130" alt=""><br>Cavaleiro Vazio</a></td><td align="center" width="150"><a href="#piglin_parrudo"><img src="docs/imagens/mini/piglin_parrudo.png" width="130" alt=""><br>Piglin Parrudo</a></td><td align="center" width="150"><a href="#coagulo"><img src="docs/imagens/mini/coagulo.png" width="130" alt=""><br>Coágulo</a></td><td align="center" width="150"><a href="#brutamonte_coagulado"><img src="docs/imagens/mini/brutamonte_coagulado.png" width="130" alt=""><br>Brutamonte Coagulado</a></td><td align="center" width="150"><a href="#vulto_da_sombra"><img src="docs/imagens/mini/vulto_da_sombra.png" width="130" alt=""><br>Vulto da Sombra</a></td><td align="center" width="150"><a href="#olho_guloso"><img src="docs/imagens/mini/olho_guloso.png" width="130" alt=""><br>Olho Guloso</a></td></tr>
-<tr><td align="center" width="150"><a href="#zumbi_primordial"><img src="docs/imagens/mini/zumbi_primordial.png" width="130" alt=""><br>Zumbi Primordial</a></td><td align="center" width="150"><a href="#feiticeiro_pillager"><img src="docs/imagens/mini/feiticeiro_pillager.png" width="130" alt=""><br>Feiticeiro Pillager</a></td><td align="center" width="150"><a href="#besouro_assassino"><img src="docs/imagens/mini/besouro_assassino.png" width="130" alt=""><br>Besouro Assassino</a></td></tr>
+<tr><td align="center" width="150"><a href="#zumbi_primordial"><img src="docs/imagens/mini/zumbi_primordial.png" width="130" alt=""><br>Zumbi Primordial</a></td><td align="center" width="150"><a href="#zumbi_costurado"><img src="docs/imagens/mini/zumbi_costurado.png" width="130" alt=""><br>Zumbi Costurado</a></td><td align="center" width="150"><a href="#feiticeiro_pillager"><img src="docs/imagens/mini/feiticeiro_pillager.png" width="130" alt=""><br>Feiticeiro Pillager</a></td><td align="center" width="150"><a href="#besouro_assassino"><img src="docs/imagens/mini/besouro_assassino.png" width="130" alt=""><br>Besouro Assassino</a></td></tr>
 </table>
 
 **Bichos e companheiros**
@@ -178,6 +178,26 @@ Um baú com pernas que segue você carregando os seus itens. Mande sentar e ele 
 **Ações no addon de teste:** sentar e ficar quietinho (graveto), levantar para seguir você (laço), abrir a tampa (baú), guardar um item (funil).
 
 ![Golem de Baú visto de vários lados e em cada ação](docs/imagens/golem_de_bau.png)
+
+<a id="golem_de_bau_duplo"></a>
+
+### Golem de Baú Duplo
+
+O Golem de Baú depois de adulto, de bigode e tudo: quatro patas e espaço de baú duplo. Leva até um bauzinho filhote em cima. Sentado, parece um baú duplo de verdade.
+
+**Ações no addon de teste:** sentar e ficar quietinho (graveto), levantar para seguir você (laço), abrir a tampa (baú), guardar várias coisas de uma vez (funil), abrir o inventário (sem item de ação na mão).
+
+![Golem de Baú Duplo visto de vários lados e em cada ação](docs/imagens/golem_de_bau_duplo.png)
+
+<a id="golenzinho_de_feno"></a>
+
+### Golenzinho de Feno
+
+Um fardo de feno que cuida da fazenda: ara, semeia, rega e colhe. O que ele colhe vai no cesto das costas, e aparece lá dentro até ele entregar.
+
+**Ações no addon de teste:** arar (enxada de ferro), semear (sementes de trigo), regar (balde de água), colher (trigo), entregar a colheita (baú).
+
+![Golenzinho de Feno visto de vários lados e em cada ação](docs/imagens/golenzinho_de_feno.png)
 
 ## Chefes
 
@@ -342,6 +362,16 @@ O primeiro zumbi, um antigo da cidade antiga tomado pelo sculk. Sai do chão, es
 **Ações no addon de teste:** sair do chão (sculk), morder (carne podre), escutar (sensor de vibrações), grito das almas (fragmento de eco), morte (rosa do wither).
 
 ![Zumbi Primordial visto de vários lados e em cada ação](docs/imagens/zumbi_primordial.png)
+
+<a id="zumbi_costurado"></a>
+
+### Zumbi Costurado
+
+O Frankenstein dos zumbis: um grandão de três blocos e meio, feito de pedaços de outros mobs, com um braço de golem de ferro. O raio acorda ele, e ele devolve a descarga. Se precisar, arranca o próprio braço para bater.
+
+**Ações no addon de teste:** murro com o braço de ferro (barra de ferro), arrancar o braço e bater com ele (carne podre), descarga elétrica (barra de cobre), levar um raio e acordar (para-raios), morte (tesoura).
+
+![Zumbi Costurado visto de vários lados e em cada ação](docs/imagens/zumbi_costurado.png)
 
 <a id="feiticeiro_pillager"></a>
 
@@ -545,6 +575,10 @@ Ele faz o que promete só com o `BP/entities/golem_de_magnetita.json`, sem scrip
 - **Pose:** agache e toque para passar para a próxima. São oito.
 - **Chunk:** `minecraft:tick_world`, com `radius` 2, mantém carregadas as chunks em volta. Cada um deles pesa no mundo o tempo todo: no seu mod, faça a receita ser cara ou limite quantos cada jogador pode ter.
 
+### O Golem de Baú Duplo guarda itens
+
+Ele tem um inventário de 54 espaços, como o do baú duplo (`minecraft:inventory`, com `container_type` `container`). Toque nele sem um item de ação na mão para abrir. Falta testar no jogo.
+
 ## Levar um mob para o seu mod
 
 1. Em `mobs/base.py`, troque `DONO = "mobs"` pelo começo dos ids do seu mod, e rode `python build.py`. Os ids, as propriedades e os caminhos saem todos com o seu nome.
@@ -570,7 +604,7 @@ Os materiais `entity_emissive` fazem os olhos e o fogo brilharem no escuro. As p
 O corpo de cada mob já sai enxuto:
 
 - **Face que ninguém vê não existe.** O que fica enterrado dentro de outra peça é cortado, e um teste desenha o corpo com o corte em magenta para garantir que nada aparece.
-- **Nem a que só parece que aparece.** `python ferramentas/nunca_vistas.py <mob>` procura, em centenas de poses e de todos os lados, as faces que nenhum movimento mostra, e tira elas também. Já passou no Coágulo Colossal, no Brutamonte Coagulado e no Phantom Filhote.
+- **Nem a que só parece que aparece.** `python ferramentas/nunca_vistas.py <mob>` procura, em centenas de poses e de todos os lados, as faces que nenhum movimento mostra, e tira elas também. Já passou nos seis mobs mais novos: Coágulo Colossal, Brutamonte Coagulado, Phantom Filhote, Golem de Baú Duplo, Golenzinho de Feno e Zumbi Costurado.
 - **Corpo simples de longe.** A mais de 24 blocos (16 no Golenzinho, 40 nos chefes e nos maiores, como a Baleia) o jogo troca por um modelo com menos peças e o mesmo contorno.
 - **Material opaco e de um lado só.** O transparente, que é mais caro, fica só nas peças que têm furo na pintura, como a pele das asas do Phantom Boss e do filhote, o gelo da fornalha, o Vulto da Sombra, a chama do Olho Guloso e os trapos do Wendigo.
 - **Pinturas pequenas**, de 128x128 a 256x256 (a do Golem de Obsidiana é 128x512, com a mesma área), e uma só quando dois estados são iguais.
@@ -611,12 +645,15 @@ O corpo de cada mob já sai enxuto:
 | Wendigo | 546 | 460 | 318 |
 | Olho Guloso | 372 | 227 | 213 |
 | Zumbi Primordial | 438 | 334 | 282 |
+| Zumbi Costurado | 348 | 315 | 156 |
 | Locomotiva | 612 | 419 | 293 |
 | Vagão de Passageiros | 444 | 309 | 218 |
 | Britadeira | 378 | 307 | 221 |
 | Bloco Motor | 288 | 226 | 158 |
 | Feiticeiro Pillager | 372 | 337 | 301 |
 | Golem de Baú | 216 | 196 | 132 |
+| Golem de Baú Duplo | 354 | 318 | 217 |
+| Golenzinho de Feno | 288 | 270 | 134 |
 | Leão da Montanha | 312 | 301 | 215 |
 | Besouro Assassino | 468 | 382 | 290 |
 | Comprador Viajante | 468 | 388 | 301 |

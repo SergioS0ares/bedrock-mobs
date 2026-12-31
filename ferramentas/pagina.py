@@ -26,7 +26,7 @@ ITENS = {"iron_shovel": "pá de ferro", "poppy": "papoula", "iron_ingot": "barra
          "grindstone": "rebolo", "enchanted_book": "livro encantado", "lapis_lazuli": "lápis-lazúli", "shears": "tesoura",
          "flint": "sílex", "string": "linha",
          "experience_bottle": "frasco de experiência",
-         "sculk": "sculk",
+         "lightning_rod": "para-raios", "wheat_seeds": "sementes de trigo", "sculk": "sculk",
          "rail": "trilho", "lever": "alavanca",
          "iron_door": "porta de ferro", "lantern": "lampião",
          "blaze_powder": "pó de chamas",

@@ -211,6 +211,8 @@ def tufos():
 NOMES_DAS_ACOES = {
     "bocarra": ("Abrir a bocarra", "Open the maw"), "cuspir_triplo": ("Cuspir pelos três bicos", "Triple spit"), "chicotada": ("Chicotada", "Lash"), "soltar_crias": ("Soltar as crias", "Drop the brood"),
     "porrada": ("Porrada no chão", "Ground smash"), "estocada": ("Estocada com o osso", "Bone thrust"), "trombada": ("Trombada", "Shoulder charge"), "urro": ("Urro", "Bellow"),
+    "arar": ("Arar a terra", "Hoe the soil"), "semear": ("Semear", "Sow the seeds"), "colher": ("Colher", "Harvest"), "entregar_colheita": ("Entregar a colheita", "Hand over the harvest"), "regar": ("Regar a plantação", "Water the crops"),
+    "murro": ("Murro com o braço de ferro", "Iron arm punch"), "bracada": ("Arrancar o braço e bater com ele", "Rip his arm off and swing it"), "descarga": ("Descarga elétrica", "Electric discharge"), "despertar": ("Levar um raio e acordar", "Struck awake by lightning"),
     "carinho": ("Fazer carinho", "Pet"), "pirueta": ("Pirueta", "Barrel roll"), "cochilo": ("Cochilo", "Nap"), "vestir": ("Vestir a roupinha", "Dress up"),
     "cavucar": ("Cavucar", "Dig"), "plantar": ("Plantar", "Plant"), "consertar": ("Consertar", "Repair"), "abastecer": ("Abastecer", "Refuel"), "apagar": ("Apagar o fogo", "Put out the fire"), "bufar": ("Bufar", "Puff"),
     "mergulho": ("Mergulho", "Dive"), "rugido": ("Rugido", "Roar"), "rajada": ("Rajada", "Gust"), "agarrar": ("Agarrar", "Grab"), "morte": ("Morte", "Death"), "abrir": ("Abrir", "Open"), "esconder": ("Esconder", "Hide"),
@@ -243,7 +245,7 @@ NOMES_DAS_ACOES = {
     "dar_partida": ("Ligar", "Start it"), "britar": ("Quebrar em 3x3", "Break in 3x3"), "superaquecer": ("Superaquecer", "Overheat"), "desligar": ("Desligar", "Switch off"),
     "ligar_motor": ("Ligar o motor", "Switch the motor on"), "pulso": ("Soltar um pulso de redstone", "Send a redstone pulse"), "engasgar": ("Engasgar", "Sputter"), "desligar_motor": ("Desligar o motor", "Switch the motor off"),
     "transformar": ("Transformar em devastador", "Turn into a ravager"), "rugir": ("Rugido da fera", "Beast roar"), "cajadada": ("Cajadada", "Staff strike"), "beber_pocao": ("Beber a poção", "Drink the brew"),
-    "sentar": ("Sentar e ficar quietinho", "Sit and stay"), "ficar_de_pe": ("Levantar para seguir você", "Get up and follow"), "mostrar": ("Abrir a tampa", "Open the lid"), "guardar_item": ("Guardar um item", "Stow an item"),
+    "sentar": ("Sentar e ficar quietinho", "Sit and stay"), "ficar_de_pe": ("Levantar para seguir você", "Get up and follow"), "mostrar": ("Abrir a tampa", "Open the lid"), "guardar_item": ("Guardar um item", "Stow an item"), "guardar_tudo": ("Guardar várias coisas de uma vez", "Stow a whole load"),
     "espreitar": ("Espreitar a presa", "Stalk the prey"), "salto": ("Dar o bote", "Pounce"), "rosnar": ("Rosnar", "Snarl"), "patada": ("Patada", "Paw swipe"),
     "tesourada": ("Tesourada das mandíbulas", "Mandible snap"), "zumbir": ("Abrir as asas e zumbir", "Spread wings and buzz"), "virar_pedra": ("Fingir de pedra", "Play boulder"), "cavucar_chao": ("Cavar a rocha", "Dig the rock"),
     "avaliar": ("Avaliar a mercadoria", "Appraise the goods"), "pesar": ("Pesar na balança", "Weigh on the scale"), "pagar": ("Pagar em esmeraldas", "Pay in emeralds"), "recusar": ("Recusar a oferta", "Turn the offer down"),
@@ -251,7 +253,7 @@ NOMES_DAS_ACOES = {
 # o nome de cada pintura, para o visualizador
 NOMES_DOS_ESTADOS = {"apagado": "Apagado", "alerta": "Em alerta", "dia": "De dia, na estaca", "com_minerio": "Com o minério", "visao": "Poção de visão", "salto": "Poção de salto", "furia": "Em fúria", "montado": "Montado", "vazio": "Sem os itens",
                      "ouro": "Nota do ouro", "diamante": "Nota do diamante", "esmeralda": "Nota da esmeralda", "frio": "Com a casca fria", "encharcado": "Encharcado", "acelerado": "Tempo acelerado", "oxidado": "Oxidado", "aberto": "Portal aberto",
-                     "chuva": "Chovendo", "roupinha": "De roupinha",
+                     "chuva": "Chovendo", "carregado": "Carregado pelo raio", "cesto_cheio": "Com o cesto cheio", "roupinha": "De roupinha",
                      "visto": "Visto, sorrindo",
                      "encantada": "Com o encantamento roubado", "tombada": "Tombada",
                      "um": "Só uma armadura", "nenhum": "Sem armaduras, caído",
