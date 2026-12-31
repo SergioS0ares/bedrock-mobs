@@ -19,7 +19,7 @@ from mobs.pose import espelha, osso  # noqa: E402
 
 todos = pytest.mark.parametrize("mob", MOBS, ids=lambda m: m.nome)
 CHAO = {"golem_de_sucata", "golem_de_sino", "caranguejo_bau", "tatu_bigorna", "toupeira_mineira", "cavaleiro_vazio", "sentinela_real", "rei_bigorna", "golenzinho_corrompido",
-        "trio_parafuso", "golem_de_lapide", "golem_de_mausoleu", "golem_de_ametista", "golem_de_magma", "golem_de_esponja", "golem_relojoeiro", "golem_de_magnetita", "golem_de_obsidiana", "piglin_parrudo", "vulto_da_sombra", "rainha_esmeril", "marionetista", "wendigo", "zumbi_primordial", "locomotiva", "vagao_de_passageiros", "britadeira", "bloco_motor", "feiticeiro_pillager", "golem_de_bau", "leao_da_montanha", "besouro_assassino", "mercador_comprador", "caranguejo_eremita", "urgrath"}  # os que pisam
+        "trio_parafuso", "golem_de_lapide", "golem_de_mausoleu", "golem_de_ametista", "golem_de_magma", "golem_de_esponja", "golem_relojoeiro", "golem_de_magnetita", "golem_de_obsidiana", "piglin_parrudo", "brutamonte_coagulado", "vulto_da_sombra", "rainha_esmeril", "marionetista", "wendigo", "zumbi_primordial", "locomotiva", "vagao_de_passageiros", "britadeira", "bloco_motor", "feiticeiro_pillager", "golem_de_bau", "leao_da_montanha", "besouro_assassino", "mercador_comprador", "caranguejo_eremita", "urgrath"}  # os que pisam
 
 
 def _faces(mob):

@@ -1,6 +1,6 @@
 # Mobs 3D para Minecraft Bedrock
 
-Quarenta e quatro mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
+Quarenta e sete mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. A exceção é o Golem de Magnetita (veja abaixo).
 
 As imagens são desenhadas pelo projeto, não são prints do jogo, e os modelos ainda não foram testados dentro do Minecraft.
 
@@ -24,21 +24,21 @@ Clique em um para ir até ele.
 
 <table>
 <tr><td align="center" width="150"><a href="#phantom_boss"><img src="docs/imagens/mini/phantom_boss.png" width="130" alt=""><br>Phantom Boss</a></td><td align="center" width="150"><a href="#verme_das_areias"><img src="docs/imagens/mini/verme_das_areias.png" width="130" alt=""><br>Verme das Areias</a></td><td align="center" width="150"><a href="#rei_bigorna"><img src="docs/imagens/mini/rei_bigorna.png" width="130" alt=""><br>Rei Bigorna</a></td><td align="center" width="150"><a href="#rainha_esmeril"><img src="docs/imagens/mini/rainha_esmeril.png" width="130" alt=""><br>Rainha Esmeril</a></td><td align="center" width="150"><a href="#golem_de_obsidiana"><img src="docs/imagens/mini/golem_de_obsidiana.png" width="130" alt=""><br>Golem de Obsidiana</a></td><td align="center" width="150"><a href="#marionetista"><img src="docs/imagens/mini/marionetista.png" width="130" alt=""><br>Marionetista</a></td></tr>
-<tr><td align="center" width="150"><a href="#wendigo"><img src="docs/imagens/mini/wendigo.png" width="130" alt=""><br>Wendigo</a></td><td align="center" width="150"><a href="#urgrath"><img src="docs/imagens/mini/urgrath.png" width="130" alt=""><br>Urgrath</a></td></tr>
+<tr><td align="center" width="150"><a href="#wendigo"><img src="docs/imagens/mini/wendigo.png" width="130" alt=""><br>Wendigo</a></td><td align="center" width="150"><a href="#coagulo_colossal"><img src="docs/imagens/mini/coagulo_colossal.png" width="130" alt=""><br>Coágulo Colossal</a></td><td align="center" width="150"><a href="#urgrath"><img src="docs/imagens/mini/urgrath.png" width="130" alt=""><br>Urgrath</a></td></tr>
 </table>
 
 **Monstros**
 
 <table>
-<tr><td align="center" width="150"><a href="#cavaleiro_vazio"><img src="docs/imagens/mini/cavaleiro_vazio.png" width="130" alt=""><br>Cavaleiro Vazio</a></td><td align="center" width="150"><a href="#piglin_parrudo"><img src="docs/imagens/mini/piglin_parrudo.png" width="130" alt=""><br>Piglin Parrudo</a></td><td align="center" width="150"><a href="#coagulo"><img src="docs/imagens/mini/coagulo.png" width="130" alt=""><br>Coágulo</a></td><td align="center" width="150"><a href="#vulto_da_sombra"><img src="docs/imagens/mini/vulto_da_sombra.png" width="130" alt=""><br>Vulto da Sombra</a></td><td align="center" width="150"><a href="#olho_guloso"><img src="docs/imagens/mini/olho_guloso.png" width="130" alt=""><br>Olho Guloso</a></td><td align="center" width="150"><a href="#zumbi_primordial"><img src="docs/imagens/mini/zumbi_primordial.png" width="130" alt=""><br>Zumbi Primordial</a></td></tr>
-<tr><td align="center" width="150"><a href="#feiticeiro_pillager"><img src="docs/imagens/mini/feiticeiro_pillager.png" width="130" alt=""><br>Feiticeiro Pillager</a></td><td align="center" width="150"><a href="#besouro_assassino"><img src="docs/imagens/mini/besouro_assassino.png" width="130" alt=""><br>Besouro Assassino</a></td></tr>
+<tr><td align="center" width="150"><a href="#cavaleiro_vazio"><img src="docs/imagens/mini/cavaleiro_vazio.png" width="130" alt=""><br>Cavaleiro Vazio</a></td><td align="center" width="150"><a href="#piglin_parrudo"><img src="docs/imagens/mini/piglin_parrudo.png" width="130" alt=""><br>Piglin Parrudo</a></td><td align="center" width="150"><a href="#coagulo"><img src="docs/imagens/mini/coagulo.png" width="130" alt=""><br>Coágulo</a></td><td align="center" width="150"><a href="#brutamonte_coagulado"><img src="docs/imagens/mini/brutamonte_coagulado.png" width="130" alt=""><br>Brutamonte Coagulado</a></td><td align="center" width="150"><a href="#vulto_da_sombra"><img src="docs/imagens/mini/vulto_da_sombra.png" width="130" alt=""><br>Vulto da Sombra</a></td><td align="center" width="150"><a href="#olho_guloso"><img src="docs/imagens/mini/olho_guloso.png" width="130" alt=""><br>Olho Guloso</a></td></tr>
+<tr><td align="center" width="150"><a href="#zumbi_primordial"><img src="docs/imagens/mini/zumbi_primordial.png" width="130" alt=""><br>Zumbi Primordial</a></td><td align="center" width="150"><a href="#feiticeiro_pillager"><img src="docs/imagens/mini/feiticeiro_pillager.png" width="130" alt=""><br>Feiticeiro Pillager</a></td><td align="center" width="150"><a href="#besouro_assassino"><img src="docs/imagens/mini/besouro_assassino.png" width="130" alt=""><br>Besouro Assassino</a></td></tr>
 </table>
 
 **Bichos e companheiros**
 
 <table>
 <tr><td align="center" width="150"><a href="#caranguejo_bau"><img src="docs/imagens/mini/caranguejo_bau.png" width="130" alt=""><br>Caranguejo-Baú</a></td><td align="center" width="150"><a href="#mariposa_lanterna"><img src="docs/imagens/mini/mariposa_lanterna.png" width="130" alt=""><br>Mariposa-Lanterna</a></td><td align="center" width="150"><a href="#tatu_bigorna"><img src="docs/imagens/mini/tatu_bigorna.png" width="130" alt=""><br>Tatu-Bigorna</a></td><td align="center" width="150"><a href="#espantalho_vigia"><img src="docs/imagens/mini/espantalho_vigia.png" width="130" alt=""><br>Espantalho Vigia</a></td><td align="center" width="150"><a href="#toupeira_mineira"><img src="docs/imagens/mini/toupeira_mineira.png" width="130" alt=""><br>Toupeira Mineira</a></td><td align="center" width="150"><a href="#sapo_boticario"><img src="docs/imagens/mini/sapo_boticario.png" width="130" alt=""><br>Sapo-Boticário</a></td></tr>
-<tr><td align="center" width="150"><a href="#sentinela_real"><img src="docs/imagens/mini/sentinela_real.png" width="130" alt=""><br>Sentinela Real</a></td><td align="center" width="150"><a href="#baleia_das_nuvens"><img src="docs/imagens/mini/baleia_das_nuvens.png" width="130" alt=""><br>Baleia das Nuvens</a></td><td align="center" width="150"><a href="#leao_da_montanha"><img src="docs/imagens/mini/leao_da_montanha.png" width="130" alt=""><br>Leão da Montanha</a></td><td align="center" width="150"><a href="#mercador_comprador"><img src="docs/imagens/mini/mercador_comprador.png" width="130" alt=""><br>Comprador Viajante</a></td><td align="center" width="150"><a href="#caranguejo_eremita"><img src="docs/imagens/mini/caranguejo_eremita.png" width="130" alt=""><br>Caranguejo-Eremita</a></td></tr>
+<tr><td align="center" width="150"><a href="#sentinela_real"><img src="docs/imagens/mini/sentinela_real.png" width="130" alt=""><br>Sentinela Real</a></td><td align="center" width="150"><a href="#baleia_das_nuvens"><img src="docs/imagens/mini/baleia_das_nuvens.png" width="130" alt=""><br>Baleia das Nuvens</a></td><td align="center" width="150"><a href="#leao_da_montanha"><img src="docs/imagens/mini/leao_da_montanha.png" width="130" alt=""><br>Leão da Montanha</a></td><td align="center" width="150"><a href="#phantom_filhote"><img src="docs/imagens/mini/phantom_filhote.png" width="130" alt=""><br>Phantom Filhote</a></td><td align="center" width="150"><a href="#mercador_comprador"><img src="docs/imagens/mini/mercador_comprador.png" width="130" alt=""><br>Comprador Viajante</a></td><td align="center" width="150"><a href="#caranguejo_eremita"><img src="docs/imagens/mini/caranguejo_eremita.png" width="130" alt=""><br>Caranguejo-Eremita</a></td></tr>
 </table>
 
 **Trem e máquinas**
@@ -251,6 +251,16 @@ O chefe da Lua de Sangue: alguma coisa magra e enorme vestida de alce. Anda em p
 
 ![Wendigo visto de vários lados e em cada ação](docs/imagens/wendigo.png)
 
+<a id="coagulo_colossal"></a>
+
+### Coágulo Colossal
+
+Um chefe raro da Lua de Sangue: o Coágulo que cresceu demais. Cospe por três bicos, chicoteia com as veias, solta crias e abre a barriga numa bocarra de costelas.
+
+**Ações no addon de teste:** abrir a bocarra (osso), cuspir pelos três bicos (carne podre), chicotada (laço), soltar as crias (bife cru), morte (rosa do wither).
+
+![Coágulo Colossal visto de vários lados e em cada ação](docs/imagens/coagulo_colossal.png)
+
 <a id="urgrath"></a>
 
 ### Urgrath
@@ -292,6 +302,16 @@ Uma bola de carne que flutua na altura da cabeça, pingando sangue. Não chega p
 **Ações no addon de teste:** pulsar (bife cru), pingar (pó de redstone), cuspir de longe (carne podre), morte (rosa do wither).
 
 ![Coágulo visto de vários lados e em cada ação](docs/imagens/coagulo.png)
+
+<a id="brutamonte_coagulado"></a>
+
+### Brutamonte Coagulado
+
+O brutamonte de chão da Lua de Sangue. Um braço é marreta, o outro é lança de osso. Quando a lua passa, ele derrete numa poça.
+
+**Ações no addon de teste:** porrada no chão (osso), estocada com o osso (flecha), trombada (bife cru), urro (chifre de cabra), morte (rosa do wither).
+
+![Brutamonte Coagulado visto de vários lados e em cada ação](docs/imagens/brutamonte_coagulado.png)
 
 <a id="vulto_da_sombra"></a>
 
@@ -435,6 +455,16 @@ Puma que caça sozinho: se abaixa, espreita a presa e dá o bote com as garras d
 
 ![Leão da Montanha visto de vários lados e em cada ação](docs/imagens/leao_da_montanha.png)
 
+<a id="phantom_filhote"></a>
+
+### Phantom Filhote
+
+O Phantom bonzinho que o Phantom Boss deixa quando é vencido. Gosta de carinho e usa uma roupinha de couro de aviador.
+
+**Ações no addon de teste:** fazer carinho (membrana de fantasma), vestir a roupinha (couro), pirueta (pena), cochilo (papoula).
+
+![Phantom Filhote visto de vários lados e em cada ação](docs/imagens/phantom_filhote.png)
+
 <a id="mercador_comprador"></a>
 
 ### Comprador Viajante
@@ -541,7 +571,7 @@ O corpo de cada mob já sai enxuto:
 
 - **Face que ninguém vê não existe.** O que fica enterrado dentro de outra peça é cortado, e um teste desenha o corpo com o corte em magenta para garantir que nada aparece.
 - **Corpo simples de longe.** A mais de 24 blocos (16 no Golenzinho, 40 nos chefes e nos maiores, como a Baleia) o jogo troca por um modelo com menos peças e o mesmo contorno.
-- **Material opaco e de um lado só.** O transparente, que é mais caro, fica só nas peças que têm furo na pintura, como a pele das asas do Phantom Boss, o gelo da fornalha, o Vulto da Sombra, a chama do Olho Guloso e os trapos do Wendigo.
+- **Material opaco e de um lado só.** O transparente, que é mais caro, fica só nas peças que têm furo na pintura, como a pele das asas do Phantom Boss e do filhote, o gelo da fornalha, o Vulto da Sombra, a chama do Olho Guloso e os trapos do Wendigo.
 - **Pinturas pequenas**, de 128x128 a 256x256 (a do Golem de Obsidiana é 128x512, com a mesma área), e uma só quando dois estados são iguais.
 - **De longe, menos movimento:** quem está parado deixa de respirar, e a fumaça some. Quem voa procura caminho de vez em quando, e não o tempo todo.
 
@@ -591,6 +621,9 @@ O corpo de cada mob já sai enxuto:
 | Comprador Viajante | 468 | 388 | 301 |
 | Caranguejo-Eremita | 348 | 332 | 270 |
 | Urgrath | 702 | 625 | 343 |
+| Phantom Filhote | 354 | 303 | 180 |
+| Brutamonte Coagulado | 348 | 314 | 274 |
+| Coágulo Colossal | 636 | 569 | 354 |
 
 Ao pôr no seu mod:
 

@@ -209,6 +209,9 @@ def tufos():
 # ---------- tudo junto ----------
 
 NOMES_DAS_ACOES = {
+    "bocarra": ("Abrir a bocarra", "Open the maw"), "cuspir_triplo": ("Cuspir pelos três bicos", "Triple spit"), "chicotada": ("Chicotada", "Lash"), "soltar_crias": ("Soltar as crias", "Drop the brood"),
+    "porrada": ("Porrada no chão", "Ground smash"), "estocada": ("Estocada com o osso", "Bone thrust"), "trombada": ("Trombada", "Shoulder charge"), "urro": ("Urro", "Bellow"),
+    "carinho": ("Fazer carinho", "Pet"), "pirueta": ("Pirueta", "Barrel roll"), "cochilo": ("Cochilo", "Nap"), "vestir": ("Vestir a roupinha", "Dress up"),
     "cavucar": ("Cavucar", "Dig"), "plantar": ("Plantar", "Plant"), "consertar": ("Consertar", "Repair"), "abastecer": ("Abastecer", "Refuel"), "apagar": ("Apagar o fogo", "Put out the fire"), "bufar": ("Bufar", "Puff"),
     "mergulho": ("Mergulho", "Dive"), "rugido": ("Rugido", "Roar"), "rajada": ("Rajada", "Gust"), "agarrar": ("Agarrar", "Grab"), "morte": ("Morte", "Death"), "abrir": ("Abrir", "Open"), "esconder": ("Esconder", "Hide"),
     "beliscar": ("Beliscar", "Pinch"), "tocar": ("Tocar o sino", "Ring the bell"), "alerta": ("Alerta", "Alarm"), "saudar": ("Saudar", "Wave"), "emergir": ("Emergir", "Emerge"), "bote": ("Bote", "Strike"),
@@ -248,7 +251,7 @@ NOMES_DAS_ACOES = {
 # o nome de cada pintura, para o visualizador
 NOMES_DOS_ESTADOS = {"apagado": "Apagado", "alerta": "Em alerta", "dia": "De dia, na estaca", "com_minerio": "Com o minério", "visao": "Poção de visão", "salto": "Poção de salto", "furia": "Em fúria", "montado": "Montado", "vazio": "Sem os itens",
                      "ouro": "Nota do ouro", "diamante": "Nota do diamante", "esmeralda": "Nota da esmeralda", "frio": "Com a casca fria", "encharcado": "Encharcado", "acelerado": "Tempo acelerado", "oxidado": "Oxidado", "aberto": "Portal aberto",
-                     "chuva": "Chovendo",
+                     "chuva": "Chovendo", "roupinha": "De roupinha",
                      "visto": "Visto, sorrindo",
                      "encantada": "Com o encantamento roubado", "tombada": "Tombada",
                      "um": "Só uma armadura", "nenhum": "Sem armaduras, caído",

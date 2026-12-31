@@ -98,12 +98,12 @@ def desenhar(todas, giro=30, inclina=10, escala=8, tam=(460, 480), centro=(0, 16
             t = cam @ onde @ osso(espelha(c.get("pivot", (0, 0, 0))), c.get("rotation", (0, 0, 0)))
             tm = onde @ osso(espelha(c.get("pivot", (0, 0, 0))), c.get("rotation", (0, 0, 0)))
             for lado, (p, a, v, n) in faces(c).items():
-                if lado not in c["uv"] or sum(t.r[2][j] * n[j] for j in range(3)) >= 0:      # de costas para a câmera: o material do jogo não desenha
+                if lado not in c["uv"]:
                     continue
                 o, pa, pv = na_tela(t(p)), na_tela(t([i + j for i, j in zip(p, a)])), na_tela(t([i + j for i, j in zip(p, v)]))
                 A, V = pa - o, pv - o
                 det = A[0] * V[1] - A[1] * V[0]
-                if abs(det) < 1e-6:
+                if det < 1e-6:                               # de costas para a câmera: o material do jogo não desenha. Pelo desenho, e não pela normal: ela mente no osso achatado
                     continue
                 xs, ys = [o[0] + i * A[0] + j * V[0] for i in (0, 1) for j in (0, 1)], [o[1] + i * A[1] + j * V[1] for i in (0, 1) for j in (0, 1)]
                 x0, x1, y0, y1 = max(0, int(min(xs))), min(tam[0], int(max(xs)) + 2), max(0, int(min(ys))), min(tam[1], int(max(ys)) + 2)
