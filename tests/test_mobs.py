@@ -12,7 +12,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [RAIZ, os.path.join(RAIZ, "ferramentas")]
 import previa  # noqa: E402
 from molang import avaliar  # noqa: E402
-from mobs import MOBS, pacote  # noqa: E402
+from mobs import MOBS, leve, pacote  # noqa: E402
 from mobs.base import DONO, LADOS  # noqa: E402
 from mobs.leve import plano  # noqa: E402
 from mobs.pose import espelha, osso  # noqa: E402
@@ -109,6 +109,13 @@ def test_nenhuma_face_cortada_aparece(mob):
             img = np.asarray(previa.desenhar(todas, giro, inclina, 8, (200, 200), cabe=1.05)).astype(int)
             magenta = (img[..., 0] > 60) & (img[..., 1] < 20) & (img[..., 2] > 60)
             assert magenta.sum() <= 2, (giro, inclina, int(magenta.sum()))       # um ponto solto na quina é arredondamento
+
+
+@todos
+def test_a_busca_das_faces_nunca_vistas_esta_em_dia(mob):
+    """Se o corpo ou um movimento mudou depois da busca, ela não corta mais nada: rode ferramentas/nunca_vistas.py com ele de novo."""
+    feito = leve.NUNCA.get(mob.nome)
+    assert not feito or feito["marca"] == leve.marca(mob)
 
 
 @todos

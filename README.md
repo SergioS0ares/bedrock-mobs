@@ -570,6 +570,7 @@ Os materiais `entity_emissive` fazem os olhos e o fogo brilharem no escuro. As p
 O corpo de cada mob já sai enxuto:
 
 - **Face que ninguém vê não existe.** O que fica enterrado dentro de outra peça é cortado, e um teste desenha o corpo com o corte em magenta para garantir que nada aparece.
+- **Nem a que só parece que aparece.** `python ferramentas/nunca_vistas.py <mob>` procura, em centenas de poses e de todos os lados, as faces que nenhum movimento mostra, e tira elas também. Já passou no Coágulo Colossal, no Brutamonte Coagulado e no Phantom Filhote.
 - **Corpo simples de longe.** A mais de 24 blocos (16 no Golenzinho, 40 nos chefes e nos maiores, como a Baleia) o jogo troca por um modelo com menos peças e o mesmo contorno.
 - **Material opaco e de um lado só.** O transparente, que é mais caro, fica só nas peças que têm furo na pintura, como a pele das asas do Phantom Boss e do filhote, o gelo da fornalha, o Vulto da Sombra, a chama do Olho Guloso e os trapos do Wendigo.
 - **Pinturas pequenas**, de 128x128 a 256x256 (a do Golem de Obsidiana é 128x512, com a mesma área), e uma só quando dois estados são iguais.
@@ -621,9 +622,9 @@ O corpo de cada mob já sai enxuto:
 | Comprador Viajante | 468 | 388 | 301 |
 | Caranguejo-Eremita | 348 | 332 | 270 |
 | Urgrath | 702 | 625 | 343 |
-| Phantom Filhote | 354 | 303 | 180 |
-| Brutamonte Coagulado | 348 | 314 | 274 |
-| Coágulo Colossal | 636 | 569 | 354 |
+| Phantom Filhote | 354 | 292 | 178 |
+| Brutamonte Coagulado | 348 | 303 | 265 |
+| Coágulo Colossal | 636 | 566 | 352 |
 
 Ao pôr no seu mod:
 

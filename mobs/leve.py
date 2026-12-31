@@ -2,12 +2,34 @@
 
 Uma face está enterrada quando tudo que fica encostado nela, do lado de fora, é o miolo de outros cubos. Só contam cubos opacos que nunca se mexem em
 relação a ela: a ponta do braço dentro do ombro continua no modelo, porque o braço gira e ela aparece."""
+import hashlib
+import json
+import os
+
 import numpy as np
 
 from .pose import Transf, espelha, osso
 
 PASSO = .25                  # de quanto em quanto a face é conferida; 16 = um bloco
 MIUDO = .12                  # de longe, some a peça menor que um quadrado deste lado, vezes a distância em blocos: uns seis pontos de tela
+
+ARQUIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nunca_vistas.json")
+NUNCA = json.load(open(ARQUIVO, encoding="utf-8")) if os.path.exists(ARQUIVO) else {}      # feito por ferramentas/nunca_vistas.py
+
+
+def marca(mob):
+    """Impressão digital das formas e dos movimentos: se um deles mudar, a busca antiga não vale mais."""
+    formas = [[b["name"], b.get("parent"), b["pivot"], b.get("rotation"), [[c.get(k) for k in ("origin", "size", "pivot", "rotation")] for c in b["cubes"]]] for b in mob.corpo(mob.estados[0])]
+    return hashlib.sha256(json.dumps([formas, mob.movimentos(), mob.esconde, mob.longe], sort_keys=True, default=float).encode()).hexdigest()[:16]
+
+
+def nunca_vistas(mob, corpo):
+    """(de perto, de longe): as faces que não aparecem em nenhum movimento, de nenhum lado. Uma busca vencida não corta nada."""
+    feito = NUNCA.get(mob.nome)
+    if not feito or feito["marca"] != marca(mob):
+        return set(), set()
+    numero = {b["name"]: o for o, b in enumerate(corpo)}
+    return tuple({(numero[n], i, lado) for n, i, lado in feito[k]} for k in ("perto", "longe"))
 
 
 def plano(c):

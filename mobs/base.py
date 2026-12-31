@@ -180,11 +180,12 @@ class Mob:
         mexem = {o for a in self.movimentos().values() for o in a["bones"]} | {o for ossos in self.esconde.values() for o in ossos}
         cobre = leve.Cobertura(corpo, mexem, {q[:2] for q in cheias if all((*q[:2], lado) in cheias for lado in LADOS)})
         fora = {(o, i, lado) for o, b in enumerate(corpo) for i, c in enumerate(b["cubes"]) for lado in leve.beiras(c, .3)}
-        aparecem = {q for q in existem - fora if not cobre.enterrada(q)}
+        nunca, nunca_longe = leve.nunca_vistas(self, corpo)
+        aparecem = {q for q in existem - fora - nunca if not cobre.enterrada(q)}
         cubos = {q[:2] for q in aparecem}
         furados = {q[:2] for q in aparecem if q not in cheias}
         ficam = leve.de_longe(corpo, cubos, self.longe, acesos)
-        tapadas = {(*q, lado) for q in ficam for lado in LADOS if (*q, lado) not in existem or cobre.enterrada((*q, lado), ficam)}
+        tapadas = {(*q, lado) for q in ficam for lado in LADOS if (*q, lado) not in existem or (*q, lado) in nunca_longe or cobre.enterrada((*q, lado), ficam)}
         self.cortadas = existem - fora - aparecem            # para os testes: nenhuma destas pode aparecer
         return aparecem, cubos, furados, ficam, tapadas, _folha([(q, *medida(corpo[q[0]]["cubes"][q[1]], q[2], self.densidade)) for q in aparecem])
 

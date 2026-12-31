@@ -29,39 +29,19 @@
           ]
         },
         "flesh": {
-          "scale": [
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 0)) * math.max(0, math.sin((q.anim_time * 225 - 0) * 3)) * 0.081",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 0)) * math.max(0, math.sin((q.anim_time * 225 - 0) * 3)) * 0.081",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 0)) * math.max(0, math.sin((q.anim_time * 225 - 0) * 3)) * 0.081"
-          ]
+          "scale": "1 + math.max(0, math.sin(q.anim_time * 225 - 0)) * math.max(0, math.sin((q.anim_time * 225 - 0) * 3)) * 0.081"
         },
         "lump_shoulder": {
-          "scale": [
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 50)) * math.max(0, math.sin((q.anim_time * 225 - 50) * 3)) * 0.198",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 50)) * math.max(0, math.sin((q.anim_time * 225 - 50) * 3)) * 0.198",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 50)) * math.max(0, math.sin((q.anim_time * 225 - 50) * 3)) * 0.198"
-          ]
+          "scale": "1 + math.max(0, math.sin(q.anim_time * 225 - 50)) * math.max(0, math.sin((q.anim_time * 225 - 50) * 3)) * 0.198"
         },
         "lump_rump": {
-          "scale": [
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 75)) * math.max(0, math.sin((q.anim_time * 225 - 75) * 3)) * 0.198",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 75)) * math.max(0, math.sin((q.anim_time * 225 - 75) * 3)) * 0.198",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 75)) * math.max(0, math.sin((q.anim_time * 225 - 75) * 3)) * 0.198"
-          ]
+          "scale": "1 + math.max(0, math.sin(q.anim_time * 225 - 75)) * math.max(0, math.sin((q.anim_time * 225 - 75) * 3)) * 0.198"
         },
         "lump_crown": {
-          "scale": [
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 100)) * math.max(0, math.sin((q.anim_time * 225 - 100) * 3)) * 0.198",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 100)) * math.max(0, math.sin((q.anim_time * 225 - 100) * 3)) * 0.198",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 100)) * math.max(0, math.sin((q.anim_time * 225 - 100) * 3)) * 0.198"
-          ]
+          "scale": "1 + math.max(0, math.sin(q.anim_time * 225 - 100)) * math.max(0, math.sin((q.anim_time * 225 - 100) * 3)) * 0.198"
         },
         "lump_hip": {
-          "scale": [
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 125)) * math.max(0, math.sin((q.anim_time * 225 - 125) * 3)) * 0.198",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 125)) * math.max(0, math.sin((q.anim_time * 225 - 125) * 3)) * 0.198",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 125)) * math.max(0, math.sin((q.anim_time * 225 - 125) * 3)) * 0.198"
-          ]
+          "scale": "1 + math.max(0, math.sin(q.anim_time * 225 - 125)) * math.max(0, math.sin((q.anim_time * 225 - 125) * 3)) * 0.198"
         },
         "lip_left": {
           "rotation": [
@@ -174,11 +154,7 @@
             0,
             "0 + math.sin(q.anim_time * 52 + 0) * 5"
           ],
-          "scale": [
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 90)) * math.max(0, math.sin((q.anim_time * 225 - 90) * 3)) * 0.108",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 90)) * math.max(0, math.sin((q.anim_time * 225 - 90) * 3)) * 0.108",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 90)) * math.max(0, math.sin((q.anim_time * 225 - 90) * 3)) * 0.108"
-          ]
+          "scale": "1 + math.max(0, math.sin(q.anim_time * 225 - 90)) * math.max(0, math.sin((q.anim_time * 225 - 90) * 3)) * 0.108"
         },
         "sac_1": {
           "rotation": [
@@ -186,11 +162,7 @@
             0,
             "0 + math.sin(q.anim_time * 52 + 60) * 5"
           ],
-          "scale": [
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 130)) * math.max(0, math.sin((q.anim_time * 225 - 130) * 3)) * 0.108",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 130)) * math.max(0, math.sin((q.anim_time * 225 - 130) * 3)) * 0.108",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 130)) * math.max(0, math.sin((q.anim_time * 225 - 130) * 3)) * 0.108"
-          ]
+          "scale": "1 + math.max(0, math.sin(q.anim_time * 225 - 130)) * math.max(0, math.sin((q.anim_time * 225 - 130) * 3)) * 0.108"
         },
         "sac_2": {
           "rotation": [
@@ -198,11 +170,7 @@
             0,
             "0 + math.sin(q.anim_time * 52 + 120) * 5"
           ],
-          "scale": [
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 170)) * math.max(0, math.sin((q.anim_time * 225 - 170) * 3)) * 0.108",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 170)) * math.max(0, math.sin((q.anim_time * 225 - 170) * 3)) * 0.108",
-            "1 + math.max(0, math.sin(q.anim_time * 225 - 170)) * math.max(0, math.sin((q.anim_time * 225 - 170) * 3)) * 0.108"
-          ]
+          "scale": "1 + math.max(0, math.sin(q.anim_time * 225 - 170)) * math.max(0, math.sin((q.anim_time * 225 - 170) * 3)) * 0.108"
         }
       }
     },

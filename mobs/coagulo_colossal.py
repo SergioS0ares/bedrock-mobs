@@ -286,13 +286,13 @@ def movimentos():
     boia, vira, sobe = onda(1.6, 55), "math.clamp(q.target_y_rotation, -40, 40) * 0.4", "q.target_x_rotation * 0.25"
     parado = {                                               # pesado: boia devagar, o coração bate, a bocarra respira e tudo que pende balança atrasado
         "body": {"position": [0, boia, 0], "rotation": [f"{onda(1.6, 41)} + {sobe}", vira, onda(2, 33, 40)]}, "plumb": {"position": [0, boia, 0], "rotation": [sobe, vira, 0]},
-        "flesh": {"scale": [batida(.045, 0, 1)] * 3}, **{n: {"scale": [batida(.11, 50 + 25 * k, 1)] * 3} for k, n in enumerate(TUMORES)},
+        "flesh": {"scale": batida(.045, 0, 1)}, **{n: {"scale": batida(.11, 50 + 25 * k, 1)} for k, n in enumerate(TUMORES)},
         **{n: {"rotation": r} for n, r in _abre(f"3 + math.sin(q.anim_time * 70) * 3 + {batida(6, 30)}").items()},
         **{f"spout_{n}": {"scale": [batida(-.08, 30 + 40 * k, 1), batida(-.08, 30 + 40 * k, 1), batida(.1, 30 + 40 * k, 1)]} for k, n in enumerate(BICOS)},
         **{f"whip_{n}": {"rotation": [onda(6, 60, 80 * s), 0, onda(4, 47, 50 * s)]} for n, s in LADOS}, **{f"whip_mid_{n}": {"rotation": [onda(9, 60, 80 * s - 50), 0, onda(5, 47, 50 * s - 40)]} for n, s in LADOS},
         **{f"whip_tip_{n}": {"rotation": [onda(12, 60, 80 * s - 100), 0, 0]} for n, s in LADOS},
         **{f"vein_{i}": {"rotation": [f"{onda(6, 75, 70 * i)} - {sobe}", 0, onda(5, 58, 50 * i)]} for i in range(len(VEIAS))},
-        **{f"sac_{i}": {"rotation": [f"{onda(5, 66, 90 * i)} - {sobe}", 0, onda(5, 52, 60 * i)], "scale": [batida(.06, 90 + 40 * i, 1)] * 3} for i in range(len(BOLSAS))}}
+        **{f"sac_{i}": {"rotation": [f"{onda(5, 66, 90 * i)} - {sobe}", 0, onda(5, 52, 60 * i)], "scale": batida(.06, 90 + 40 * i, 1)} for i in range(len(BOLSAS))}}
     andar = {                                                # deita um pouco para a frente e arrasta tudo que pende
         "body": {"rotation": [10, 0, 0]}, **{f"whip_{n}": {"rotation": [22, 0, 0]} for n, _ in LADOS}, **{f"whip_mid_{n}": {"rotation": [20, 0, 0]} for n, _ in LADOS},
         **{f"vein_{i}": {"rotation": [18, 0, 0]} for i in range(len(VEIAS))}, **{f"sac_{i}": {"rotation": [14, 0, 0]} for i in range(len(BOLSAS))}}
