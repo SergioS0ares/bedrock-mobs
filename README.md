@@ -608,7 +608,7 @@ O corpo de cada mob já sai enxuto:
 - **Corpo simples de longe.** A mais de 24 blocos (16 no Golenzinho Corrompido, 32 no Zumbi Costurado, 40 nos chefes e nos maiores, como a Baleia) o jogo troca por um modelo com menos peças e o mesmo contorno.
 - **Material opaco e de um lado só.** O transparente, que é mais caro, fica só nas peças que têm furo na pintura, como a pele das asas do Phantom Boss e do filhote, o gelo da fornalha, o Vulto da Sombra, a chama do Olho Guloso e os trapos do Wendigo.
 - **Pinturas pequenas**, de 128x128 a 256x256 (a do Golem de Obsidiana é 128x512, com a mesma área), e uma só quando dois estados são iguais.
-- **Poucas contas para se mexer.** Em 45 dos 50 mobs as ações são só poses prontas, sem nenhuma conta por quadro. Parado ou andando são poucas: no Golem de Baú Duplo, no Golenzinho de Feno e no Zumbi Costurado, de 12 a 31. O mais pesado é o Feiticeiro Pillager, durante as ações dele.
+- **Poucas contas para se mexer.** Em 46 dos 50 mobs as ações são só poses prontas, sem nenhuma conta por quadro. Parado ou andando são poucas: no Golem de Baú Duplo, no Golenzinho de Feno e no Zumbi Costurado, de 12 a 31. O que muitas animações repetem é calculado uma vez só por quadro, no `pre_animation` do arquivo em `entity/`, como no Feiticeiro Pillager.
 - **De longe, menos movimento:** quem está parado deixa de respirar, e a fumaça some. Quem voa procura caminho de vez em quando, e não o tempo todo.
 
 | Mob | Faces, seis por cubo | De perto | De longe |
@@ -672,7 +672,7 @@ Ao pôr no seu mod:
 
 ## Mexer no Blockbench
 
-Abra `modelos/<mob>/<mob>.geo.json`, ponha a textura `modelos/<mob>/blockbench/*_opaca.png` e importe `<mob>.animation.json`. O que for mudado lá não volta para o código: `build.py` escreve por cima de `modelos/`. Salve a sua versão em outra pasta.
+Abra `modelos/<mob>/<mob>.geo.json`, ponha a textura `modelos/<mob>/blockbench/*_opaca.png` e importe `<mob>.animation.json`. O que for mudado lá não volta para o código: `build.py` escreve por cima de `modelos/`. Salve a sua versão em outra pasta. No Feiticeiro Pillager, ponha `v.agarra = 0` e `v.vira = 0` nas variáveis do Blockbench: no jogo, quem dá o valor delas é o arquivo em `entity/`.
 
 ## Mexer no código
 

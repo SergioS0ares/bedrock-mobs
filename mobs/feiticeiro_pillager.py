@@ -383,8 +383,10 @@ def _do_tronco(pivo, x, y, z):
 # de tempos em tempos, parado, a pata dá um repelão e agarra o cajado, e ele larga o que estava olhando e prende ela ali com a mão boa: quanto cada osso gira, e a janela,
 # que abre e fecha macia. Ela conta pela vida do bicho, e não pela animação, para as ações saberem dela e descontarem o mesmo giro; andando, ela nem abre.
 # No meio do caminho o antebraço ergue o cajado, para ele sair do chão e fincar de novo em vez de escorregar
-JANELA = "math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)"
-SEGURA = {"body": (4, 12, 0), "head": (f"14 - {OLHAR[0]}", f"-1 * {OLHAR[1]}", 0), "banner": (-9, 0, 0), "arm_right": (-64, -31, -29), "forearm_right": (f"50 - 80 * (1 - {JANELA})", 0, 0),
+JANELA, VIRA = "v.agarra", "v.vira"
+# as duas contas que as ações mais repetem: o jogo faz cada uma uma vez só por quadro, antes das animações, e elas leem o resultado
+CONTAS = {JANELA: "math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)", VIRA: OLHAR[1]}
+SEGURA = {"body": (4, 12, 0), "head": (f"14 - {OLHAR[0]}", f"-1 * {VIRA}", 0), "banner": (-9, 0, 0), "arm_right": (-64, -31, -29), "forearm_right": (f"50 - 80 * (1 - {JANELA})", 0, 0),
           "staff": (-4, -21, 23), "arm_left": (-39, 26, 35), "forearm_left": (25, 0, 0)}
 
 
@@ -405,7 +407,7 @@ def _acao(dura, ossos):
 def movimentos():
     treme = f"{JANELA} * math.sin(q.anim_time * 1900)"
     parado = {                                               # apoiado no cajado: respira curvado, a gaiola balança, e o braço que virou não fica quieto
-        "body": {"rotation": _segurando("body", (onda(.7, 60), 0, 0))}, "head": {"rotation": _segurando("head", OLHAR)}, "hood": {"rotation": [onda(.8, 60, 50), 0, 0]},
+        "body": {"rotation": _segurando("body", (onda(.7, 60), 0, 0))}, "head": {"rotation": _segurando("head", (OLHAR[0], VIRA, 0))}, "hood": {"rotation": [onda(.8, 60, 50), 0, 0]},
         "cloak": {"rotation": [onda(1.2, 60, 90), 0, 0]}, "cloak_low": {"rotation": [onda(2, 60, 40), 0, 0]}, "banner": {"rotation": _segurando("banner", (onda(2.5, 75), 0, onda(1.5, 50)))}, "gourd": {"rotation": [onda(2, 75, 60), 0, onda(3, 70, 30)]},
         "cage": {"rotation": [onda(4, 95), 0, onda(7, 80, 50)]}, "flame": {"scale": [onda(.12, 560, 0, 1), onda(.2, 430, 60, 1.05), onda(.12, 560, 0, 1)]},
         **{o: {"rotation": _segurando(o, (0, 0, 0))} for o in ("arm_right", "forearm_right", "staff")},
@@ -489,7 +491,7 @@ def movimentos():
 
 
 MOB = Mob(
-    nome="feiticeiro_pillager", titulo={"pt_BR": "Feiticeiro Pillager", "en_US": "Pillager Sorcerer"}, corpo=corpo, movimentos=movimentos, estados=("normal", "ritual"),
+    nome="feiticeiro_pillager", titulo={"pt_BR": "Feiticeiro Pillager", "en_US": "Pillager Sorcerer"}, corpo=corpo, movimentos=movimentos, contas=CONTAS, estados=("normal", "ritual"),
     faz="O feiticeiro dos pillagers: veste o couro de um devastador e transforma os colegas em devastadores. Quando bebe a poção, as runas do couro e os olhos dele acendem.",
     no_estado={"beber_pocao": "ritual"},
     acoes={"transformar": (TRANSFORMAR, "minecraft:totem_of_undying"), "rugir": (RUGIR, "minecraft:goat_horn"), "cajadada": (CAJADADA, "minecraft:stick"), "beber_pocao": (BEBER, "minecraft:glass_bottle")},

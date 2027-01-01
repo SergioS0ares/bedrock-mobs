@@ -226,6 +226,9 @@ def test_o_addon_so_cita_o_que_existe(mob):
     maquinas = a[f"RP/animation_controllers/{mob.nome}.animation_controllers.json"]["animation_controllers"]
     assert set(d["animations"].values()) <= set(anims) | set(maquinas)
     assert {k for t in d["scripts"]["animate"] for k in (t if isinstance(t, dict) else [t])} <= set(d["animations"])
+    # variável que ninguém escreve antes das animações dá erro no jogo
+    prontas = {linha.split(" = ")[0] for linha in d["scripts"].get("pre_animation", [])}
+    assert set(re.findall(r"\bv\.\w+", json.dumps(anims))) == prontas and all(linha.endswith(";") for linha in d["scripts"].get("pre_animation", []))
     assert all(f"RP/{t}.png" in texturas for t in d["textures"].values())
     assert sorted(f"RP/{t}.png" for t in a["RP/textures/textures_list.json"]) == sorted(texturas)
     corpos = {a[f"RP/models/entity/{mob.nome}{n}.geo.json"]["minecraft:geometry"][0]["description"]["identifier"] for n in ("", ".longe")}

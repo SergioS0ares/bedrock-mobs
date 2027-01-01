@@ -42,7 +42,7 @@ def conta(v):
     if not isinstance(v, str):
         return json.dumps(v)
     assert set(re.findall(r"math\.(\w+)", v)) <= FUNCOES, v
-    return re.sub(r"\bmath\.", "M.", re.sub(r"\bquery\.", "q.", v))
+    return re.sub(r"\bv\.", "q.v_", re.sub(r"\bmath\.", "M.", re.sub(r"\bquery\.", "q.", v)))
 
 
 def canal(c):
@@ -85,6 +85,6 @@ def escrever():
             "estados": m.estados, "nomes": [NOMES_DOS_ESTADOS.get(e, e) for e in m.estados], "esconde": {e: m.com_furado(o) for e, o in m.esconde.items()}, "repouso": m.repouso, "passeio": m.passeio, "noEstado": m.no_estado, "base": m.base, "voa": m.voa, "poses": m.poses, "fixo": m.fixo,
             "longe": m.longe, "peso": [m.peso()["perto"]["faces"], m.peso()["longe"]["faces"]],
             "acoes": [[a, NOMES_DAS_ACOES[a][0], ITENS[item.split(":")[1]] if item else "qualquer item", int(a in m.comeca_fora())] for a, (_, item) in m.acoes.items()]}
-        sai.append(json.dumps(dados, ensure_ascii=False, separators=(",", ":"))[:-1] + ",movimentos:{" + ",".join(f"{n}:{movimento(a)}" for n, a in m.movimentos().items()) + "}},")
+        sai.append(json.dumps(dados, ensure_ascii=False, separators=(",", ":"))[:-1] + ",movimentos:{" + ",".join(f"{n}:{movimento(a)}" for n, a in m.movimentos().items()) + "}" + (",contas:{" + ",".join(f"{conta(v)[2:]}:q=>{conta(c)}" for v, c in m.contas.items()) + "}" if m.contas else "") + "},")
     with open(os.path.join(RAIZ, "visualizador", "mobs.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(sai) + "\n];\n")

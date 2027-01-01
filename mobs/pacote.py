@@ -133,7 +133,7 @@ def visual(mob):
     descricao = {
         "identifier": mob.id, "materials": materiais(mob),
         "textures": {"default" if len(estados) == 1 else e: f"{PASTA}/{mob.textura_de(e)}" for e in estados},
-        "geometry": {"default": mob.modelo, "longe": f"{mob.modelo}.longe"}, "animations": animacoes, "scripts": {"animate": toca}, "render_controllers": [f"controller.render.{mob.nome}"],
+        "geometry": {"default": mob.modelo, "longe": f"{mob.modelo}.longe"}, "animations": animacoes, "scripts": {**({"pre_animation": [f"{v} = {conta};" for v, conta in mob.contas.items()]} if mob.contas else {}), "animate": toca}, "render_controllers": [f"controller.render.{mob.nome}"],
         "spawn_egg": {"base_color": mob.ovo[0], "overlay_color": mob.ovo[1]}}
     if mob.recebe:
         descricao["enable_attachables"] = True               # sem isto, o arco e o escudo não aparecem na mão dele

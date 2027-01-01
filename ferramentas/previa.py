@@ -50,6 +50,8 @@ def pose(mob, tocando, anda=0, **consultas):
         if a.get("loop") is True and a.get("animation_length"):
             t = t % a["animation_length"]
         vars_ = {"q.anim_time": t, "q.life_time": vida, "q.modified_distance_moved": anda, **{f"q.{k}": v for k, v in consultas.items()}}
+        for v, conta in mob.contas.items():
+            vars_[v] = avaliar(conta, vars_)
         for o, canais in a["bones"].items():
             for canal, valor in canais.items():
                 v = _na_hora(valor, t, vars_)

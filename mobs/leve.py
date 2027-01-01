@@ -20,7 +20,7 @@ NUNCA = json.load(open(ARQUIVO, encoding="utf-8")) if os.path.exists(ARQUIVO) el
 def marca(mob):
     """Impressão digital das formas e dos movimentos: se um deles mudar, a busca antiga não vale mais."""
     formas = [[b["name"], b.get("parent"), b["pivot"], b.get("rotation"), [[c.get(k) for k in ("origin", "size", "pivot", "rotation")] for c in b["cubes"]]] for b in mob.corpo(mob.estados[0])]
-    return hashlib.sha256(json.dumps([formas, mob.movimentos(), mob.esconde, mob.longe], sort_keys=True, default=float).encode()).hexdigest()[:16]
+    return hashlib.sha256(json.dumps([formas, mob.movimentos(), mob.esconde, mob.longe, *([mob.contas] if mob.contas else [])], sort_keys=True, default=float).encode()).hexdigest()[:16]
 
 
 def nunca_vistas(mob, corpo):

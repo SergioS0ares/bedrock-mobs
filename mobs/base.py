@@ -110,6 +110,7 @@ class Mob:
     titulo: dict                                # {"pt_BR": ..., "en_US": ...}
     corpo: object                               # corpo(estado) -> ossos
     movimentos: object                          # movimentos() -> {nome: animação}
+    contas: dict = field(default_factory=dict)  # {"v.nome": conta}: o que muitas animações repetem, feito uma vez só por quadro, antes delas
     densidade: float = 2                        # pontos de pintura por medida: 2 = textura 32x32, 1 = 16x16
     estados: tuple = ("normal",)                # pinturas diferentes no mesmo corpo
     acoes: dict = field(default_factory=dict)   # {nome: (segundos, item que mostra ela no addon de teste)}

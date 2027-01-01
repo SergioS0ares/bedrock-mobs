@@ -6,15 +6,15 @@
       "bones": {
         "body": {
           "rotation": [
-            "0 + math.sin(q.anim_time * 60 + 0) * 0.7 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-            "0 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+            "0 + math.sin(q.anim_time * 60 + 0) * 0.7 + v.agarra * (4)",
+            "0 + v.agarra * (12)",
             0
           ]
         },
         "head": {
           "rotation": [
-            "q.target_x_rotation * 0.6 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-            "math.clamp(q.target_y_rotation, -55, 55) * 0.7 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+            "q.target_x_rotation * 0.6 + v.agarra * (14 - q.target_x_rotation * 0.6)",
+            "v.vira + v.agarra * (-1 * v.vira)",
             0
           ]
         },
@@ -41,7 +41,7 @@
         },
         "banner": {
           "rotation": [
-            "0 + math.sin(q.anim_time * 75 + 0) * 2.5 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-9)",
+            "0 + math.sin(q.anim_time * 75 + 0) * 2.5 + v.agarra * (-9)",
             0,
             "0 + math.sin(q.anim_time * 50 + 0) * 1.5"
           ]
@@ -69,35 +69,35 @@
         },
         "arm_right": {
           "rotation": [
-            "0 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-            "0 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-            "0 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+            "0 + v.agarra * (-64)",
+            "0 + v.agarra * (-31)",
+            "0 + v.agarra * (-29)"
           ]
         },
         "forearm_right": {
           "rotation": [
-            "0 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+            "0 + v.agarra * (50 - 80 * (1 - v.agarra))",
             0,
             0
           ]
         },
         "staff": {
           "rotation": [
-            "0 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-            "0 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-            "0 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+            "0 + v.agarra * (-4)",
+            "0 + v.agarra * (-21)",
+            "0 + v.agarra * (23)"
           ]
         },
         "arm_left": {
           "rotation": [
-            "0 + math.sin(q.anim_time * 60 + 120) * 1.2 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * math.sin(q.anim_time * 1900) * 1.5 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-            "0 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-            "0 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+            "0 + math.sin(q.anim_time * 60 + 120) * 1.2 + v.agarra * math.sin(q.anim_time * 1900) * 1.5 + v.agarra * (-39)",
+            "0 + v.agarra * (26)",
+            "0 + v.agarra * (35)"
           ]
         },
         "forearm_left": {
           "rotation": [
-            "math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * math.sin(q.anim_time * 1900) * 2 + math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+            "v.agarra * math.sin(q.anim_time * 1900) * 2 + v.agarra * (25)",
             0,
             0
           ]
@@ -222,24 +222,24 @@
             },
             "0.50": {
               "post": [
-                "-12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "14 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "-12 - v.agarra * (4)",
+                "14 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.72": {
               "post": [
-                "20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "20 - v.agarra * (4)",
+                "-8 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.10": {
               "post": [
-                "18 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "18 - v.agarra * (4)",
+                "-8 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
@@ -308,24 +308,24 @@
             },
             "0.50": {
               "post": [
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "-10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-8 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "-10 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.72": {
               "post": [
-                "-14 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-14 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "8 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.10": {
               "post": [
-                "-14 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-14 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "8 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
@@ -404,33 +404,33 @@
             },
             "0.50": {
               "post": [
-                "-86 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-86 - v.agarra * (-64)",
+                "5 - v.agarra * (-31)",
+                "-12 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.72": {
               "post": [
-                "-36 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "-7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-36 - v.agarra * (-64)",
+                "-7 - v.agarra * (-31)",
+                "-10 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.82": {
               "post": [
-                "-36 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "-7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-36 - v.agarra * (-64)",
+                "-7 - v.agarra * (-31)",
+                "-10 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.10": {
               "post": [
-                "-31 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-31 - v.agarra * (-64)",
+                "-8 - v.agarra * (-31)",
+                "-10 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
@@ -456,7 +456,7 @@
             },
             "0.50": {
               "post": [
-                "16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "16 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -464,7 +464,7 @@
             },
             "0.72": {
               "post": [
-                "-7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "-7 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -472,7 +472,7 @@
             },
             "1.10": {
               "post": [
-                "-10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "-10 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -500,33 +500,33 @@
             },
             "0.50": {
               "post": [
-                "53 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "29 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "53 - v.agarra * (-4)",
+                "1 - v.agarra * (-21)",
+                "29 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.72": {
               "post": [
-                "113 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "-30 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "6 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "113 - v.agarra * (-4)",
+                "-30 - v.agarra * (-21)",
+                "6 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.82": {
               "post": [
-                "111 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "-30 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "6 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "111 - v.agarra * (-4)",
+                "-30 - v.agarra * (-21)",
+                "6 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.10": {
               "post": [
-                "114 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "-31 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "114 - v.agarra * (-4)",
+                "-31 - v.agarra * (-21)",
+                "5 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
@@ -586,7 +586,7 @@
             },
             "0.20": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-9)",
+                "0 - v.agarra * (-9)",
                 0,
                 0
               ],
@@ -594,7 +594,7 @@
             },
             "1.50": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-9)",
+                "0 - v.agarra * (-9)",
                 0,
                 0
               ],
@@ -674,25 +674,25 @@
             },
             "0.50": {
               "post": [
-                "-40 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-40 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-20 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.72": {
               "post": [
-                "50 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-24 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "50 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-24 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.10": {
               "post": [
-                "44 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-22 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "44 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-22 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
@@ -718,7 +718,7 @@
             },
             "0.50": {
               "post": [
-                "-30 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-30 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -726,7 +726,7 @@
             },
             "0.72": {
               "post": [
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-8 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -734,7 +734,7 @@
             },
             "1.10": {
               "post": [
-                "-10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-10 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -935,24 +935,24 @@
             },
             "0.45": {
               "post": [
-                "-12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "-12 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.70": {
               "post": [
-                "8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "8 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.60": {
               "post": [
-                "6 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "6 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
@@ -1021,56 +1021,56 @@
             },
             "0.45": {
               "post": [
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-16 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.70": {
               "post": [
-                "-26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "-7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-26 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "-7 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.90": {
               "post": [
-                "-26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-26 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "7 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.10": {
               "post": [
-                "-26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "-7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-26 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "-7 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.30": {
               "post": [
-                "-26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-26 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "7 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.50": {
               "post": [
-                "-26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "-7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-26 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "-7 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.75": {
               "post": [
-                "-10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-10 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
@@ -1261,49 +1261,49 @@
             },
             "0.45": {
               "post": [
-                "-20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "-2 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-20 - v.agarra * (-64)",
+                "-2 - v.agarra * (-31)",
+                "-1 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.70": {
               "post": [
-                "23 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "46 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "35 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "23 - v.agarra * (-64)",
+                "46 - v.agarra * (-31)",
+                "35 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.95": {
               "post": [
-                "26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "46 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "35 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "26 - v.agarra * (-64)",
+                "46 - v.agarra * (-31)",
+                "35 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.15": {
               "post": [
-                "20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "46 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "35 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "20 - v.agarra * (-64)",
+                "46 - v.agarra * (-31)",
+                "35 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.35": {
               "post": [
-                "26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "46 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "35 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "26 - v.agarra * (-64)",
+                "46 - v.agarra * (-31)",
+                "35 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.55": {
               "post": [
-                "20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "46 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "35 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "20 - v.agarra * (-64)",
+                "46 - v.agarra * (-31)",
+                "35 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
@@ -1329,7 +1329,7 @@
             },
             "0.45": {
               "post": [
-                "17 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "17 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -1337,7 +1337,7 @@
             },
             "0.70": {
               "post": [
-                "-5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "-5 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -1345,7 +1345,7 @@
             },
             "1.55": {
               "post": [
-                "-5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "-5 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -1373,25 +1373,25 @@
             },
             "0.45": {
               "post": [
-                "18 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "-1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "18 - v.agarra * (-4)",
+                "-1 - v.agarra * (-21)",
+                "8 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.70": {
               "post": [
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "21 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "-58 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "-8 - v.agarra * (-4)",
+                "21 - v.agarra * (-21)",
+                "-58 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.55": {
               "post": [
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "21 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "-58 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "-8 - v.agarra * (-4)",
+                "21 - v.agarra * (-21)",
+                "-58 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
@@ -1485,89 +1485,89 @@
             },
             "0.45": {
               "post": [
-                "-47 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "13 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-47 - v.agarra * (-39)",
+                "13 - v.agarra * (26)",
+                "5 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.70": {
               "post": [
-                "-40 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-40 - v.agarra * (-39)",
+                "8 - v.agarra * (26)",
+                "-16 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.80": {
               "post": [
-                "-26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "36 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-23 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-26 - v.agarra * (-39)",
+                "36 - v.agarra * (26)",
+                "-23 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.90": {
               "post": [
-                "-40 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-40 - v.agarra * (-39)",
+                "8 - v.agarra * (26)",
+                "-16 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.00": {
               "post": [
-                "-26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "36 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-23 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-26 - v.agarra * (-39)",
+                "36 - v.agarra * (26)",
+                "-23 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.10": {
               "post": [
-                "-40 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-40 - v.agarra * (-39)",
+                "8 - v.agarra * (26)",
+                "-16 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.20": {
               "post": [
-                "-26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "36 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-23 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-26 - v.agarra * (-39)",
+                "36 - v.agarra * (26)",
+                "-23 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.30": {
               "post": [
-                "-40 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-40 - v.agarra * (-39)",
+                "8 - v.agarra * (26)",
+                "-16 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.40": {
               "post": [
-                "-26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "36 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-23 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-26 - v.agarra * (-39)",
+                "36 - v.agarra * (26)",
+                "-23 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.50": {
               "post": [
-                "-40 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-40 - v.agarra * (-39)",
+                "8 - v.agarra * (26)",
+                "-16 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.75": {
               "post": [
-                "-14 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "2 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-2 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-14 - v.agarra * (-39)",
+                "2 - v.agarra * (26)",
+                "-2 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
@@ -1593,7 +1593,7 @@
             },
             "0.45": {
               "post": [
-                "-40 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-40 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -1601,7 +1601,7 @@
             },
             "0.70": {
               "post": [
-                "-66 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-66 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -1609,7 +1609,7 @@
             },
             "0.80": {
               "post": [
-                "-77 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-77 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -1617,7 +1617,7 @@
             },
             "0.90": {
               "post": [
-                "-66 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-66 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -1625,7 +1625,7 @@
             },
             "1.00": {
               "post": [
-                "-77 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-77 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -1633,7 +1633,7 @@
             },
             "1.10": {
               "post": [
-                "-66 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-66 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -1641,7 +1641,7 @@
             },
             "1.20": {
               "post": [
-                "-77 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-77 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -1649,7 +1649,7 @@
             },
             "1.30": {
               "post": [
-                "-66 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-66 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -1657,7 +1657,7 @@
             },
             "1.40": {
               "post": [
-                "-77 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-77 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -1665,7 +1665,7 @@
             },
             "1.50": {
               "post": [
-                "-66 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-66 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -1673,7 +1673,7 @@
             },
             "1.75": {
               "post": [
-                "-34 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-34 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -1813,7 +1813,7 @@
             },
             "0.20": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-9)",
+                "0 - v.agarra * (-9)",
                 0,
                 0
               ],
@@ -1821,7 +1821,7 @@
             },
             "2.10": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-9)",
+                "0 - v.agarra * (-9)",
                 0,
                 0
               ],
@@ -2038,64 +2038,64 @@
             },
             "0.14": {
               "post": [
-                "10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "-10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "10 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "-10 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.45": {
               "post": [
-                "-26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-26 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.68": {
               "post": [
-                "-30 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-30 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.90": {
               "post": [
-                "-34 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-34 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.15": {
               "post": [
-                "-6 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-6 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.35": {
               "post": [
-                "6 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "6 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.65": {
               "post": [
-                "-14 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-14 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "2.30": {
               "post": [
-                "-12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-12 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
@@ -2122,88 +2122,88 @@
             },
             "0.20": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "0 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.40": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "0 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.55": {
               "post": [
-                "-9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "-9 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 -3
               ],
               "lerp_mode": "catmullrom"
             },
             "1.65": {
               "post": [
-                "-9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "-9 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 3
               ],
               "lerp_mode": "catmullrom"
             },
             "1.75": {
               "post": [
-                "-9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "-9 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 -3
               ],
               "lerp_mode": "catmullrom"
             },
             "1.85": {
               "post": [
-                "-9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "-9 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 3
               ],
               "lerp_mode": "catmullrom"
             },
             "1.95": {
               "post": [
-                "-9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "-9 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 -3
               ],
               "lerp_mode": "catmullrom"
             },
             "2.05": {
               "post": [
-                "-9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "-9 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 3
               ],
               "lerp_mode": "catmullrom"
             },
             "2.15": {
               "post": [
-                "-9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "-9 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 -3
               ],
               "lerp_mode": "catmullrom"
             },
             "2.25": {
               "post": [
-                "-9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "-9 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 3
               ],
               "lerp_mode": "catmullrom"
             },
             "2.45": {
               "post": [
-                "-3 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "-3 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
@@ -2272,129 +2272,129 @@
             },
             "0.14": {
               "post": [
-                "46 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "46 - v.agarra * (-39)",
+                "26 - v.agarra * (26)",
+                "7 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.28": {
               "post": [
-                "-2 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "18 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-2 - v.agarra * (-39)",
+                "18 - v.agarra * (26)",
+                "-7 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.45": {
               "post": [
-                "-38 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "23 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-13 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-38 - v.agarra * (-39)",
+                "23 - v.agarra * (26)",
+                "-13 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.68": {
               "post": [
-                "-42 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "23 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-11 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-42 - v.agarra * (-39)",
+                "23 - v.agarra * (26)",
+                "-11 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.90": {
               "post": [
-                "-47 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "23 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-47 - v.agarra * (-39)",
+                "23 - v.agarra * (26)",
+                "-9 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.15": {
               "post": [
-                "-2 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "18 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-2 - v.agarra * (-39)",
+                "18 - v.agarra * (26)",
+                "-7 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.35": {
               "post": [
-                "46 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "26 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "46 - v.agarra * (-39)",
+                "26 - v.agarra * (26)",
+                "7 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.55": {
               "post": [
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-16 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-20 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.65": {
               "post": [
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-8 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-20 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.75": {
               "post": [
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-16 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-20 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.85": {
               "post": [
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-8 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-20 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.95": {
               "post": [
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-16 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-20 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.05": {
               "post": [
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-8 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-20 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.15": {
               "post": [
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-16 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-20 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.25": {
               "post": [
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-8 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-20 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.50": {
               "post": [
-                "-4 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-6 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-4 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-6 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
@@ -2420,7 +2420,7 @@
             },
             "0.14": {
               "post": [
-                "-55 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-55 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2428,7 +2428,7 @@
             },
             "0.28": {
               "post": [
-                "-48 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-48 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2436,7 +2436,7 @@
             },
             "0.45": {
               "post": [
-                "-75 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-75 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2444,7 +2444,7 @@
             },
             "0.68": {
               "post": [
-                "-75 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-75 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2452,7 +2452,7 @@
             },
             "0.90": {
               "post": [
-                "-74 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-74 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2460,7 +2460,7 @@
             },
             "1.15": {
               "post": [
-                "-48 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-48 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2468,7 +2468,7 @@
             },
             "1.35": {
               "post": [
-                "-55 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-55 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2476,7 +2476,7 @@
             },
             "1.55": {
               "post": [
-                "-42 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-42 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2484,7 +2484,7 @@
             },
             "1.65": {
               "post": [
-                "-58 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-58 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2492,7 +2492,7 @@
             },
             "1.75": {
               "post": [
-                "-42 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-42 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2500,7 +2500,7 @@
             },
             "1.85": {
               "post": [
-                "-58 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-58 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2508,7 +2508,7 @@
             },
             "1.95": {
               "post": [
-                "-42 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-42 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2516,7 +2516,7 @@
             },
             "2.05": {
               "post": [
-                "-58 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-58 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2524,7 +2524,7 @@
             },
             "2.15": {
               "post": [
-                "-42 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-42 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2532,7 +2532,7 @@
             },
             "2.25": {
               "post": [
-                "-58 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-58 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2540,7 +2540,7 @@
             },
             "2.50": {
               "post": [
-                "-10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-10 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -2568,89 +2568,89 @@
             },
             "0.20": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "0 - v.agarra * (-64)",
+                "0 - v.agarra * (-31)",
+                "0 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.40": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "0 - v.agarra * (-64)",
+                "0 - v.agarra * (-31)",
+                "0 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.55": {
               "post": [
-                "-13 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "-5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-13 - v.agarra * (-64)",
+                "-5 - v.agarra * (-31)",
+                "0 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.65": {
               "post": [
-                "-13 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "-5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-4 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-13 - v.agarra * (-64)",
+                "-5 - v.agarra * (-31)",
+                "-4 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.75": {
               "post": [
-                "-13 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "-5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-13 - v.agarra * (-64)",
+                "-5 - v.agarra * (-31)",
+                "0 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.85": {
               "post": [
-                "-13 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "-5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-4 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-13 - v.agarra * (-64)",
+                "-5 - v.agarra * (-31)",
+                "-4 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.95": {
               "post": [
-                "-13 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "-5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-13 - v.agarra * (-64)",
+                "-5 - v.agarra * (-31)",
+                "0 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.05": {
               "post": [
-                "-13 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "-5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-4 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-13 - v.agarra * (-64)",
+                "-5 - v.agarra * (-31)",
+                "-4 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.15": {
               "post": [
-                "-13 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "-5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-13 - v.agarra * (-64)",
+                "-5 - v.agarra * (-31)",
+                "0 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.25": {
               "post": [
-                "-13 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "-5 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-4 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-13 - v.agarra * (-64)",
+                "-5 - v.agarra * (-31)",
+                "-4 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.50": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "0 - v.agarra * (-64)",
+                "0 - v.agarra * (-31)",
+                "0 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
@@ -2676,7 +2676,7 @@
             },
             "0.20": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "0 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -2684,7 +2684,7 @@
             },
             "1.40": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "0 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -2692,7 +2692,7 @@
             },
             "1.65": {
               "post": [
-                "19 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "19 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -2700,7 +2700,7 @@
             },
             "2.25": {
               "post": [
-                "19 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "19 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -2708,7 +2708,7 @@
             },
             "2.50": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "0 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -3084,7 +3084,7 @@
             },
             "0.20": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-9)",
+                "0 - v.agarra * (-9)",
                 0,
                 0
               ],
@@ -3092,7 +3092,7 @@
             },
             "2.50": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-9)",
+                "0 - v.agarra * (-9)",
                 0,
                 0
               ],
@@ -3120,17 +3120,17 @@
             },
             "0.20": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "0 - v.agarra * (-4)",
+                "0 - v.agarra * (-21)",
+                "0 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.50": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "0 - v.agarra * (-4)",
+                "0 - v.agarra * (-21)",
+                "0 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
@@ -3161,56 +3161,56 @@
             },
             "0.40": {
               "post": [
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "-8 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.60": {
               "post": [
-                "9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "9 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.72": {
               "post": [
-                "7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "7 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.95": {
               "post": [
-                "12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "12 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "2.00": {
               "post": [
-                "12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "12 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "2.90": {
               "post": [
-                "12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "12 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "3.25": {
               "post": [
-                "3 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (12)",
+                "3 - v.agarra * (4)",
+                "0 - v.agarra * (12)",
                 0
               ],
               "lerp_mode": "catmullrom"
@@ -3295,48 +3295,48 @@
             },
             "0.40": {
               "post": [
-                "-10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-10 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.60": {
               "post": [
-                "10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "10 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "0.95": {
               "post": [
-                "2 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "2 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "1.90": {
               "post": [
-                "8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "8 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "2.60": {
               "post": [
-                "-10 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-10 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
             },
             "2.90": {
               "post": [
-                "-12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (14 - q.target_x_rotation * 0.6)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-1 * math.clamp(q.target_y_rotation, -55, 55) * 0.7)",
+                "-12 - v.agarra * (14 - q.target_x_rotation * 0.6)",
+                "0 - v.agarra * (-1 * v.vira)",
                 0
               ],
               "lerp_mode": "catmullrom"
@@ -3431,57 +3431,57 @@
             },
             "0.40": {
               "post": [
-                "-31 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-2 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-31 - v.agarra * (-64)",
+                "12 - v.agarra * (-31)",
+                "-2 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.60": {
               "post": [
-                "-7 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "13 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-4 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-7 - v.agarra * (-64)",
+                "13 - v.agarra * (-31)",
+                "-4 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.72": {
               "post": [
-                "-9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "13 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-4 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-9 - v.agarra * (-64)",
+                "13 - v.agarra * (-31)",
+                "-4 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.95": {
               "post": [
-                "-68 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "2 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-6 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-68 - v.agarra * (-64)",
+                "2 - v.agarra * (-31)",
+                "-6 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.90": {
               "post": [
-                "-68 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "2 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-6 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-68 - v.agarra * (-64)",
+                "2 - v.agarra * (-31)",
+                "-6 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.50": {
               "post": [
-                "-74 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-74 - v.agarra * (-64)",
+                "8 - v.agarra * (-31)",
+                "-8 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.90": {
               "post": [
-                "-74 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-64)",
-                "8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-31)",
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-29)"
+                "-74 - v.agarra * (-64)",
+                "8 - v.agarra * (-31)",
+                "-8 - v.agarra * (-29)"
               ],
               "lerp_mode": "catmullrom"
             },
@@ -3507,7 +3507,7 @@
             },
             "0.40": {
               "post": [
-                "-4 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "-4 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -3515,7 +3515,7 @@
             },
             "0.60": {
               "post": [
-                "-9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "-9 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -3523,7 +3523,7 @@
             },
             "0.72": {
               "post": [
-                "-9 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "-9 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -3531,7 +3531,7 @@
             },
             "0.95": {
               "post": [
-                "12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "12 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -3539,7 +3539,7 @@
             },
             "1.90": {
               "post": [
-                "12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "12 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -3547,7 +3547,7 @@
             },
             "2.50": {
               "post": [
-                "4 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "4 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -3555,7 +3555,7 @@
             },
             "2.90": {
               "post": [
-                "4 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (50 - 80 * (1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4)))",
+                "4 - v.agarra * (50 - 80 * (1 - v.agarra))",
                 0,
                 0
               ],
@@ -3583,57 +3583,57 @@
             },
             "0.40": {
               "post": [
-                "54 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "-2 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "54 - v.agarra * (-4)",
+                "-2 - v.agarra * (-21)",
+                "20 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.60": {
               "post": [
-                "11 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "-1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "11 - v.agarra * (-4)",
+                "1 - v.agarra * (-21)",
+                "-1 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.72": {
               "post": [
-                "15 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "1 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "15 - v.agarra * (-4)",
+                "0 - v.agarra * (-21)",
+                "1 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.95": {
               "post": [
-                "107 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "19 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "107 - v.agarra * (-4)",
+                "-16 - v.agarra * (-21)",
+                "19 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.90": {
               "post": [
-                "107 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "19 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "107 - v.agarra * (-4)",
+                "-16 - v.agarra * (-21)",
+                "19 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.50": {
               "post": [
-                "114 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "21 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "114 - v.agarra * (-4)",
+                "-16 - v.agarra * (-21)",
+                "21 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.90": {
               "post": [
-                "114 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-4)",
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-21)",
-                "21 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (23)"
+                "114 - v.agarra * (-4)",
+                "-16 - v.agarra * (-21)",
+                "21 - v.agarra * (23)"
               ],
               "lerp_mode": "catmullrom"
             },
@@ -3803,49 +3803,49 @@
             },
             "0.40": {
               "post": [
-                "30 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-14 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "30 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-14 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.60": {
               "post": [
-                "20 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-18 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "20 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-18 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "0.95": {
               "post": [
-                "-70 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-14 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-70 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-14 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "1.90": {
               "post": [
-                "-74 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-74 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-12 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.40": {
               "post": [
-                "-88 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-16 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-88 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-16 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
             "2.90": {
               "post": [
-                "-84 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-39)",
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (26)",
-                "-14 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (35)"
+                "-84 - v.agarra * (-39)",
+                "0 - v.agarra * (26)",
+                "-14 - v.agarra * (35)"
               ],
               "lerp_mode": "catmullrom"
             },
@@ -3871,7 +3871,7 @@
             },
             "0.40": {
               "post": [
-                "-30 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-30 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -3879,7 +3879,7 @@
             },
             "0.95": {
               "post": [
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-8 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -3887,7 +3887,7 @@
             },
             "1.90": {
               "post": [
-                "-12 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-12 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -3895,7 +3895,7 @@
             },
             "2.40": {
               "post": [
-                "-4 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-4 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -3903,7 +3903,7 @@
             },
             "2.90": {
               "post": [
-                "-8 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (25)",
+                "-8 - v.agarra * (25)",
                 0,
                 0
               ],
@@ -4909,7 +4909,7 @@
             },
             "0.20": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-9)",
+                "0 - v.agarra * (-9)",
                 0,
                 0
               ],
@@ -4917,7 +4917,7 @@
             },
             "3.30": {
               "post": [
-                "0 - math.sin(math.clamp(2.2 - math.abs(math.mod(q.life_time, 8) - 6.5) * 1.6, 0, 1) * 90) * math.max(0, 1 - q.modified_move_speed * 4) * (-9)",
+                "0 - v.agarra * (-9)",
                 0,
                 0
               ],
