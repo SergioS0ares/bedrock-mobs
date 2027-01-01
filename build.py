@@ -60,7 +60,7 @@ def modelos_soltos():
     for b in BLOCOS:                                         # de bloco, uma geometria por passo; as cores já são opacas
         for caminho, dados in {**b.arquivos(), **b.texturas()}.items():
             if caminho.startswith(("RP/models/", "RP/textures/blocks/")):
-                gravar(MODELOS, f"{b.NOME}/{os.path.basename(caminho)}", dados)
+                gravar(MODELOS, f"{b.NOME}/{os.path.basename(caminho)}", dados, junto=True)
 
 
 def scripts():

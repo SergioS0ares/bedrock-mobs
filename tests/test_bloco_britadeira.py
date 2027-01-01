@@ -11,7 +11,7 @@ import pytest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import test_mobs as geral  # noqa: E402
 from test_mobs import RAIZ, previa  # noqa: E402
-from mobs import MOBS, pacote  # noqa: E402
+from mobs import BLOCOS, MOBS, pacote  # noqa: E402
 from mobs import bloco_britadeira as b  # noqa: E402
 
 PASSOS = range(b.PASSOS + 1)
@@ -67,7 +67,7 @@ def test_so_da_sinal_batendo():
 def test_o_addon_so_cita_o_que_existe():
     a, t = pacote.arquivos(), pacote.texturas()
     modelos = {g["description"]["identifier"] for c, d in a.items() if c.startswith("RP/models/blocks/") for g in d["minecraft:geometry"]}
-    assert modelos == {b.modelo(p) for p in PASSOS}
+    assert {b.modelo(p) for p in PASSOS} <= modelos
     terreno = a["RP/textures/terrain_texture.json"]["texture_data"]
     tintas = COMPONENTES["components"]["minecraft:material_instances"]
     assert all(f"RP/{terreno[i['texture']]['textures']}.png" in t for i in tintas.values())
@@ -128,4 +128,4 @@ def test_a_pagina_tem_as_cores_de_todos():
     """Sem as cores de fundo de um deles, a página abre vazia."""
     with open(os.path.join(RAIZ, "visualizador", "index.html"), encoding="utf-8") as f:
         pagina = f.read()
-    assert not [m.nome for m in (*MOBS, b.MODELO) if f'"{m.nome.replace("_", "-")}": [' not in pagina]
+    assert not [m.nome for m in (*MOBS, *(x.MODELO for x in BLOCOS)) if f'"{m.nome.replace("_", "-")}": [' not in pagina]

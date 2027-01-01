@@ -5,9 +5,8 @@ e o sinal some. Cada passo dura meio segundo, e o volante anda um oitavo de volt
 (`pose`), e quem troca de passo é o scripts/bloco_britadeira.js. Assim não há entidade junto dele, e parado ele não custa quase nada."""
 import math
 
-from PIL import Image
-
-from .base import DONO, LADOS, Mob, _encaixa, anel, cubo as c, osso, sempre
+from . import blocos
+from .base import DONO, Mob, anel, cubo as c, osso, sempre
 from .britadeira import FERRO_MOTOR, LATAO, PEDRA, PEDREGULHO, REDSTONE, VIDRO, boca, brasa, cano, carcaca, cravo, haste, latao, mostrador, no, pano, ponteiro, punho, sapata, tabua, trilho, valvula, vigia
 from .tinta import nada, onde
 
@@ -122,60 +121,20 @@ MODELO = Mob(nome=NOME, titulo=TITULO, corpo=corpo, movimentos=movimentos, estad
 
 # ---------- o bloco ----------
 
-def folha():
-    """({(osso, cubo, lado): canto na folha}, a folha). As faces iguais dividem a pintura, e cada uma tem uma beira repetida em volta, para a cor da vizinha não vazar de longe."""
-    ossos, pintura = MODELO.montado()
-    faces = {(b["name"], i, lado): pintura.crop((*uv["uv"], uv["uv"][0] + uv["uv_size"][0], uv["uv"][1] + uv["uv_size"][1])) for b in ossos for i, cubo in enumerate(b.get("cubes", [])) for lado, uv in cubo["uv"].items()}
-    dono = {}
-    for quem, img in faces.items():
-        dono.setdefault((img.size, img.tobytes()), quem)
-    for tamanho in (64, 128, 256):
-        unicas = [(q, faces[q].width + 2, faces[q].height + 2) for q in dono.values()]
-        lugar, alto = _encaixa(unicas, tamanho)
-        if alto <= tamanho:
-            break
-    sai = Image.new("RGB", (tamanho, tamanho), FERRO_MOTOR[1])
-    for q, (x, y, w, h) in lugar.items():
-        img = faces[q].convert("RGB")
-        for a, b in ((0, 0), (2, 0), (0, 2), (2, 2), (1, 0), (0, 1), (2, 1), (1, 2), (1, 1)):
-            sai.paste(img, (x + a, y + b))
-    return {q: tuple(v + 1 for v in lugar[dono[img.size, img.tobytes()]][:2]) for q, img in faces.items()}, sai
-
-
-def _no_lugar(cubo, pivo, mexe):
-    """O cubo já na pose: o giro do osso soma no dele, porque os dois são no mesmo eixo e em volta do mesmo ponto."""
-    sai = {k: v for k, v in cubo.items() if k != "uv"}
-    sobe, gira = mexe.get("position", [0, 0, 0]), mexe.get("rotation")
-    for k in ("origin", "pivot"):
-        if k in sai:
-            sai[k] = [round(a + b, 3) for a, b in zip(sai[k], sobe)]
-    if gira and any(gira):
-        assert cubo.get("pivot", list(pivo)) == list(pivo)
-        sai |= {"pivot": list(pivo), "rotation": [(a + b) % 360 for a, b in zip(cubo.get("rotation", [0, 0, 0]), gira)]}
-    return sai
-
-
 def modelo(passo):
     return f"geometry.{NOME}_{passo}"
 
 
+def folha():
+    return blocos.folha(MODELO)
+
+
 def geometria(passo, lugares, tamanho):
-    cubos = []
-    for b in MODELO.montado()[0]:
-        if b["name"] in escondidos(passo):
-            continue
-        for i, cubo in enumerate(b.get("cubes", [])):
-            acesa = {"material_instance": "brasa"} if b["name"] in ("brasa", "clarao") else {}
-            uv = {lado: {"uv": list(lugares[b["name"], i, lado]), "uv_size": f["uv_size"], **acesa} for lado, f in cubo["uv"].items()}
-            cubos.append({**_no_lugar(cubo, b["pivot"], pose(passo).get(b["name"], {})), "uv": uv})
-    return {"format_version": "1.16.0", "minecraft:geometry": [{
-        "description": {"identifier": modelo(passo), "texture_width": tamanho, "texture_height": tamanho, "visible_bounds_width": 2, "visible_bounds_height": 2, "visible_bounds_offset": [0, .5, 0]},
-        "bones": [{"name": "bloco", "pivot": [0, 0, 0], "cubes": cubos}]}]}
+    return blocos.geometria(MODELO, modelo(passo), pose(passo), escondidos(passo), lugares, tamanho)
 
 
 def bloco():
-    pele = {"texture": f"{DONO}_{NOME}", "render_method": "opaque"}
-    tintas = {"*": pele, "brasa": {**pele, "face_dimming": False, "ambient_occlusion": False}}
+    tintas = blocos.tintas(NOME)
     def quando(passo):
         # a geometria e a pintura andam juntas: o jogo recusa uma sem a outra
         sai = {"minecraft:geometry": {"identifier": modelo(passo)}, "minecraft:material_instances": tintas, "minecraft:light_emission": LUZ}
@@ -196,9 +155,7 @@ TEXTOS = {lingua: f"tile.{ID}.name={nome}" for lingua, nome in TITULO.items()}
 
 def arquivos():
     lugares, pintura = folha()
-    return {f"BP/blocks/{NOME}.json": bloco(), **{f"RP/models/blocks/{NOME}_{p}.geo.json": geometria(p, lugares, pintura.width) for p in range(PASSOS + 1)},
-            "RP/blocks.json": {"format_version": [1, 1, 0], ID: {"sound": "metal"}},
-            "RP/textures/terrain_texture.json": {"resource_pack_name": DONO, "texture_name": "atlas.terrain", "padding": 8, "num_mip_levels": 4, "texture_data": {f"{DONO}_{NOME}": {"textures": f"textures/blocks/{NOME}"}}}}
+    return {f"BP/blocks/{NOME}.json": bloco(), **{f"RP/models/blocks/{NOME}_{p}.geo.json": geometria(p, lugares, pintura.width) for p in range(PASSOS + 1)}}
 
 
 def texturas():

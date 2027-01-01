@@ -5,7 +5,7 @@ Aqui não tem luta nem mecânica: é para ver o corpo, a pintura e os movimentos
 import numpy as np
 from PIL import Image
 
-from . import BLOCOS, MOBS
+from . import BLOCOS, MOBS, blocos
 from .base import DONO
 from .tinta import Tela  # noqa: F401  (quem só quer pintar importa daqui)
 
@@ -289,8 +289,10 @@ def arquivos(*mobs):
                 f"RP/animations/{m.nome}.animation.json": m.animacoes(), f"RP/animation_controllers/{m.nome}.animation_controllers.json": controles(m), f"RP/render_controllers/{m.nome}.render_controllers.json": desenho(m)}
     for pack in ("BP", "RP"):
         sai |= {f"{pack}/texts/{lingua}.lang": textos(lingua) for lingua in ("pt_BR", "en_US")} | {f"{pack}/texts/languages.json": ["pt_BR", "en_US"]}
-    for b in () if mobs else BLOCOS:
-        sai |= b.arquivos()
+    if not mobs:
+        sai |= blocos.comuns(BLOCOS)
+        for b in BLOCOS:
+            sai |= b.arquivos()
     return sai
 
 

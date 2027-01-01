@@ -1,6 +1,6 @@
 # Mobs 3D para Minecraft Bedrock
 
-Cinquenta mobs (e um bloco de redstone) com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. As exceções são o Golem de Magnetita, o inventário do Golem de Baú Duplo e o Bloco Britadeira (veja abaixo).
+Cinquenta mobs (e dois blocos de redstone) com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. As exceções são o Golem de Magnetita, o inventário do Golem de Baú Duplo e os dois blocos, o Bloco Britadeira e o Pulsador Britadeira (veja abaixo).
 
 As imagens são desenhadas pelo projeto, não são prints do jogo, e os modelos ainda não foram testados dentro do Minecraft.
 
@@ -569,6 +569,14 @@ A Britadeira encolhida em um bloco de verdade, que você põe no chão. Clique c
 
 ![Bloco Britadeira visto de vários lados, em repouso e ligado](docs/imagens/bloco_britadeira.png)
 
+<a id="pulsador"></a>
+
+### Pulsador Britadeira
+
+Um bloco baixinho, como o repetidor, com uma mini britadeira no lugar das tochas. De tempos em tempos ela bate e sai um pulso de redstone pela frente.
+
+![Pulsador Britadeira visto de vários lados, em repouso e ligado](docs/imagens/pulsador.png)
+
 ## Ver no jogo
 
 1. Rode `python build.py` para criar o `Mobs.mcaddon`, dê dois cliques nele e ative os dois packs em um mundo criativo.
@@ -598,6 +606,16 @@ Procure "Bloco Britadeira" no inventário criativo, na aba de itens, ou use `/gi
 O estado `mobs:passo` guarda tudo: 0 é o repouso, ímpar é batendo e par é subindo. O ritmo é o `TIQUES` de `mobs/bloco_britadeira.py` (10 = meio segundo). Não há entidade junto do bloco: cada passo é um modelo pronto, e por isso o volante anda aos trancos, um oitavo de volta por vez.
 
 Para levar ao seu mod, copie `BP/blocks/bloco_britadeira.json`, `BP/scripts/bloco_britadeira.js`, `RP/models/blocks/` e `RP/textures/blocks/bloco_britadeira.png` de `dist/`. Junte ao seu pack as linhas dele no `terrain_texture.json`, no `blocks.json` e no `.lang`, e chame o script do seu `main.js`.
+
+### O Pulsador Britadeira pulsa de tempos em tempos
+
+Procure "Pulsador Britadeira" no inventário criativo, na aba de itens, ou use `/give @s mobs:pulsador`. Falta testar no jogo.
+
+- **Saída:** como no repetidor, o sinal (força 15) sai só pela frente, o lado para onde você olhava ao pôr o bloco. É a ponta com a peça de latão e redstone. Ele atravessa o bloco que estiver ali.
+- **Clique:** liga e desliga.
+- **Clique agachado, de mão vazia:** muda o tempo entre um pulso e outro: meio segundo, 1, 2 ou 4 segundos. O pino vermelho corre no trilho e o tempo aparece na tela. Perto da saída é o mais rápido.
+
+Cada pulso dura um quarto de segundo. Os estados são `mobs:modo` (0 em repouso, 1 esperando, 2 pulsando) e `mobs:tempo` (0 a 3). Os tempos ficam no `TEMPOS` de `mobs/pulsador.py` e no de `scripts/pulsador.js`. Para levar ao seu mod é como o Bloco Britadeira, trocando o nome dos arquivos por `pulsador`.
 
 ## Levar um mob para o seu mod
 

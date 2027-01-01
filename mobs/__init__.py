@@ -52,6 +52,6 @@ from .phantom_filhote import MOB as FILHOTE
 
 MOBS = (SUCATA, FORNALHA, PHANTOM, FILHOTE, CARANGUEJO, SINO, VERME, MARIPOSA, TATU, ESPANTALHO, TOUPEIRA, SAPO, CAVALEIRO, SENTINELA, REI, GOLENZINHO, TRIO, LAPIDE, MAUSOLEU, AMETISTA, MAGMA, ESPONJA, RELOJOEIRO, MAGNETITA, OBSIDIANA, BALEIA, PARRUDO, COAGULO, COLOSSAL, BRUTAMONTE, VULTO, RAINHA, MARIONETISTA, WENDIGO, OLHO, PRIMORDIAL, COSTURADO, LOCOMOTIVA, VAGAO, BRITADEIRA, MOTOR, FEITICEIRO, BAU, BAU_DUPLO, FENO, LEAO, BESOURO, COMPRADOR, EREMITA, URGRATH)
 
-from . import bloco_britadeira  # noqa: E402
+from . import bloco_britadeira, pulsador  # noqa: E402
 
-BLOCOS = (bloco_britadeira,)                                 # o que se põe no mundo como bloco, e não como mob
+BLOCOS = (bloco_britadeira, pulsador)                       # o que se põe no mundo como bloco, e não como mob
