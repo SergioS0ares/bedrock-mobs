@@ -49,7 +49,7 @@ li p{color:var(--fraco)}
   <div class="mesa">
     <div class="fila acoes" id="acoes"></div>
     <div class="fila vista" id="vista"></div>
-    <p id="dica">Arraste para girar e use a roda do mouse para chegar perto. O nome embaixo de cada ação é o item que mostra ela no addon de teste. <span id="peso"></span> Por enquanto existem o modelo, a pintura e os movimentos: o que cada um faz no mundo ainda vai ser programado. Só o Golem de Magnetita já segura item, troca de pose e carrega a chunk no addon de teste.</p>
+    <p id="dica">Arraste para girar e use a roda do mouse para chegar perto. O nome embaixo de cada ação é o item que mostra ela no addon de teste. <span id="peso"></span> Por enquanto existem o modelo, a pintura e os movimentos: o que cada um faz no mundo ainda vai ser programado. Só o Golem de Magnetita já segura item, troca de pose e carrega a chunk no addon de teste, e o Bloco Britadeira já liga, desliga e pulsa.</p>
   </div>
 </section>
 <main>
@@ -85,6 +85,7 @@ const CORES = {"golem-de-sucata": ["#7fc3b5", "#7a4a2e", "#0d2a25"], "golem-de-f
   "locomotiva": ["#bcd9e8", "#6f6a5c", "#12303a"],
   "vagao-de-passageiros": ["#f2d9a0", "#6a5a48", "#12302a"],
   "britadeira": ["#93b9c6", "#6f5f50", "#0f2831"],
+  "bloco-britadeira": ["#a9c3a4", "#5f574c", "#13241a"],
   "bloco-motor": ["#9db4c4", "#6a3028", "#101d28"],
   "feiticeiro-pillager": ["#8794a3", "#5b5140", "#101820"],
   "golem-de-bau": ["#a8cfa0", "#6b5a34", "#1a2a12"],
@@ -287,10 +288,10 @@ const VISTAS = [["Frente", 0, 6], ["Lado", 90, 6], ["Costas", 180, 6], ["De cima
 function botoes() {
   $("lista").innerHTML = MOBS.map(m => `<button id="mob-${m.id}" aria-current="${m === mob}">${m.nome}</button>`).join("");
   $("acoes").innerHTML = mob.acoes.map(([a, nome, item]) => `<button id="acao-${a}">${nome}<small>${item}</small></button>`).join("");
-  const liga = [["andar", mob.voa ? "Voar" : "Andar", andando], ["jogador", "Jogador ao lado", comJogador], ["tempo", "Movimento", toca], ["simples", "Corpo de longe", simples]].filter(x => x[0] !== "andar" || !mob.fixo);
+  const liga = [["andar", mob.voa ? "Voar" : "Andar", andando], ["jogador", "Jogador ao lado", comJogador], ["tempo", "Movimento", toca], ["simples", "Corpo de longe", simples]].filter(x => (x[0] !== "andar" || !mob.fixo) && (x[0] !== "simples" || !mob.bloco));
   $("vista").innerHTML = VISTAS.map(([n], i) => `<button id="vista-${i}">${n}</button>`).join("") + liga.map(([i, n, l]) => `<button id="liga-${i}" aria-pressed="${l}">${n}</button>`).join("")
     + mob.estados.map((e, i) => i || mob.poses ? `<button id="estado-${i}" aria-pressed="${estado === i}">${mob.nomes[i]}</button>` : "").join("");
-  $("peso").textContent = `De perto ele tem ${mob.peso[0]} faces. A mais de ${mob.longe} blocos, o jogo troca pelo corpo de longe, com ${mob.peso[1]}.`;
+  $("peso").textContent = mob.bloco ? `É um bloco, com ${mob.peso[0]} faces. Ele não é um mob nem leva um junto: cada batida é um modelo pronto.` : `De perto ele tem ${mob.peso[0]} faces. A mais de ${mob.longe} blocos, o jogo troca pelo corpo de longe, com ${mob.peso[1]}.`;
 }
 function abre(id, foco) {
   mob = MOBS.find(m => m.id === id) || MOBS[0];

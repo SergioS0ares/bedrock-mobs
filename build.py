@@ -11,13 +11,13 @@ import shutil
 import sys
 import zipfile
 
-from mobs import MOBS, pacote
+from mobs import BLOCOS, MOBS, pacote
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(RAIZ, "ferramentas"))
 DIST, MODELOS, SAIDA, VERSAO = (os.path.join(RAIZ, n) for n in ("dist", "modelos", "Mobs.mcaddon", "versao.json"))
 # IDs fixos: o mundo reconhece cada build como atualização do mesmo pack
-UUIDS = {"bp": "3c5f7a90-1f0a-4b7c-9f44-6a1d0a6c2e31", "bp_dados": "a1f7e8d2-7a34-4c59-8f0b-52c1b7d90e46", "rp": "5e0b62cd-83c1-4d1e-b1a5-0c7e94f3a872", "rp_recursos": "d86a19f4-2b5e-47f3-9c60-7e3f1b8a4d25"}
+UUIDS = {"bp": "3c5f7a90-1f0a-4b7c-9f44-6a1d0a6c2e31", "bp_dados": "a1f7e8d2-7a34-4c59-8f0b-52c1b7d90e46", "bp_scripts": "7b9d2e46-0c58-4f1b-8a37-e4c6159af203", "rp": "5e0b62cd-83c1-4d1e-b1a5-0c7e94f3a872", "rp_recursos": "d86a19f4-2b5e-47f3-9c60-7e3f1b8a4d25"}
 MIN_ENGINE = [1, 26, 10]
 
 
@@ -25,7 +25,8 @@ def manifestos(versao):
     def cabeca(q):
         return {"name": f"Mobs {q.upper()} (teste)", "description": "Os modelos 3D novos, com um ovo para cada um: " + ", ".join(m.titulo["pt_BR"] for m in MOBS) + ".", "uuid": UUIDS[q], "version": versao, "min_engine_version": MIN_ENGINE}
     return {
-        "BP/manifest.json": {"format_version": 2, "header": cabeca("bp"), "modules": [{"type": "data", "uuid": UUIDS["bp_dados"], "version": versao}], "dependencies": [{"uuid": UUIDS["rp"], "version": versao}]},
+        "BP/manifest.json": {"format_version": 2, "header": cabeca("bp"), "modules": [{"type": "data", "uuid": UUIDS["bp_dados"], "version": versao}, {"type": "script", "language": "javascript", "entry": "scripts/main.js", "uuid": UUIDS["bp_scripts"], "version": versao}],
+                             "dependencies": [{"uuid": UUIDS["rp"], "version": versao}, {"module_name": "@minecraft/server", "version": "2.9.0"}]},
         # "pbr": sem dizer que aguenta o Visual Vibrante, o jogo desliga esse modo no mundo onde o pack está
         "RP/manifest.json": {"format_version": 2, "header": cabeca("rp"), "modules": [{"type": "resources", "uuid": UUIDS["rp_recursos"], "version": versao}], "capabilities": ["pbr"]}}
 
@@ -56,6 +57,19 @@ def modelos_soltos():
         for nome, img in m.texturas().items():
             gravar(MODELOS, f"{m.nome}/{nome}.png", img)
             gravar(MODELOS, f"{m.nome}/blockbench/{nome}_opaca.png", opaca(img))
+    for b in BLOCOS:                                         # de bloco, uma geometria por passo; as cores já são opacas
+        for caminho, dados in {**b.arquivos(), **b.texturas()}.items():
+            if caminho.startswith(("RP/models/", "RP/textures/blocks/")):
+                gravar(MODELOS, f"{b.NOME}/{os.path.basename(caminho)}", dados)
+
+
+def scripts():
+    """O main.js só chama o de cada bloco, para dar para levar um de cada vez."""
+    sai = {"BP/scripts/main.js": "".join(f'import "./{b.NOME}.js";\n' for b in BLOCOS)}
+    for b in BLOCOS:
+        with open(os.path.join(RAIZ, "scripts", f"{b.NOME}.js"), encoding="utf-8") as f:
+            sai[f"BP/scripts/{b.NOME}.js"] = f.read()
+    return sai
 
 
 def marca():
@@ -77,7 +91,7 @@ def icone():
 def main():
     if os.path.isdir(DIST):                                  # dist/ é só o que este script gera
         shutil.rmtree(DIST)
-    for caminho, dados in {**pacote.arquivos(), **pacote.texturas()}.items():
+    for caminho, dados in {**pacote.arquivos(), **pacote.texturas(), **scripts()}.items():
         gravar(DIST, caminho, dados, junto=caminho.startswith(("RP/models/", "RP/animations/")))
     figura = icone()
     for pack in ("BP", "RP"):

@@ -1,6 +1,6 @@
 # Mobs 3D para Minecraft Bedrock
 
-Cinquenta mobs com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. As exceções são o Golem de Magnetita e o inventário do Golem de Baú Duplo (veja abaixo).
+Cinquenta mobs (e um bloco de redstone) com modelo, pintura e animações, feitos em código e gerados no formato do jogo. O que cada um **faz no mundo** (atacar, consertar, carregar itens) ainda não está programado: o addon daqui é só para ver o corpo e os movimentos. As exceções são o Golem de Magnetita, o inventário do Golem de Baú Duplo e o Bloco Britadeira (veja abaixo).
 
 As imagens são desenhadas pelo projeto, não são prints do jogo, e os modelos ainda não foram testados dentro do Minecraft.
 
@@ -561,6 +561,14 @@ O motor da britadeira: um bloco de ferro e latão que não sai do lugar. Ligado 
 
 ![Bloco Motor visto de vários lados e em cada ação](docs/imagens/bloco_motor.png)
 
+<a id="bloco_britadeira"></a>
+
+### Bloco Britadeira
+
+A Britadeira encolhida em um bloco de verdade, que você põe no chão. Clique com o botão direito para ligar e desligar. Ligado, ele bate a ponta e solta um pulso de redstone por segundo.
+
+![Bloco Britadeira visto de vários lados, em repouso e ligado](docs/imagens/bloco_britadeira.png)
+
 ## Ver no jogo
 
 1. Rode `python build.py` para criar o `Mobs.mcaddon`, dê dois cliques nele e ative os dois packs em um mundo criativo.
@@ -578,6 +586,18 @@ Ele faz o que promete só com o `BP/entities/golem_de_magnetita.json`, sem scrip
 ### O Golem de Baú Duplo guarda itens
 
 Ele tem um inventário de 54 espaços, como o do baú duplo (`minecraft:inventory`, com `container_type` `container`). Toque nele sem um item de ação na mão para abrir. Falta testar no jogo.
+
+### O Bloco Britadeira pulsa
+
+Procure "Bloco Britadeira" no inventário criativo, na aba de itens, ou use `/give @s mobs:bloco_britadeira`. Falta testar no jogo.
+
+- **Em repouso**, ele não dá sinal. É como ele sai da sua mão.
+- **Ligado**, fica meio segundo com sinal 15 nos seis lados e meio segundo sem, sem parar. O estado fica salvo no mundo.
+- **Agachado**, o clique não liga nem desliga: serve para encostar outro bloco nele.
+
+O estado `mobs:passo` guarda tudo: 0 é o repouso, ímpar é batendo e par é subindo. O ritmo é o `TIQUES` de `mobs/bloco_britadeira.py` (10 = meio segundo). Não há entidade junto do bloco: cada passo é um modelo pronto, e por isso o volante anda aos trancos, um oitavo de volta por vez.
+
+Para levar ao seu mod, copie `BP/blocks/bloco_britadeira.json`, `BP/scripts/bloco_britadeira.js`, `RP/models/blocks/` e `RP/textures/blocks/bloco_britadeira.png` de `dist/`. Junte ao seu pack as linhas dele no `terrain_texture.json`, no `blocks.json` e no `.lang`, e chame o script do seu `main.js`.
 
 ## Levar um mob para o seu mod
 

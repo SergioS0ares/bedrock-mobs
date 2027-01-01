@@ -7,7 +7,7 @@ import json
 import os
 import re
 
-from mobs import MOBS
+from mobs import BLOCOS, MOBS
 from mobs.base import LADOS
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -77,13 +77,13 @@ def ossos(mob):
 def escrever():
     from mobs.pacote import NOMES_DAS_ACOES, NOMES_DOS_ESTADOS
     sai = ["// Gerado por build.py a partir de mobs/. Não edite aqui.", "const MOBS=["]
-    for m in MOBS:
+    for m in (*MOBS, *(b.MODELO for b in BLOCOS)):
         folha, texturas = m.montado()[1], m.texturas()
         nomes = list(texturas)
         dados = {
             "id": m.nome.replace("_", "-"), "nome": m.titulo["pt_BR"], "faz": m.faz, "vida": m.vida, "ossos": ossos(m), "folha": folha.size, "pinturas": [pintura(i) for i in texturas.values()], "pinta": [nomes.index(m.textura_de(e)) for e in m.estados],
             "estados": m.estados, "nomes": [NOMES_DOS_ESTADOS.get(e, e) for e in m.estados], "esconde": {e: m.com_furado(o) for e, o in m.esconde.items()}, "repouso": m.repouso, "passeio": m.passeio, "noEstado": m.no_estado, "base": m.base, "voa": m.voa, "poses": m.poses, "fixo": m.fixo,
-            "longe": m.longe, "peso": [m.peso()["perto"]["faces"], m.peso()["longe"]["faces"]],
+            "bloco": int(m not in MOBS), "longe": m.longe, "peso": [m.peso()["perto"]["faces"], m.peso()["longe"]["faces"]],
             "acoes": [[a, NOMES_DAS_ACOES[a][0], ITENS[item.split(":")[1]] if item else "qualquer item", int(a in m.comeca_fora())] for a, (_, item) in m.acoes.items()]}
         sai.append(json.dumps(dados, ensure_ascii=False, separators=(",", ":"))[:-1] + ",movimentos:{" + ",".join(f"{n}:{movimento(a)}" for n, a in m.movimentos().items()) + "}" + (",contas:{" + ",".join(f"{conta(v)[2:]}:q=>{conta(c)}" for v, c in m.contas.items()) + "}" if m.contas else "") + "},")
     with open(os.path.join(RAIZ, "visualizador", "mobs.js"), "w", encoding="utf-8", newline="\n") as f:

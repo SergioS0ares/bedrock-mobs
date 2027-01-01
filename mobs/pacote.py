@@ -5,7 +5,7 @@ Aqui não tem luta nem mecânica: é para ver o corpo, a pintura e os movimentos
 import numpy as np
 from PIL import Image
 
-from . import MOBS
+from . import BLOCOS, MOBS
 from .base import DONO
 from .tinta import Tela  # noqa: F401  (quem só quer pintar importa daqui)
 
@@ -277,6 +277,7 @@ def textos(lingua):
     linhas += [f"action.{DONO}.{a}={NOMES_DAS_ACOES[a][lingua != 'pt_BR']}" for a in sorted(usadas)]
     if any(m.poses for m in MOBS):
         linhas.append(f"action.{TROCA_POSE.replace(':', '.')}={'Trocar de pose' if lingua == 'pt_BR' else 'Change pose'}")
+    linhas += [b.TEXTOS[lingua] for b in BLOCOS]
     return "\n".join(linhas) + "\n"
 
 
@@ -288,8 +289,10 @@ def arquivos(*mobs):
                 f"RP/animations/{m.nome}.animation.json": m.animacoes(), f"RP/animation_controllers/{m.nome}.animation_controllers.json": controles(m), f"RP/render_controllers/{m.nome}.render_controllers.json": desenho(m)}
     for pack in ("BP", "RP"):
         sai |= {f"{pack}/texts/{lingua}.lang": textos(lingua) for lingua in ("pt_BR", "en_US")} | {f"{pack}/texts/languages.json": ["pt_BR", "en_US"]}
+    for b in () if mobs else BLOCOS:
+        sai |= b.arquivos()
     return sai
 
 
 def texturas(*mobs):
-    return {f"RP/{PASTA}/{nome}.png": img for m in mobs or MOBS for nome, img in m.texturas().items()} | {f"RP/{PASTA}/fumaca.png": tufos()}
+    return {f"RP/{PASTA}/{nome}.png": img for m in mobs or MOBS for nome, img in m.texturas().items()} | {f"RP/{PASTA}/fumaca.png": tufos()} | {c: img for b in (() if mobs else BLOCOS) for c, img in b.texturas().items()}

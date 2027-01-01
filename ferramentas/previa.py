@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [RAIZ, os.path.dirname(os.path.abspath(__file__))]
 from molang import avaliar  # noqa: E402
-from mobs import MOBS  # noqa: E402
+from mobs import BLOCOS, MOBS  # noqa: E402
 from mobs.leve import plano as faces  # noqa: E402
 from mobs.pose import Transf, espelha, osso, rotacao  # noqa: E402
 
@@ -173,6 +173,8 @@ def folha(mob, tam=None):
         quadros.append((e.replace("_", " "), 35, 24, {} if e in mob.repouso else {mob.base[0]: 0}, e))
     for nome, (dura, _) in mob.acoes.items():
         quadros.append((nome.replace("_", " "), 35, 14, {nome: dura * mob.melhor.get(nome, .5)}, mob.no_estado.get(nome)))
+    if mob not in MOBS:                                      # um bloco não tem corpo de longe
+        quadros = [q for q in quadros if not q[0].startswith("de longe")]
     colunas = 4
     img = Image.new("RGB", (colunas * tam[0], -(-len(quadros) // colunas) * tam[1]), FUNDO)
     for i, (nome, giro, inclina, toca, estado) in enumerate(quadros):
@@ -214,7 +216,7 @@ def mini(mob, tam=(220, 220)):
 def _faz(pedido):
     """Uma imagem. Fica solta para rodar em outro processo."""
     nome, acao, giro = pedido
-    mob = next(m for m in MOBS if m.nome == nome)
+    mob = next(m for m in (*MOBS, *(b.MODELO for b in BLOCOS)) if m.nome == nome)
     if acao == "mini":
         mini(mob).save(os.path.join(RAIZ, "docs", "imagens", "mini", f"{nome}.png"), optimize=True)
     elif acao:
