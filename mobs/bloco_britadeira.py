@@ -63,7 +63,7 @@ def tomada(t, lado, cubo):
 
 # ---------- o corpo ----------
 
-def corpo(estado="repouso"):
+def corpo_inteiro():
     largo = 2 * RAIO * math.tan(math.pi / 8)
     volante = [c(latao, [EIXO[0] - (.9 - .12 * k) / 2, MOTOR - RAIO, -largo / 2], [.9 - .12 * k, 2 * RAIO, largo], [45 * k, 0, 0] if k else None, EIXO, east=disco, west=disco) for k in range(4)]
     volante += [c(latao, [EIXO[0] - g / 2, MOTOR - a / 2, -b / 2], [g, a, b], None, EIXO) for g, a, b in ((1.04, 5, .8), (1.1, .8, 5))]      # os raios, em cruz
@@ -104,6 +104,15 @@ def pose(passo):
 
 def escondidos(passo):
     return ("brasa", "clarao") if not passo else ("brasa",) if passo % 2 else ("clarao",)
+
+
+def poses():
+    """Todas as poses do bloco, cada uma com os ossos que ela esconde."""
+    return [(pose(p), escondidos(p)) for p in range(PASSOS + 1)]
+
+
+def corpo(estado="repouso"):
+    return blocos.enxuga(NOME, corpo_inteiro(), poses())
 
 
 def movimentos():

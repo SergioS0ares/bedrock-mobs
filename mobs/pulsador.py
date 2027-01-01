@@ -87,7 +87,7 @@ def saida(t, lado, cubo):
 
 # ---------- o corpo ----------
 
-def corpo(estado="repouso"):
+def corpo_inteiro():
     f, largo = FUNDO, 2 * RAIO * math.tan(math.pi / 8)
     volante = [c(latao, [EIXO[0] - (.7 - .12 * k) / 2, MOTOR - RAIO, f - largo / 2], [.7 - .12 * k, 2 * RAIO, largo], [45 * k, 0, 0] if k else None, EIXO, east=disco, west=disco) for k in range(4)]
     volante += [c(latao, [EIXO[0] - g / 2, MOTOR - a / 2, f - b / 2], [g, a, b], None, EIXO) for g, a, b in ((.84, 3, .6), (.9, .6, 3))]
@@ -97,10 +97,10 @@ def corpo(estado="repouso"):
             c(latao, [-1.7, 1.9, -7.6], [3.4, .9, 2.4]), c(saida, [-1, 2.7, -7], [2, .7, 1.2]),                       # a saída, na frente
             c(mostrador, [-6.8, 1.9, 2.3], [2.8, 2.6, .5], north=latao, up=latao, down=nada, east=latao, west=latao, south=mostrador)]),       # virado para quem pôs o bloco
         osso("martelo", "root", (0, 0, 0), [
-            *[c(trilho, [x - .5, 2, f + z - .5], [1, .8, 1]) for x in (-1.4, 1.4) for z in (-1.4, 1.4)], c(sapata, [-2.2, 2.7, f - 2.2], [4.4, .8, 4.4]),
+            *[c(trilho, [x - .5, 2, f - 1.9], [1, .8, 3.8]) for x in (-1.4, 1.4)], c(sapata, [-2.2, 2.7, f - 2.2], [4.4, .8, 4.4]),
             c(haste, [-.8, 3.4, f - .8], [1.6, 1, 1.6]), c(tabua, [-2.5, 4.3, f - 2.5], [5, 1.1, 5]), c(brita, [-2.3, 5.3, f - 2.3], [4.6, 1.6, 4.6]),
             c(janela, [-3, MOTOR - 2.1, f - 2.6], [6, 4.2, 5.2], east=lata, west=lata, up=lata, down=lata),
-            *anel(latao, (0, MOTOR, f - 2.8), 2, 1.35, .6), *anel(latao, (0, MOTOR, f + 2.8), 2, 1.35, .6),
+            *anel(latao, (0, MOTOR, f - 2.8), 2, 1.35, .6, down=nada), *anel(latao, (0, MOTOR, f + 2.8), 2, 1.35, .6, down=nada),
             c(latao, [2.9, MOTOR - .5, f - .5], [.5, 1, 1]),
             *[c(trilho, [x, 10.9, f - .4], [.8, 1.3, .8]) for x in (-2.2, 1.4)], c(trilho, [-2.6, 12, f - .5], [5.2, 1, 1]),
             *[c(punho, [x, 11.8, f - .7], [2.3, 1.4, 1.4]) for x in (-4.7, 2.4)], c(no, [-.7, 11.75, f - .75], [1.4, 1.5, 1.5]),
@@ -123,6 +123,15 @@ def pose(modo, tempo=1):
 
 def escondidos(modo):
     return {REPOUSO: ("brasa", "clarao"), ESPERA: ("clarao",), PULSO: ("brasa",)}[modo]
+
+
+def poses():
+    """Todas as poses do bloco, cada uma com os ossos que ela esconde."""
+    return [(pose(m, t), escondidos(m)) for m in MODOS for t in range(len(TEMPOS))]
+
+
+def corpo(estado="repouso"):
+    return blocos.enxuga(NOME, corpo_inteiro(), poses())
 
 
 def movimentos():

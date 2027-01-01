@@ -1,11 +1,35 @@
 """O que os blocos de verdade usam igual. Um bloco não tem animação: cada pose dele vira uma geometria, com as mesmas peças em outro lugar.
 
 O corpo é o de um mob comum (`Mob`), só para a folha de textura, as prévias e a página saírem do mesmo jeito."""
+import hashlib
+import json
+import os
+
 from PIL import Image
 
 from .base import DONO, _encaixa
+from .tinta import nada
 
 ACESAS = ("brasa", "clarao")                                 # os ossos com luz própria
+POUCO = .25                                                  # a face que mostra menos que isso do melhor ângulo sai do bloco; 1 = um pixel de um bloco comum
+ARQUIVO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pouco_vistas.json")
+POUCO_VISTAS = json.load(open(ARQUIVO, encoding="utf-8")) if os.path.exists(ARQUIVO) else {}      # feito por ferramentas/pouco_vistas.py
+
+
+def marca(corpo, poses):
+    """Impressão digital das formas e das poses: se mudarem, a busca antiga não vale mais."""
+    formas = [[b["name"], b["pivot"], [[c.get(k) for k in ("origin", "size", "pivot", "rotation")] for c in b["cubes"]]] for b in corpo]
+    return hashlib.sha256(json.dumps([formas, poses, POUCO], sort_keys=True, default=float).encode()).hexdigest()[:16]
+
+
+def enxuga(nome, corpo, poses):
+    """O corpo sem as faces que quase não aparecem. Uma busca vencida não corta nada."""
+    feito = POUCO_VISTAS.get(nome)
+    if feito and feito["marca"] == marca(corpo, poses):
+        cubos = {b["name"]: b["cubes"] for b in corpo}
+        for o, i, lado in feito["faces"]:
+            cubos[o][i]["faces"][lado] = nada
+    return corpo
 
 
 def folha(modelo):

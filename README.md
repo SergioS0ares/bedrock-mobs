@@ -648,6 +648,7 @@ O corpo de cada mob já sai enxuto:
 - **Pinturas pequenas**, de 128x128 a 256x256 (a do Golem de Obsidiana é 128x512, com a mesma área), e uma só quando dois estados são iguais.
 - **Poucas contas para se mexer.** Em 46 dos 50 mobs as ações são só poses prontas, sem nenhuma conta por quadro. Parado ou andando são poucas: no Golem de Baú Duplo, no Golenzinho de Feno e no Zumbi Costurado, de 12 a 31. O que muitas animações repetem é calculado uma vez só por quadro, no `pre_animation` do arquivo em `entity/`, como no Feiticeiro Pillager.
 - **De longe, menos movimento:** quem está parado deixa de respirar, e a fumaça some. Quem voa procura caminho de vez em quando, e não o tempo todo.
+- **Os dois blocos também:** o Pulsador Britadeira tem umas 155 faces, e o Bloco Britadeira, 285. `python ferramentas/pouco_vistas.py` tira as que quase não aparecem de nenhum ângulo. Eles não têm entidade, e em repouso não mudam nada no mundo. Ligado, o jogo redesenha o pedaço do mundo em volta (16x16x16) a cada troca, como faz com a redstone comum. Por isso o que pesa é ter muitos ligados no tempo mais rápido, não muitos colocados.
 
 | Mob | Faces, seis por cubo | De perto | De longe |
 |---|---|---|---|
